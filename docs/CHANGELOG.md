@@ -1,5 +1,9 @@
 # 📝 Changelog
 
+## [1.3.7] - 2026-11-30
+
+* 🐛Fix: Refactor is_base_64_encoded function to handle padding correctly during Base64 encoding validation
+
 ## [1.3.6] - 2026-11-12
 
 * 🧹Chore: Update basyx-python-sdk version to 2.2.0.

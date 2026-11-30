@@ -47,4 +47,7 @@ def is_base_64_encoded(value: str) -> bool:
     except (binascii.Error, ValueError):
         return False
 
-    return encode_base_64(decoded) == value
+    add_padding = value.endswith("=")
+    encoded = encode_base_64(decoded, add_padding)
+
+    return encoded == value
