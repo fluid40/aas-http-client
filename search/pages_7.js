@@ -1,4 +1,9 @@
 var searchData=
 [
-  ['📝_20changelog_0',['📝 Changelog',['../md_docs_2CHANGELOG.html',1,'']]]
+  ['7_200_202025_2012_2018_0',['[0.7.0] - 2025-12-18',['../md_docs_2CHANGELOG.html#autotoc_md38',1,'']]],
+  ['7_201_202025_2012_2018_1',['[0.7.1] - 2025-12-18',['../md_docs_2CHANGELOG.html#autotoc_md37',1,'']]],
+  ['7_202_202026_2001_2005_2',['[0.7.2] - 2026-01-05',['../md_docs_2CHANGELOG.html#autotoc_md36',1,'']]],
+  ['7_202026_2002_2017_3',['[0.9.7] - 2026-02-17',['../md_docs_2CHANGELOG.html#autotoc_md25',1,'']]],
+  ['7_202026_2011_2030_4',['[1.3.7] - 2026-11-30',['../md_docs_2CHANGELOG.html#autotoc_md1',1,'']]],
+  ['7_205_202026_2001_2006_5',['[0.7.5] - 2026-01-06',['../md_docs_2CHANGELOG.html#autotoc_md35',1,'']]]
 ];

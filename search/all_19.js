@@ -1,15 +1,17 @@
 var searchData=
 [
-  ['o_5fauth_0',['o_auth',['../classimplementations_1_1authentication_1_1AuthMethod.html#afb2bfbe3f79b2262cd03cabe183ed430',1,'implementations.authentication.AuthMethod.o_auth'],['../classconfig__classes_1_1AuthenticationConfig.html#a7bac770790ce81b18255690da55713c6',1,'config_classes.AuthenticationConfig.o_auth']]],
-  ['oauth_1',['OAuth',['../classconfig__classes_1_1OAuth.html',1,'config_classes']]],
-  ['oauth2_20client_20credentials_2',['OAuth2 Client Credentials',['../md_docs_2configuration.html#autotoc_md54',1,'']]],
-  ['oauth2_20password_20grant_3',['OAuth2 Password Grant',['../md_docs_2configuration.html#autotoc_md55',1,'']]],
-  ['one_20shell_20by_20id_20wrapper_4',['Example: Fetch one shell by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md73',1,'']]],
-  ['one_20shell_20descriptor_20by_20id_5',['Example: Fetch one shell descriptor by ID',['../md_docs_2getting__started.html#autotoc_md79',1,'']]],
-  ['one_20submodel_20by_20id_20wrapper_6',['Example: Fetch one submodel by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md76',1,'']]],
-  ['one_20submodel_20descriptor_20by_20id_7',['Example: Fetch one submodel descriptor by ID',['../md_docs_2getting__started.html#autotoc_md83',1,'']]],
-  ['or_20403_20authentication_20or_20authorization_8',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md94',1,'']]],
-  ['or_20connection_20errors_9',['Timeouts or connection errors',['../md_docs_2troubleshooting.html#autotoc_md97',1,'']]],
-  ['or_20replace_20file_20content_20client_10',['Example: Upload or replace file content (client)',['../md_docs_2getting__started.html#autotoc_md87',1,'']]],
-  ['overview_11',['Parameters Overview',['../md_docs_2configuration.html#autotoc_md48',1,'']]]
+  ['pagination_0',['pagination',['../namespacepagination.html',1,'']]],
+  ['pagination_20issues_1',['Pagination issues',['../md_docs_2troubleshooting.html#autotoc_md100',1,'']]],
+  ['pagination_2epy_2',['pagination.py',['../pagination_8py.html',1,'']]],
+  ['parameters_3',['Configuration Parameters',['../md_docs_2configuration.html#autotoc_md48',1,'']]],
+  ['parameters_20overview_4',['Parameters Overview',['../md_docs_2configuration.html#autotoc_md49',1,'']]],
+  ['password_20grant_5',['OAuth2 Password Grant',['../md_docs_2configuration.html#autotoc_md56',1,'']]],
+  ['patch_20delete_20calls_6',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md91',1,'']]],
+  ['performance_7',['Performance',['../md_docs_2configuration.html#autotoc_md60',1,'']]],
+  ['points_8',['Key Points',['../md_docs_2configuration.html#autotoc_md50',1,'']]],
+  ['post_20put_20patch_20delete_20calls_9',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md91',1,'']]],
+  ['practices_10',['Best Practices',['../md_docs_2configuration.html#autotoc_md57',1,'']]],
+  ['provided_20utilities_11',['🔧 Provided Utilities',['../index.html#autotoc_md111',1,'']]],
+  ['proxy_20issues_12',['SSL and proxy issues',['../md_docs_2troubleshooting.html#autotoc_md99',1,'']]],
+  ['put_20patch_20delete_20calls_13',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md91',1,'']]]
 ];

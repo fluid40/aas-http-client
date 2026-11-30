@@ -1,0 +1,27 @@
+var searchData=
+[
+  ['empty_20list_20responses_0',['Empty list responses',['../md_docs_2troubleshooting.html#autotoc_md97',1,'']]],
+  ['endpoint_20availability_1',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md101',1,'']]],
+  ['endpoint_20helper_20issues_2',['Generic endpoint helper issues',['../md_docs_2troubleshooting.html#autotoc_md103',1,'']]],
+  ['endpoint_20implementations_3',['Endpoint Implementations',['../md_docs_2getting__started.html#autotoc_md86',1,'Experimental Endpoint Implementations'],['../md_docs_2getting__started.html#autotoc_md89',1,'Generic Endpoint Implementations']]],
+  ['endpoint_20issues_4',['Experimental endpoint issues',['../md_docs_2troubleshooting.html#autotoc_md102',1,'']]],
+  ['endpoints_5',['Endpoints',['../md_docs_2getting__started.html#autotoc_md78',1,'/shell-descriptors/ Endpoints'],['../md_docs_2getting__started.html#autotoc_md72',1,'/Shell/ Endpoints'],['../md_docs_2getting__started.html#autotoc_md82',1,'/submodel-descriptors/ Endpoints'],['../md_docs_2getting__started.html#autotoc_md75',1,'/Submodel/ Endpoints']]],
+  ['errors_6',['Timeouts or connection errors',['../md_docs_2troubleshooting.html#autotoc_md98',1,'']]],
+  ['example_20configuration_20file_7',['Example Configuration File',['../md_docs_2configuration.html#autotoc_md51',1,'']]],
+  ['example_3a_20download_20file_20content_20wrapper_8',['Example: Download file content (wrapper)',['../md_docs_2getting__started.html#autotoc_md87',1,'']]],
+  ['example_3a_20fetch_20one_20shell_20by_20id_20wrapper_9',['Example: Fetch one shell by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md74',1,'']]],
+  ['example_3a_20fetch_20one_20shell_20descriptor_20by_20id_10',['Example: Fetch one shell descriptor by ID',['../md_docs_2getting__started.html#autotoc_md80',1,'']]],
+  ['example_3a_20fetch_20one_20submodel_20by_20id_20wrapper_11',['Example: Fetch one submodel by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md77',1,'']]],
+  ['example_3a_20fetch_20one_20submodel_20descriptor_20by_20id_12',['Example: Fetch one submodel descriptor by ID',['../md_docs_2getting__started.html#autotoc_md84',1,'']]],
+  ['example_3a_20generic_20get_20call_13',['Example: Generic GET call',['../md_docs_2getting__started.html#autotoc_md90',1,'']]],
+  ['example_3a_20generic_20post_20put_20patch_20delete_20calls_14',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md91',1,'']]],
+  ['example_3a_20list_20asset_20administration_20shells_20client_15',['Example: List Asset Administration Shells (client)',['../md_docs_2getting__started.html#autotoc_md73',1,'']]],
+  ['example_3a_20list_20shell_20descriptors_16',['Example: List shell descriptors',['../md_docs_2getting__started.html#autotoc_md79',1,'']]],
+  ['example_3a_20list_20submodel_20descriptors_17',['Example: List submodel descriptors',['../md_docs_2getting__started.html#autotoc_md83',1,'']]],
+  ['example_3a_20list_20submodels_20client_18',['Example: List Submodels (client)',['../md_docs_2getting__started.html#autotoc_md76',1,'']]],
+  ['example_3a_20register_20a_20shell_20descriptor_19',['Example: Register a shell descriptor',['../md_docs_2getting__started.html#autotoc_md81',1,'']]],
+  ['example_3a_20register_20a_20submodel_20descriptor_20',['Example: Register a submodel descriptor',['../md_docs_2getting__started.html#autotoc_md85',1,'']]],
+  ['example_3a_20upload_20or_20replace_20file_20content_20client_21',['Example: Upload or replace file content (client)',['../md_docs_2getting__started.html#autotoc_md88',1,'']]],
+  ['experimental_20endpoint_20implementations_22',['Experimental Endpoint Implementations',['../md_docs_2getting__started.html#autotoc_md86',1,'']]],
+  ['experimental_20endpoint_20issues_23',['Experimental endpoint issues',['../md_docs_2troubleshooting.html#autotoc_md102',1,'']]]
+];

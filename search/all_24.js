@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['👨‍⚕️_20troubleshooting_0',['👨‍⚕️ Troubleshooting',['../md_docs_2troubleshooting.html',1,'']]]
+  ['📚_20resources_0',['📚 Resources',['../index.html#autotoc_md113',1,'']]]
 ];
