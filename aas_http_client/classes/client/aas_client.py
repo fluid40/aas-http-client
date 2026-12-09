@@ -3,6 +3,7 @@
 import json
 import logging
 import time
+from contextlib import suppress
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,25 @@ from aas_http_client.utilities.http_helper import (
 )
 
 _logger = logging.getLogger(__name__)
+
+
+class AASAuthenticationError(RuntimeError):
+    """Custom authentication failed without exposing credentials or response data."""
+
+    def __init__(self, status_code: int | None = None):
+        """Record an optional HTTP denial status; provider failures have no status."""
+        super().__init__("AAS authentication failed or access was denied.")
+        self.status_code = status_code
+
+
+def _check_auth_response(response: requests.Response, **_kwargs) -> requests.Response:
+    """Check the result after caller Auth hooks have handled any challenge."""
+    if response.status_code in (401, 403):
+        # Cleanup must not replace the authentication error or leak its cause.
+        with suppress(Exception):
+            response.close()
+        raise AASAuthenticationError(response.status_code)
+    return response
 
 
 class AASConnectionError(ConnectionError):
@@ -105,6 +125,7 @@ class AasHttpClient(BaseModel):
         if request_auth is not None:
             self._auth_method = AuthMethod.custom
             self._session.auth = request_auth
+            self._session.hooks["response"].append(_check_auth_response)
         else:
             self._handle_auth_method()
 
