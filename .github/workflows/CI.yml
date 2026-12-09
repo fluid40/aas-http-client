@@ -217,6 +217,22 @@ jobs:
       - name: Run utility tests
         run: pytest -v tests/test_utils.py tests/test_sdk_tools.py
 
+  offline-auth-tests:
+    name: Offline Auth Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - name: Install checkout and offline test dependencies
+        run: python -m pip install -e . pytest cryptography
+      - name: Run offline contract and example tests
+        run: >-
+          python -m pytest -q tests/test_auth_compatibility.py tests/test_request_auth.py
+          tests/test_auth_errors.py tests/test_auth_lifecycle.py tests/test_auth_transport.py
+          tests/test_entra_example.py tests/test_utils.py tests/test_sdk_tools.py
+
   detect-project-changes:
     name: Check for new version
     runs-on: ubuntu-latest
@@ -226,6 +242,7 @@ jobs:
         wrapper-aas-env-tests,
         client-registry-tests,
         utility-tests,
+        offline-auth-tests,
       ]
     outputs:
       changed: ${{ steps.check.outputs.changed }}
@@ -263,6 +280,7 @@ jobs:
         wrapper-aas-env-tests,
         client-registry-tests,
         utility-tests,
+        offline-auth-tests,
       ]
     steps:
       - name: Checkout code
@@ -286,7 +304,7 @@ jobs:
     name: Publish PyPI Package
     if: github.ref == 'refs/heads/main' && needs.detect-project-changes.outputs.changed == 'true'
     runs-on: ubuntu-latest
-    needs: [detect-project-changes, check-vulnerabilities]
+    needs: [detect-project-changes, check-vulnerabilities, offline-auth-tests]
 
     steps:
       - uses: actions/checkout@v6
