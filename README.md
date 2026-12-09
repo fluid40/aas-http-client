@@ -118,3 +118,23 @@ shells = wrapper.get_all_asset_administration_shells()
 print(shells)
 
 ```
+
+
+## Custom authentication (unreleased)
+
+The current checkout adds keyword-only `request_auth` to client/wrapper factories,
+`SdkWrapper(...)` and `AasHttpClient.initialize()`. Supply a caller-owned
+`requests.auth.AuthBase` instance to authenticate even the first connectivity
+probe. Existing calls without this option, or with `None`, retain native
+No Auth/Basic/OAuth/Bearer behavior; Azure is not a library dependency.
+
+Custom Auth cannot be combined with active native authentication. Its Bool value
+must stay true. Custom-mode final HTTP 401/403 raises `AASAuthenticationError`;
+404 and legacy return contracts are unchanged. Call `client.close()` or
+`wrapper.close()` when finished. The caller closes Auth and its credentials
+separately. Auth controls token renewal, target binding and redirect policy.
+
+See the [Custom Auth contract](docs/configuration.md#custom-authentication-unreleased)
+and the [standalone Entra example](docs/entra_authentication.md) for Client Secret
+and Managed Identity composition. These APIs are in the unpublished candidate;
+no new PyPI version is claimed here.

@@ -1,5 +1,16 @@
 # 📝 Changelog
 
+## [Unreleased] - Custom authentication candidate
+
+* Add keyword-only request_auth (AuthBase) across existing client/wrapper entry points.
+* Preserve legacy defaults; reject invalid Bool values and active native/custom conflicts.
+* Export AASAuthenticationError for custom final 401/403 responses without write retries.
+* Add close() and failure cleanup while retaining caller ownership of credentials.
+* Add offline transport, lifecycle and verified TLS tests, an optional standalone
+  Entra example and an offline CI release prerequisite.
+* Candidate retains version 1.3.7 for local review; no new release is published.
+
+
 ## [1.3.7] - 2026-11-30
 
 * 🐛Fix: Refactor is_base_64_encoded function to handle padding correctly during Base64 encoding validation
