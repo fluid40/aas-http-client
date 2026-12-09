@@ -24,6 +24,7 @@ class AuthMethod(Enum):
     basic_auth = 2
     o_auth = 3
     bearer = 4
+    custom = 5
 
 
 class TokenData:

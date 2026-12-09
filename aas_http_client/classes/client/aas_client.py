@@ -9,7 +9,7 @@ from typing import Any
 import requests
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
 from requests import Session
-from requests.auth import HTTPBasicAuth
+from requests.auth import AuthBase, HTTPBasicAuth
 
 from aas_http_client.classes.client.implementations import (
     AuthMethod,
@@ -78,14 +78,35 @@ class AasHttpClient(BaseModel):
     _cached_token: TokenData | None = PrivateAttr(default=None)
     _log_intensity: LogIntensity = PrivateAttr(default=LogIntensity.HIGH)
 
-    def initialize(self):
-        """Initialize the AasHttpClient with the given URL, username and password."""
+    def initialize(self, *, request_auth: AuthBase | None = None):
+        """Initialize the shared transport and choose native or caller-supplied Auth.
+
+        :param request_auth: AuthBase with a stable true Bool value, excluding active native auth.
+        :raises TypeError: If request_auth is neither None nor AuthBase.
+        :raises ValueError: If its Bool value is invalid or native auth is active.
+        """
+        if request_auth is not None:
+            if not isinstance(request_auth, AuthBase):
+                raise TypeError("request_auth must be a requests.auth.AuthBase instance")
+            try:
+                valid_auth = bool(request_auth)
+            except Exception:
+                raise ValueError("request_auth must have a stable true Bool value") from None
+            if not valid_auth:
+                raise ValueError("request_auth must have a stable true Bool value")
+            if any((self.auth_settings.basic_auth.is_active(), self.auth_settings.o_auth.is_active(), self.auth_settings.bearer_auth.is_active())):
+                raise ValueError("request_auth and active native authentication are mutually exclusive")
+
         if self.base_url.endswith("/"):
             self.base_url = self.base_url[:-1]
 
         self._session = requests.Session()
 
-        self._handle_auth_method()
+        if request_auth is not None:
+            self._auth_method = AuthMethod.custom
+            self._session.auth = request_auth
+        else:
+            self._handle_auth_method()
 
         self._session.verify = self.ssl_verify
         self._session.trust_env = self.trust_env
@@ -363,6 +384,8 @@ def create_by_url(  # noqa: PLR0913
     ssl_verify: bool = True,  # noqa: FBT001, FBT002
     trust_env: bool = True,  # noqa: FBT001, FBT002
     encoded_ids: bool = True,  # noqa: FBT001, FBT002
+    *,
+    request_auth: AuthBase | None = None,
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from the given parameters.
 
@@ -372,6 +395,7 @@ def create_by_url(  # noqa: PLR0913
     :param o_auth_client_id: Client ID for OAuth authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
     :param o_auth_token_url: Token URL for OAuth authentication, defaults to ""
+    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :param http_proxy: HTTP proxy URL, defaults to ""
     :param https_proxy: HTTPS proxy URL, defaults to ""
@@ -401,33 +425,45 @@ def create_by_url(  # noqa: PLR0913
         },
     }
 
-    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token)
+    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
 
 
 def create_by_dict(
-    configuration: dict, basic_auth_password: str = "", o_auth_client_secret: str = "", bearer_auth_token: str = ""
+    configuration: dict,
+    basic_auth_password: str = "",
+    o_auth_client_secret: str = "",
+    bearer_auth_token: str = "",
+    *,
+    request_auth: AuthBase | None = None,
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from the given configuration.
 
     :param configuration: Dictionary containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
+    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of AasHttpClient initialized with the provided parameters or None if validation fails
     """
     _logger.info("Create AAS server http client from dictionary.")
 
-    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token)
+    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
 
 
 def create_by_config(
-    config_file: Path, basic_auth_password: str = "", o_auth_client_secret: str = "", bearer_auth_token: str = ""
+    config_file: Path,
+    basic_auth_password: str = "",
+    o_auth_client_secret: str = "",
+    bearer_auth_token: str = "",
+    *,
+    request_auth: AuthBase | None = None,
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from a given configuration file.
 
     :param config_file: Path to the configuration file containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
+    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of AasHttpClient initialized with the provided parameters or None if validation fails
     """
@@ -445,10 +481,12 @@ def create_by_config(
             return None
         _logger.debug(f"Configuration  file '{config_file}' found.")
 
-    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token)
+    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
 
 
-def _create_client(config_dict: dict, basic_auth_password: str, o_auth_client_secret: str, bearer_auth_token: str) -> AasHttpClient | None:
+def _create_client(
+    config_dict: dict, basic_auth_password: str, o_auth_client_secret: str, bearer_auth_token: str, *, request_auth: AuthBase | None = None
+) -> AasHttpClient | None:
     """Create and initialize an AAS HTTP client from configuration dictionary.
 
     This internal method validates the configuration, sets authentication credentials,
@@ -457,6 +495,7 @@ def _create_client(config_dict: dict, basic_auth_password: str, o_auth_client_se
     :param config_dict: Dictionary containing AAS server settings
     :param basic_auth_password: Password for basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
+    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An initialized and connected AasHttpClient instance or None if connection fails
     :raises ValidationError: If the configuration dictionary is invalid
@@ -481,7 +520,7 @@ def _create_client(config_dict: dict, basic_auth_password: str, o_auth_client_se
     _logger.debug(f"TrustEnv: '{client.trust_env}'.")
     _logger.debug(f"EncodedIds: '{client.encoded_ids}'.")
 
-    client.initialize()
+    client.initialize(request_auth=request_auth)
 
     # test the connection to the REST API
     connected = __connect_to_api(client)
