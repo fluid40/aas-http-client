@@ -134,6 +134,10 @@ class SdkWrapper:
         self._client = client
         self.base_url = client.base_url
 
+    def close(self) -> None:
+        """Release the client's session; caller Auth and credentials remain open."""
+        self._client.close()
+
     def set_log_intensity(self, intensity: LogIntensity):
         """Sets the log intensity level for the client.
 

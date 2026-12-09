@@ -117,39 +117,62 @@ class AasHttpClient(BaseModel):
             if any((self.auth_settings.basic_auth.is_active(), self.auth_settings.o_auth.is_active(), self.auth_settings.bearer_auth.is_active())):
                 raise ValueError("request_auth and active native authentication are mutually exclusive")
 
-        if self.base_url.endswith("/"):
-            self.base_url = self.base_url[:-1]
+        self.close()
+        try:
+            self.base_url = self.base_url.removesuffix("/")
 
-        self._session = requests.Session()
+            self._session = requests.Session()
 
-        if request_auth is not None:
-            self._auth_method = AuthMethod.custom
-            self._session.auth = request_auth
-            self._session.hooks["response"].append(_check_auth_response)
-        else:
-            self._handle_auth_method()
+            if request_auth is not None:
+                self._auth_method = AuthMethod.custom
+                self._session.auth = request_auth
+                self._session.hooks["response"].append(_check_auth_response)
+            else:
+                self._handle_auth_method()
 
-        self._session.verify = self.ssl_verify
-        self._session.trust_env = self.trust_env
+            self._session.verify = self.ssl_verify
+            self._session.trust_env = self.trust_env
 
-        if self.https_proxy:
-            self._session.proxies.update({"https": self.https_proxy})
-        if self.http_proxy:
-            self._session.proxies.update({"http": self.http_proxy})
+            if self.https_proxy:
+                self._session.proxies.update({"https": self.https_proxy})
+            if self.http_proxy:
+                self._session.proxies.update({"http": self.http_proxy})
 
-        self._session.headers.update(
-            {
-                "Accept": "*/*",
-                "User-Agent": "python-requests/2.32.5",
-                "Connection": "close",
-            }
-        )
+            self._session.headers.update(
+                {
+                    "Accept": "*/*",
+                    "User-Agent": "python-requests/2.32.5",
+                    "Connection": "close",
+                }
+            )
 
-        self.shells = ShellRepoImplementation(self)
-        self.submodels = SubmodelRepoImplementation(self)
-        self.shell_registry = ShellRegistryImplementation(self)
-        self.submodel_registry = SubmodelRegistryImplementation(self)
-        self.experimental = ExperimentalImplementation(self)
+            self.shells = ShellRepoImplementation(self)
+            self.submodels = SubmodelRepoImplementation(self)
+            self.shell_registry = ShellRegistryImplementation(self)
+            self.submodel_registry = SubmodelRegistryImplementation(self)
+            self.experimental = ExperimentalImplementation(self)
+        except BaseException:
+            # Preserve the initialization failure even if releasing the session fails.
+            with suppress(BaseException):
+                self.close()
+            raise
+
+    def close(self) -> None:
+        """Release the owned session once, without closing caller Auth or credentials.
+
+        Closed clients must not be used for further requests. Explicit close errors
+        propagate; cleanup during a failed construction preserves the original error.
+        """
+        session = self._session
+        self._session = None
+        self.shells = None
+        self.submodels = None
+        self.shell_registry = None
+        self.submodel_registry = None
+        self.experimental = None
+        self._cached_token = None
+        if session is not None:
+            session.close()
 
     def set_log_intensity(self, intensity: LogIntensity):
         """Set the log intensity level for the client.
@@ -541,12 +564,18 @@ def _create_client(
     _logger.debug(f"TrustEnv: '{client.trust_env}'.")
     _logger.debug(f"EncodedIds: '{client.encoded_ids}'.")
 
-    client.initialize(request_auth=request_auth)
-
-    # test the connection to the REST API
-    connected = __connect_to_api(client)
+    try:
+        client.initialize(request_auth=request_auth)
+        connected = __connect_to_api(client)
+    except BaseException:
+        # Cleanup must not hide an Auth/hook/transport failure, including cancellation.
+        with suppress(BaseException):
+            client.close()
+        raise
 
     if not connected:
+        with suppress(Exception):
+            client.close()
         return None
 
     return client
