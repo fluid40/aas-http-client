@@ -6,6 +6,8 @@ basyx-python-sdk==2.2.0
 puremagic==2.2.0
 
 # Development and tooling
+# Ephemeral test CA/certificates only; not a runtime library dependency.
+cryptography>=46.0.0
 pytest>=9.2.0
 pytest-cov>=7.1.0
 python-json-logger>=4.2.0
