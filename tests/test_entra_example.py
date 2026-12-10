@@ -123,6 +123,9 @@ def test_example_refuses_real_https_redirects(example, credential, http_server, 
 @pytest.mark.parametrize("kind", ["client_secret", "managed_identity"])
 @pytest.mark.parametrize("denied", [False, True])
 def test_main_selects_one_credential_and_closes_after_client(example, credential, http_server, monkeypatch, kind, denied):
+    # Do not let a developer/hosting environment select an unintended identity.
+    for key in ("AZURE_AUTHORITY_HOST", "AZURE_FEDERATED_TOKEN_FILE", "IDENTITY_ENDPOINT", "MSI_ENDPOINT"):
+        monkeypatch.delenv(key, raising=False)
     azure = ModuleType("azure")
     identity = ModuleType("azure.identity")
     identity.ClientSecretCredential = Mock(return_value=credential)
