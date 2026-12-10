@@ -98,6 +98,11 @@ def main():
             client_secret=os.environ["AZURE_CLIENT_SECRET"],
         )
     elif kind == "managed_identity":
+        # Azure Identity 1.27.0 selects Workload Identity from these variables,
+        # independently of AZURE_CLIENT_ID, unless a hosting endpoint takes priority.
+        workload_environment = all(os.environ.get(name) for name in ("AZURE_AUTHORITY_HOST", "AZURE_TENANT_ID", "AZURE_FEDERATED_TOKEN_FILE"))
+        if workload_environment and not os.environ.get("IDENTITY_ENDPOINT") and not os.environ.get("MSI_ENDPOINT"):
+            raise ValueError("Managed Identity was selected but the environment selects Workload Identity")
         credential = ManagedIdentityCredential(client_id=os.environ.get("AAS_MANAGED_IDENTITY_CLIENT_ID") or None)
     else:
         raise ValueError("Choose client_secret or managed_identity")
