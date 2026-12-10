@@ -12,7 +12,7 @@ Azure dependency:
 
 ```text
 python -m pip install -e .
-python -m pip install azure-identity
+python -m pip install azure-identity==1.27.0
 ```
 
 Alternatively install the supplied unpublished wheel instead of the editable
@@ -71,3 +71,52 @@ Tests cover credential selection, current-token use, provider failures, invalid
 URLs/tokens, refused redirects, and cleanup order on success and denial. They do
 not claim a live Entra token exchange or verify deployment-specific role grants.
 The generic offline SDK tests likewise run without Azure, Docker or the Engine.
+
+
+## Strict Managed Identity selection (AP8)
+
+The example's selection is verified with **Azure Identity 1.27.0**. That SDK's
+ManagedIdentityCredential can internally select WorkloadIdentityCredential; its
+class name alone does not ensure Managed Identity. Before constructing it, this
+example rejects a contradictory workload environment with a constant ValueError:
+
+- AZURE_AUTHORITY_HOST, AZURE_TENANT_ID and AZURE_FEDERATED_TOKEN_FILE are all
+  nonempty, and
+- IDENTITY_ENDPOINT and MSI_ENDPOINT are both absent or empty.
+
+AZURE_CLIENT_ID is not a prerequisite for that branch: the SDK obtains the ID
+later from the explicit client_id or the environment. Therefore the guard applies
+with an environment client ID, an explicit AAS_MANAGED_IDENTITY_CLIENT_ID, or no
+client ID at all. No credential, session, token or API request is created on this
+rejection; the error contains no environment values or token-file path.
+
+A nonempty IDENTITY_ENDPOINT or MSI_ENDPOINT retains its SDK hosting priority,
+including when workload variables are also set. The SDK still selects the hosting
+implementation; the example does not reproduce that selection. Incomplete or
+failing hosting configurations fail rather than trying workload, client-secret or
+developer identities. Partial workload environments, including empty values and
+the old tenant/client-ID/token-file pattern without AZURE_AUTHORITY_HOST, do not
+trigger this rejection. An omitted explicit ID continues to select system-assigned
+Managed Identity on the normal IMDS path; an explicit ID is forwarded unchanged.
+Client-secret selection is unaffected, including under full workload environment.
+The example never changes/deletes environment variables or probes alternate
+credentials. Intentionally using Workload Identity remains possible through an
+application's own AuthBase/credential composition, outside this example's modes.
+
+Azure upgrades should rerun the real-selection suite before relying on this guard.
+The Azure-free matrix is explicitly selected with
+`python -m pytest -q tests/test_entra_identity_selection.py`. The real SDK tests
+are a separate mandatory CI release prerequisite:
+
+```text
+python -m pip install -e . pytest cryptography azure-identity==1.27.0
+python -m pytest -q tests/test_entra_identity_azure.py
+```
+
+Run those commands in an isolated Azure test environment, not the generic
+Azure-free test environment. Missing Azure causes an import/setup failure, not a
+skipped success. Actual SDK selection executes with public WorkloadIdentityCredential
+get_token monitored and synthetic responses at the Requests HTTP boundary. Socket
+and non-simulated HTTP access fail the tests. No real token files, IMDS queries or
+external services are used. Credential lifetime remains separate: close the SDK
+client and the application-owned credential, including after token/API failure.
