@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aas-http-client"
-version = "1.4.0"
+version = "1.4.1"
 description = "Flexible Python HTTP client for communication with various types of AAS servers."
 readme = "README.md"
 license = { file = "LICENSE" }
@@ -16,6 +16,9 @@ dependencies = [
     "basyx-python-sdk==2.2.0",
     "puremagic==2.2.0",
 ]
+[project.optional-dependencies]
+entra = ["azure-identity==1.27.0"]
+
 [project.urls]
 Homepage = "https://github.com/fluid40/aas-http-client"
 

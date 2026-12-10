@@ -1,4 +1,3 @@
 recursive-include aas_http_client *.json *.yml
 recursive-include tests *.py *.json *.pdf *.png
 recursive-include docs *.md
-include examples/entra_auth.py
