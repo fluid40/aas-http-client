@@ -547,37 +547,15 @@ For the full list of available methods and signatures, see:
 * [Client API Reference](https://fluid40.github.io/aas-http-client/)
 
 
-## Custom Auth and connection lifetime (unreleased)
+## Configure native Entra authentication
 
-Install this checkout with `python -m pip install -e .`, or install the explicitly
-provided unpublished candidate wheel before using the new option. A published
-package with the same version number may not contain this checkout's changes.
+See the [native Entra guide](native_entra_authentication.md) for installation,
+configuration and complete examples. Pass an Entra section to create_by_dict,
+create_by_config or SdkWrapper, or EntraConfig via entra_config to create_by_url.
+Supply Client Secret separately using entra_client_secret. Install the optional
+[entra] extra for this mode. Existing no-auth/basic/OAuth/bearer calls need no changes.
 
-All six factories and `SdkWrapper(...)` accept `request_auth=application_auth`,
-where `application_auth` is your own `requests.auth.AuthBase` instance. Direct
-clients use `client.initialize(request_auth=application_auth)`. The option is
-keyword-only; existing positional arguments remain valid. Factories make their
-first HTTP probe before returning, so Auth must be supplied during creation.
-
-```python
-from aas_http_client import AASAuthenticationError, aas_client
-
-# application_auth is an AuthBase supplied by your application.
-client = aas_client.create_by_url(base_url, request_auth=application_auth)
-try:
-    data = client.get_root()
-except AASAuthenticationError:
-    # Authentication/permissions failed, rather than a missing AAS object.
-    raise
-finally:
-    client.close()
-```
-
-A construction failure already releases any SDK session it created. Close is
-idempotent and never closes the supplied Auth/credential; close caller credentials
-in an outer finally block, including when construction fails. Do not use a closed
-client, or reinitialize during active requests. No session thread-safety guarantee
-is added. The same lifetime rules apply to `SdkWrapper.close()`.
-
-The [Entra example](entra_authentication.md) contains a runnable composition with
-explicit credentials, HTTPS target binding, redirect refusal and separate cleanup.
+The SDK creates and owns Entra credentials. Call client.close() or wrapper.close()
+in a finally block to release the session and credential. Failed construction
+already cleans up its resources. Close is idempotent. Do not use closed clients
+or reinitialize during active requests.
