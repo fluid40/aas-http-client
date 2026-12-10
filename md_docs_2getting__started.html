@@ -91,7 +91,7 @@ $(function(){initNavTree('md_docs_2getting__started.html','',''); });
   <div class="headertitle"><div class="title">🚀 Getting Started </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md62"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md81"></a></p>
 <p>This guide will walk you through installing and using <span class="tt">aas-http-client</span> .</p>
 <ul>
 <li>🚀 Getting Started<ul>
@@ -111,7 +111,7 @@ $(function(){initNavTree('md_docs_2getting__started.html','',''); });
 </li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
 Installation</h1>
 <p>Prerequisites:</p>
 <ul>
@@ -122,11 +122,11 @@ Installation</h1>
 <div class="fragment"><div class="line">pip install aas-http-client</div>
 </div><!-- fragment --><p>For detailed configuration options, authentication methods and examples, see the <a class="el" href="md_docs_2configuration.html">Configuration Guide</a>.</p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
 Usage</h1>
 <p>This chapter provides a practical, end-to-end overview of working with <span class="tt">aas-http-client</span> after installation. It starts with client and wrapper creation patterns, then walks through the most relevant repository and registry endpoint groups, including experimental attachment endpoints. Use the sections below as quick-start references and adapt the examples to your server setup, authentication mode, and ID encoding configuration.</p>
 <p>For a complete list and detailed descriptions of all functions, see the API <a href="https://fluid40.github.io/aas-http-client/namespaces.html">reference</a>.</p>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
 Notes</h2>
 <p>Most important notes before calling endpoint methods:</p>
 <ul>
@@ -172,11 +172,11 @@ Notes</h2>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
 Creation Methods</h2>
 <p>There are three ways to create an AAS HTTP client or wrapper. Use either a client (dictionary-based API) or a wrapper (SDK object-based API), depending on your use case. Creation methods can return <span class="tt">None</span> if the configuration is invalid or the connection fails.</p>
 <p>For production usage, avoid hardcoding secrets in source code. Load credentials from environment variables or a secret manager.</p>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
 Create by URL</h3>
 <p>Create a client or wrapper by providing parameters directly using <span class="tt">create_by_url</span> :</p>
 <div class="fragment"><div class="line"><span class="keyword">import</span> os</div>
@@ -208,7 +208,7 @@ Create by URL</h3>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Client connectivity:&quot;</span>, client.get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
 <div class="line">print(<span class="stringliteral">&quot;Wrapper connectivity:&quot;</span>, wrapper.get_client().get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
 Create by Dictionary</h3>
 <p>Create a client or wrapper using a configuration dictionary with <span class="tt">create_by_dict</span> :</p>
 <div class="fragment"><div class="line"><span class="keyword">import</span> os</div>
@@ -244,7 +244,7 @@ Create by Dictionary</h3>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Client connectivity:&quot;</span>, client.get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
 <div class="line">print(<span class="stringliteral">&quot;Wrapper connectivity:&quot;</span>, wrapper.get_client().get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
 Create by Configuration File</h3>
 <p>Create a client or wrapper using a JSON configuration file with <span class="tt">create_by_config</span> :</p>
 <div class="fragment"><div class="line"><span class="keyword">import</span> os</div>
@@ -272,7 +272,7 @@ Create by Configuration File</h3>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Client connectivity:&quot;</span>, client.get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
 <div class="line">print(<span class="stringliteral">&quot;Wrapper connectivity:&quot;</span>, wrapper.get_client().get_root() <span class="keywordflow">is</span> <span class="keywordflow">not</span> <span class="keywordtype">None</span>)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
 /Shell/ Endpoints</h2>
 <p>This section shows how to work with the most common Shell repository operations after client or wrapper creation.</p>
 <p>Most important points:</p>
@@ -286,7 +286,7 @@ Create by Configuration File</h3>
 <li><a href="https://fluid40.github.io/aas-http-client/classimplementations_1_1shell__implementation_1_1ShellRepoImplementation.html">Client Shell Implementation API reference</a></li>
 <li><a href="https://fluid40.github.io/aas-http-client/classsdk__wrapper_1_1SdkWrapper.html">Wrapper API reference</a></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md92"></a>
 Example: List Asset Administration Shells (client)</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">result = client.shells.get_all_asset_administration_shells(limit=10)</div>
@@ -296,7 +296,7 @@ Example: List Asset Administration Shells (client)</h3>
 <div class="line"> </div>
 <div class="line">shells = result.get(<span class="stringliteral">&quot;result&quot;</span>, [])</div>
 <div class="line">print(f<span class="stringliteral">&quot;Received {len(shells)} shell(s)&quot;</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md93"></a>
 Example: Fetch one shell by ID (wrapper)</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `wrapper` was created successfully in one of the sections above.</span></div>
 <div class="line">aas_id = <span class="stringliteral">&quot;urn:example:aas:001&quot;</span></div>
@@ -306,7 +306,7 @@ Example: Fetch one shell by ID (wrapper)</h3>
 <div class="line">    print(<span class="stringliteral">&quot;Shell not found or request failed&quot;</span>)</div>
 <div class="line"><span class="keywordflow">else</span>:</div>
 <div class="line">    print(<span class="stringliteral">&quot;Found shell with id:&quot;</span>, aas.id)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md94"></a>
 /Submodel/ Endpoints</h2>
 <p>This section shows how to work with common Submodel repository operations after client or wrapper creation.</p>
 <p>Most important points:</p>
@@ -321,7 +321,7 @@ Example: Fetch one shell by ID (wrapper)</h3>
 <li><a href="https://fluid40.github.io/aas-http-client/classimplementations_1_1sm__implementation_1_1SubmodelRepoImplementation.html">Client Submodel Implementation API reference</a></li>
 <li><a href="https://fluid40.github.io/aas-http-client/classsdk__wrapper_1_1SdkWrapper.html">Wrapper API reference</a></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md76"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md95"></a>
 Example: List Submodels (client)</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">result = client.submodels.get_all_submodels(limit=10)</div>
@@ -331,7 +331,7 @@ Example: List Submodels (client)</h3>
 <div class="line"> </div>
 <div class="line">submodels = result.get(<span class="stringliteral">&quot;result&quot;</span>, [])</div>
 <div class="line">print(f<span class="stringliteral">&quot;Received {len(submodels)} submodel(s)&quot;</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md77"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md96"></a>
 Example: Fetch one submodel by ID (wrapper)</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `wrapper` was created successfully in one of the sections above.</span></div>
 <div class="line">submodel_id = <span class="stringliteral">&quot;urn:example:submodel:001&quot;</span></div>
@@ -341,7 +341,7 @@ Example: Fetch one submodel by ID (wrapper)</h3>
 <div class="line">    print(<span class="stringliteral">&quot;Submodel not found or request failed&quot;</span>)</div>
 <div class="line"><span class="keywordflow">else</span>:</div>
 <div class="line">    print(<span class="stringliteral">&quot;Found submodel with id:&quot;</span>, submodel.id)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md78"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md97"></a>
 /shell-descriptors/ Endpoints</h2>
 <p>This section shows how to work with Asset Administration Shell registry endpoints.</p>
 <p>Most important points:</p>
@@ -356,7 +356,7 @@ Example: Fetch one submodel by ID (wrapper)</h3>
 <li><a href="https://fluid40.github.io/aas-http-client/classimplementations_1_1shell__registry__implementation_1_1ShellRegistryImplementation.html">Client Shell Registry Implementation API reference</a></li>
 <li><a href="https://fluid40.github.io/aas-http-client/classsdk__wrapper_1_1SdkWrapper.html">Wrapper API reference</a></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md79"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md98"></a>
 Example: List shell descriptors</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">result = client.shell_registry.get_all_asset_administration_shell_descriptors(limit=10)</div>
@@ -366,7 +366,7 @@ Example: List shell descriptors</h3>
 <div class="line"> </div>
 <div class="line">descriptors = result.get(<span class="stringliteral">&quot;result&quot;</span>, [])</div>
 <div class="line">print(f<span class="stringliteral">&quot;Received {len(descriptors)} shell descriptor(s)&quot;</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md80"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md99"></a>
 Example: Fetch one shell descriptor by ID</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">aas_id = <span class="stringliteral">&quot;urn:example:aas:001&quot;</span></div>
@@ -376,7 +376,7 @@ Example: Fetch one shell descriptor by ID</h3>
 <div class="line">    print(<span class="stringliteral">&quot;Shell descriptor not found or request failed&quot;</span>)</div>
 <div class="line"><span class="keywordflow">else</span>:</div>
 <div class="line">    print(<span class="stringliteral">&quot;Found descriptor with id:&quot;</span>, descriptor.get(<span class="stringliteral">&quot;id&quot;</span>))</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md81"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md100"></a>
 Example: Register a shell descriptor</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">payload = {</div>
@@ -406,7 +406,7 @@ Example: Register a shell descriptor</h3>
 <div class="line">    <span class="keywordflow">raise</span> RuntimeError(<span class="stringliteral">&quot;Failed to create shell descriptor&quot;</span>)</div>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Registered descriptor:&quot;</span>, created.get(<span class="stringliteral">&quot;id&quot;</span>))</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md82"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md101"></a>
 /submodel-descriptors/ Endpoints</h2>
 <p>This section shows how to work with Submodel registry endpoints.</p>
 <p>Most important points:</p>
@@ -420,7 +420,7 @@ Example: Register a shell descriptor</h3>
 <li><a href="https://fluid40.github.io/aas-http-client/classimplementations_1_1sm__registry__implementation_1_1SubmodelRegistryImplementation.html">Client Submodel Registry Implementation API reference</a></li>
 <li><a href="https://fluid40.github.io/aas-http-client/classsdk__wrapper_1_1SdkWrapper.html">Wrapper API reference</a></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md83"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md102"></a>
 Example: List submodel descriptors</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">result = client.submodel_registry.get_all_submodel_descriptors(limit=10)</div>
@@ -430,7 +430,7 @@ Example: List submodel descriptors</h3>
 <div class="line"> </div>
 <div class="line">descriptors = result.get(<span class="stringliteral">&quot;result&quot;</span>, [])</div>
 <div class="line">print(f<span class="stringliteral">&quot;Received {len(descriptors)} submodel descriptor(s)&quot;</span>)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md84"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md103"></a>
 Example: Fetch one submodel descriptor by ID</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">submodel_id = <span class="stringliteral">&quot;urn:example:submodel:001&quot;</span></div>
@@ -440,7 +440,7 @@ Example: Fetch one submodel descriptor by ID</h3>
 <div class="line">    print(<span class="stringliteral">&quot;Submodel descriptor not found or request failed&quot;</span>)</div>
 <div class="line"><span class="keywordflow">else</span>:</div>
 <div class="line">    print(<span class="stringliteral">&quot;Found descriptor with id:&quot;</span>, descriptor.get(<span class="stringliteral">&quot;id&quot;</span>))</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md85"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md104"></a>
 Example: Register a submodel descriptor</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">payload = {</div>
@@ -477,7 +477,7 @@ Example: Register a submodel descriptor</h3>
 <div class="line">    <span class="keywordflow">raise</span> RuntimeError(<span class="stringliteral">&quot;Failed to create submodel descriptor&quot;</span>)</div>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Registered descriptor:&quot;</span>, created.get(<span class="stringliteral">&quot;id&quot;</span>))</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md86"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md105"></a>
 Experimental Endpoint Implementations</h2>
 <p>This section shows the experimental attachment endpoints for file content on Submodel File elements.</p>
 <p>Most important points:</p>
@@ -490,7 +490,7 @@ Experimental Endpoint Implementations</h2>
 <li><a href="https://fluid40.github.io/aas-http-client/classimplementations_1_1experimental__implementation_1_1ExperimentalImplementation.html">Client Experimental Implementation API reference</a></li>
 <li><a href="https://fluid40.github.io/aas-http-client/classsdk__wrapper_1_1SdkWrapper.html">Wrapper API reference</a></li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md87"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md106"></a>
 Example: Download file content (wrapper)</h3>
 <div class="fragment"><div class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</div>
 <div class="line"> </div>
@@ -507,7 +507,7 @@ Example: Download file content (wrapper)</h3>
 <div class="line">    output.write_bytes(attachment.content)</div>
 <div class="line">    print(<span class="stringliteral">&quot;Downloaded attachment to:&quot;</span>, output)</div>
 <div class="line">    print(<span class="stringliteral">&quot;Detected content type:&quot;</span>, attachment.content_type)</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md88"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
 Example: Upload or replace file content (client)</h3>
 <div class="fragment"><div class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</div>
 <div class="line"> </div>
@@ -535,7 +535,7 @@ Example: Upload or replace file content (client)</h3>
 <div class="line">    <span class="keywordflow">raise</span> RuntimeError(<span class="stringliteral">&quot;Failed to replace attachment with PUT&quot;</span>)</div>
 <div class="line"> </div>
 <div class="line">print(<span class="stringliteral">&quot;Attachment upload/update successful&quot;</span>)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md89"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
 Generic Endpoint Implementations</h2>
 <p>This section covers the low-level generic endpoint helpers on <span class="tt">AasHttpClient</span> .</p>
 <p>Most important points:</p>
@@ -543,7 +543,7 @@ Generic Endpoint Implementations</h2>
 <li>Generic endpoint helpers are available on <span class="tt">client</span> only (not on <span class="tt">wrapper</span>).</li>
 <li>They allow direct HTTP calls to arbitrary endpoint URLs when no specialized helper exists.</li>
 </ul>
-<h3 class="doxsection"><a class="anchor" id="autotoc_md90"></a>
+<h3 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Example: Generic GET call</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">url = f<span class="stringliteral">&quot;{client.base_url}/description&quot;</span></div>
@@ -553,7 +553,7 @@ Example: Generic GET call</h3>
 <div class="line">    print(<span class="stringliteral">&quot;GET request failed or returned non-200&quot;</span>)</div>
 <div class="line"><span class="keywordflow">else</span>:</div>
 <div class="line">    print(<span class="stringliteral">&quot;Service description keys:&quot;</span>, list(result.keys()))</div>
-</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md91"></a>
+</div><!-- fragment --><h3 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Example: Generic POST/PUT/PATCH/DELETE calls</h3>
 <div class="fragment"><div class="line"><span class="comment"># Assumes `client` was created successfully in one of the sections above.</span></div>
 <div class="line">url = f<span class="stringliteral">&quot;{client.base_url}/some-custom-endpoint&quot;</span></div>
@@ -576,8 +576,25 @@ Example: Generic POST/PUT/PATCH/DELETE calls</h3>
 <div class="line">    print(<span class="stringliteral">&quot;DELETE returned non-success:&quot;</span>, delete_error)</div>
 </div><!-- fragment --><p>For the full list of available methods and signatures, see:</p>
 <ul>
-<li><a href="https://fluid40.github.io/aas-http-client/">Client API Reference</a> </li>
+<li><a href="https://fluid40.github.io/aas-http-client/">Client API Reference</a></li>
 </ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+Custom Auth and connection lifetime (unreleased)</h1>
+<p>Install this checkout with <span class="tt">python -m pip install -e .</span>, or install the explicitly provided unpublished candidate wheel before using the new option. A published package with the same version number may not contain this checkout's changes.</p>
+<p>All six factories and <span class="tt">SdkWrapper(...)</span> accept <span class="tt">request_auth=application_auth</span>, where <span class="tt">application_auth</span> is your own <span class="tt">requests.auth.AuthBase</span> instance. Direct clients use <span class="tt">client.initialize(request_auth=application_auth)</span>. The option is keyword-only; existing positional arguments remain valid. Factories make their first HTTP probe before returning, so Auth must be supplied during creation.</p>
+<div class="fragment"><div class="line"><span class="keyword">from</span> aas_http_client <span class="keyword">import</span> AASAuthenticationError, aas_client</div>
+<div class="line"> </div>
+<div class="line"><span class="comment"># application_auth is an AuthBase supplied by your application.</span></div>
+<div class="line">client = aas_client.create_by_url(base_url, request_auth=application_auth)</div>
+<div class="line"><span class="keywordflow">try</span>:</div>
+<div class="line">    data = client.get_root()</div>
+<div class="line"><span class="keywordflow">except</span> AASAuthenticationError:</div>
+<div class="line">    <span class="comment"># Authentication/permissions failed, rather than a missing AAS object.</span></div>
+<div class="line">    <span class="keywordflow">raise</span></div>
+<div class="line"><span class="keywordflow">finally</span>:</div>
+<div class="line">    client.close()</div>
+</div><!-- fragment --><p>A construction failure already releases any SDK session it created. Close is idempotent and never closes the supplied Auth/credential; close caller credentials in an outer finally block, including when construction fails. Do not use a closed client, or reinitialize during active requests. No session thread-safety guarantee is added. The same lifetime rules apply to <span class="tt">SdkWrapper.close()</span>.</p>
+<p>The <a class="el" href="md_docs_2entra__authentication.html">Entra example</a> contains a runnable composition with explicit credentials, HTTPS target binding, redirect refusal and separate cleanup. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->

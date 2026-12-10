@@ -116,7 +116,7 @@ $(function(){initNavTree('index.html','',''); });
 </li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md107"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md127"></a>
 🚀 Features</h1>
 <ul>
 <li>✅ Easy REST communication with AAS-compliant servers</li>
@@ -128,7 +128,7 @@ $(function(){initNavTree('index.html','',''); });
 <li>✅ Tested with multiple AAS server implementations</li>
 </ul>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md129"></a>
 🏗️ Supported Servers</h1>
 <p>The client has been tested with:</p>
 <ul>
@@ -137,7 +137,7 @@ $(function(){initNavTree('index.html','',''); });
 <li><a href="https://github.com/eclipse-basyx/basyx-python-sdk">https://github.com/eclipse-basyx/basyx-python-sdk</a></li>
 </ul>
 <p>Actual behavior depends on each server's implementation of the <a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.1/specification/interfaces.htm">AAS Specification</a></p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md130"></a>
 🧰 Wrappers</h1>
 <p>Wrappers provide a higher-level interface on top of the raw HTTP client. Use them when you want to work with SDK objects instead of plain Python dictionaries returned by the REST API.</p>
 <p>Currently available wrappers:</p>
@@ -151,7 +151,7 @@ $(function(){initNavTree('index.html','',''); });
 <li>Supports wrapper creation from a URL, a Python dictionary, or a configuration file</li>
 <li>Keeps low-level client access available through <span class="tt">wrapper.get_client()</span> when needed</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md131"></a>
 🔧 Provided Utilities</h1>
 <p>The AAS HTTP Client package also include some utility functions for for recurring tasks (provided by import <span class="tt"><a class="el" href="namespaceaas__http__client_1_1utilities.html">aas_http_client.utilities</a></span> ):</p>
 <ul>
@@ -161,7 +161,7 @@ $(function(){initNavTree('index.html','',''); });
 </ul>
 <p>See <a href="https://fluid40.github.io/aas-http-client/namespaceaas__http__client_1_1utilities.html">Utilities API Reference</a></p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md133"></a>
 📚 Resources</h1>
 <p>📘 <a href="https://fluid40.github.io/aas-http-client/">Documentation</a></p>
 <p>📝 <a class="el" href="md_docs_2CHANGELOG.html">Changelog</a></p>
@@ -169,11 +169,11 @@ $(function(){initNavTree('index.html','',''); });
 <p>📦 <a href="https://pypi.org/project/aas-http-client/">Pypi Packages</a></p>
 <p>📜 <a href="https://github.com/fluid40/aas-http-client/blob/main/LICENSE">MIT License</a></p>
 <hr  />
-<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md135"></a>
 ⚡ Quickstart</h1>
 <p>For a detailed introduction, please read <a class="el" href="md_docs_2getting__started.html">Getting Started</a>.</p>
 <div class="fragment"><div class="line">pip install aas-http-client</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md136"></a>
 Client</h2>
 <div class="fragment"><div class="line"><span class="keyword">from</span> aas_http_client.classes.client <span class="keyword">import</span> aas_client</div>
 <div class="line"> </div>
@@ -181,7 +181,7 @@ Client</h2>
 <div class="line"> </div>
 <div class="line">shells_paginated = client.shells.get_all_asset_administration_shells()</div>
 <div class="line">print(shells_paginated.get(<span class="stringliteral">&quot;results&quot;</span>, []))</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md137"></a>
 Wrapper</h2>
 <div class="fragment"><div class="line"><span class="keyword">from</span> aas_http_client.classes.wrapper <span class="keyword">import</span> sdk_wrapper</div>
 <div class="line"> </div>
@@ -189,7 +189,12 @@ Wrapper</h2>
 <div class="line"> </div>
 <div class="line">shells = wrapper.get_all_asset_administration_shells()</div>
 <div class="line">print(shells)</div>
-</div><!-- fragment --> </div></div><!-- PageDoc -->
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md138"></a>
+Custom authentication (unreleased)</h1>
+<p>The current checkout adds keyword-only <span class="tt">request_auth</span> to client/wrapper factories, <span class="tt">SdkWrapper(...)</span> and <span class="tt">AasHttpClient.initialize()</span>. Supply a caller-owned <span class="tt">requests.auth.AuthBase</span> instance to authenticate even the first connectivity probe. Existing calls without this option, or with <span class="tt">None</span>, retain native No Auth/Basic/OAuth/Bearer behavior; Azure is not a library dependency.</p>
+<p>Custom Auth cannot be combined with active native authentication. Its Bool value must stay true. Custom-mode final HTTP 401/403 raises <span class="tt">AASAuthenticationError</span>; 404 and legacy return contracts are unchanged. Call <span class="tt">client.close()</span> or <span class="tt">wrapper.close()</span> when finished. The caller closes Auth and its credentials separately. Auth controls token renewal, target binding and redirect policy.</p>
+<p>See the <a href="docs/configuration.md#custom-authentication-unreleased">Custom Auth contract</a> and the <a class="el" href="md_docs_2entra__authentication.html">standalone Entra example</a> for Client Secret and Managed Identity composition. These APIs are in the unpublished candidate; no new PyPI version is claimed here. </p>
+</div></div><!-- PageDoc -->
 <a href="doxygen_crawl.html"></a>
 </div><!-- contents -->
 </div><!-- doc-content -->

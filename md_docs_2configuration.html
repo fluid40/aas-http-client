@@ -91,7 +91,7 @@ $(function(){initNavTree('md_docs_2configuration.html','',''); });
   <div class="headertitle"><div class="title">🛠️ Configuration Guide </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md47"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md60"></a></p>
 <p>This guide explains how to configure and create an AAS (Asset Administration Shell) HTTP client to communicate with AAS servers.</p>
 <p><b>Table of Contents:</b></p>
 <ul>
@@ -132,7 +132,7 @@ $(function(){initNavTree('md_docs_2configuration.html','',''); });
 <li>OAuth2 ( <span class="tt">client_credentials</span> or <span class="tt">password</span> grant)</li>
 </ul>
 <p>Sensitive values like passwords, client secrets, and bearer tokens are always passed as function parameters — never stored in configuration files.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md48"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
 Configuration Parameters</h1>
 <ul>
 <li><b>Root Level</b>: Contains server connection settings and timeouts</li>
@@ -142,7 +142,7 @@ Configuration Parameters</h1>
 </ul>
 </li>
 </ul>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md49"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md62"></a>
 Parameters Overview</h2>
 <p><b>Root Level Parameters:</b></p>
 <table class="markdownTable">
@@ -178,7 +178,7 @@ Parameters Overview</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyNone"><span class="tt">AuthenticationSettings.OAuth.GrantType</span>  </td><td class="markdownTableBodyNone"><span class="tt">string</span>  </td><td class="markdownTableBodyNone">❌  </td><td class="markdownTableBodyNone">-  </td><td class="markdownTableBodyNone">OAuth2 grant type ( <span class="tt">client_credentials</span> or <span class="tt">password</span> )  </td></tr>
 </table>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md50"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md63"></a>
 Key Points</h2>
 <ol type="1">
 <li><b>Authentication compatibility</b>:<ul>
@@ -191,7 +191,7 @@ Key Points</h2>
 <li><b>All settings are optional</b> except <span class="tt">BaseUrl</span></li>
 <li><b>Environment variables</b> can override proxy settings when <span class="tt">TrustEnv</span> is <span class="tt">true</span></li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md51"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md64"></a>
 Example Configuration File</h2>
 <p>Here's a complete example configuration file ( <span class="tt">config.json</span> ) used by the <span class="tt">create_client_by_config</span> method that demonstrates all available options:</p>
 <div class="fragment"><div class="line">{</div>
@@ -214,9 +214,9 @@ Example Configuration File</h2>
 <div class="line">        }</div>
 <div class="line">    }</div>
 <div class="line">}</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md52"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md65"></a>
 Authentication Methods</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md53"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md66"></a>
 Basic Authentication</h2>
 <p>Use username and password for HTTP Basic Authentication:</p>
 <div class="fragment"><div class="line">client = aas_client.create_client_by_url(</div>
@@ -224,14 +224,14 @@ Basic Authentication</h2>
 <div class="line">    basic_auth_username=<span class="stringliteral">&quot;admin&quot;</span>,</div>
 <div class="line">    basic_auth_password=<span class="stringliteral">&quot;password123&quot;</span></div>
 <div class="line">)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md54"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md67"></a>
 Bearer Token Authentication</h2>
 <p>Use a pre-obtained bearer token (provided as function parameter, not in config file):</p>
 <div class="fragment"><div class="line">client = aas_client.create_client_by_url(</div>
 <div class="line">    base_url=<span class="stringliteral">&quot;http://localhost:8080&quot;</span>,</div>
 <div class="line">    bearer_auth_token=<span class="stringliteral">&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...&quot;</span></div>
 <div class="line">)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md55"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md68"></a>
 OAuth2 Client Credentials</h2>
 <p>Use OAuth2 client credentials flow:</p>
 <div class="fragment"><div class="line">client = aas_client.create_client_by_url(</div>
@@ -240,7 +240,7 @@ OAuth2 Client Credentials</h2>
 <div class="line">    o_auth_client_secret=<span class="stringliteral">&quot;my-client-secret&quot;</span>,</div>
 <div class="line">    o_auth_token_url=<span class="stringliteral">&quot;http://auth-server/oauth/token&quot;</span></div>
 <div class="line">)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md56"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md69"></a>
 OAuth2 Password Grant</h2>
 <p>Use OAuth2 password grant flow:</p>
 <div class="fragment"><div class="line">client = aas_client.create_client_by_url(</div>
@@ -249,9 +249,9 @@ OAuth2 Password Grant</h2>
 <div class="line">    o_auth_client_secret=<span class="stringliteral">&quot;password&quot;</span>,</div>
 <div class="line">    o_auth_token_url=<span class="stringliteral">&quot;http://auth-server/oauth/token&quot;</span></div>
 <div class="line">)</div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md57"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md70"></a>
 Best Practices</h1>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md58"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md71"></a>
 Security</h2>
 <ol type="1">
 <li><b>Never hardcode credentials</b> in your source code</li>
@@ -268,7 +268,7 @@ Security</h2>
 <div class="line">    basic_auth_password=os.getenv(<span class="stringliteral">&quot;AAS_PASSWORD&quot;</span>),</div>
 <div class="line">    ssl_verify=<span class="keyword">True</span></div>
 <div class="line">)</div>
-</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md59"></a>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="autotoc_md72"></a>
 Configuration Management</h2>
 <ol type="1">
 <li><b>Use configuration files</b> for different environments</li>
@@ -295,7 +295,7 @@ Configuration Management</h2>
 <li><b>Implement retry logic</b> for transient failures</li>
 <li><b>Log configuration issues</b> for debugging</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md60"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md73"></a>
 Performance</h2>
 <ol type="1">
 <li><b>Reuse client instances</b> instead of creating new ones for each request</li>
@@ -303,14 +303,39 @@ Performance</h2>
 <li><b>Use connection pooling</b> for high-throughput scenarios</li>
 <li><b>Monitor response times</b> and adjust timeouts accordingly</li>
 </ol>
-<h2 class="doxsection"><a class="anchor" id="autotoc_md61"></a>
+<h2 class="doxsection"><a class="anchor" id="autotoc_md74"></a>
 Notes</h2>
 <ul>
 <li>When <span class="tt">ssl_verify</span> is set to <span class="tt">False</span>, SSL/TLS verification is disabled (⚠️ not recommended in production).</li>
 <li>Default timeouts are intentionally high for development; adjust for production usage.</li>
 <li>The client and wrappers support both <b>parameter-based</b> and <b>configuration file-based</b> setup.</li>
-<li>For detailed configuration options, authentication methods, and examples, see the <a class="el" href="md_docs_2configuration.html">Configuration Guide</a>. </li>
+<li>For detailed configuration options, authentication methods, and examples, see the <a class="el" href="md_docs_2configuration.html">Configuration Guide</a>.</li>
 </ul>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md75"></a>
+Custom authentication (unreleased)</h1>
+<p><span class="tt">request_auth: requests.auth.AuthBase | None = None</span> is a Python-only, keyword-only option on <span class="tt"><a class="el" href="namespaceaas__client.html">aas_client</a></span> and <span class="tt"><a class="el" href="namespacesdk__wrapper.html">sdk_wrapper</a></span>'s <span class="tt">create_by_url</span>, <span class="tt">create_by_dict</span>, <span class="tt">create_by_config</span>, on <span class="tt">SdkWrapper(...)</span>, and on <span class="tt">AasHttpClient.initialize()</span>. It is not a JSON configuration field. No additional configuration or Azure installation is required for existing applications.</p>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">Input  </th><th class="markdownTableHeadNone">Behavior  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Missing or None  </td><td class="markdownTableBodyNone">Existing native behavior and priority: OAuth, Basic, Bearer, No Auth.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">AuthBase with a stable true Bool value  </td><td class="markdownTableBodyNone">Original object installed as session.auth before the first request; AuthMethod.custom = 5.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Other type  </td><td class="markdownTableBodyNone">TypeError before allocating a session or making a request.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">False or raising Bool evaluation, including <b>len</b>  </td><td class="markdownTableBodyNone">Sanitized ValueError before session replacement or network activity.  </td></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone">Custom plus active Basic/OAuth/Bearer  </td><td class="markdownTableBodyNone">ValueError, no fallback or silent precedence.  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone">Empty/inactive native configuration sections  </td><td class="markdownTableBodyNone">Allowed; activity is checked after separate secret arguments are applied.  </td></tr>
+</table>
+<p>Auth objects must keep their Bool value true throughout use. Existing native Enum values and positional arguments are retained. The SDK does not acquire or cache custom tokens and <span class="tt">set_token()</span> is inert in custom mode. The same session serves repositories, registries, generic endpoint URLs and uploads. TLS, proxies, TrustEnv, timeout and encoded-ID settings continue to apply.</p>
+<p><span class="tt">AASAuthenticationError(RuntimeError)</span> is exported at package root. In custom mode it distinguishes final server 401/403 from normal missing-data results. Its message is constant; <span class="tt">status_code</span> is 401/403 or None for a provider failure. Provider code should translate failures using <span class="tt">raise AASAuthenticationError from
+None</span> to avoid exposing sensitive causes. Do not log raw tokens, responses or credential exceptions. Other statuses, notably 404, keep their existing contracts. Native methods retain their prior error handling without custom Auth.</p>
+<p>Caller response hooks run in Requests order before the SDK examines the remaining response, allowing caller challenge handling. Caller exceptions propagate; a foreign <span class="tt">requests.RequestException</span> may still be caught by legacy SDK handlers and become None/False. The SDK does not retry writes after an auth error. Any Auth object's own challenge/retry behavior remains the caller's responsibility.</p>
+<p><span class="tt">close()</span> on client/wrapper frees the SDK session once, clears API references and never closes Auth or credentials. Failed construction cleans its session while preserving the original error. Invalid reinitialization leaves the old session untouched; valid reinitialization closes it and rebuilds all API references. Explicit close failures propagate; do not keep using the detached client.</p>
+<p>The caller must constrain sensitive credentials to the intended API and control redirects: Requests can follow redirects without invoking Auth again. Generic endpoint methods still accept arbitrary URLs; no global SDK host/redirect policy is imposed. See the <a class="el" href="md_docs_2entra__authentication.html">Entra example</a> for a constrained HTTPS composition. Native OAuth's existing missing-scope and failed-renewal limitations remain documented in the <a class="el" href="md_docs_2authentication__contract.html">baseline</a>. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
 </div><!-- doc-content -->
