@@ -1,15 +1,14 @@
 # 📝 Changelog
 
-## [Unreleased] - Custom authentication candidate
+## [1.4.0] - 2026-12-10
 
-* Add keyword-only request_auth (AuthBase) across existing client/wrapper entry points.
+* Add keyword-only `request_auth` (`requests.auth.AuthBase`) across existing client/wrapper entry points for application-managed authentication, including Entra ID.
 * Preserve legacy defaults; reject invalid Bool values and active native/custom conflicts.
 * Export AASAuthenticationError for custom final 401/403 responses without write retries.
 * Add close() and failure cleanup while retaining caller ownership of credentials.
-* Add offline transport, lifecycle and verified TLS tests, an optional standalone
-  Entra example and an offline CI release prerequisite.
-* Candidate retains version 1.3.7 for local review; no new release is published.
-
+* Add offline transport, lifecycle and verified TLS tests
+* Add an optional Entra ID example for Client Secret and Managed Identity with HTTPS target binding, redirect refusal and separate credential cleanup; Azure Identity remains an optional application dependency.
+* Reject conflicting Workload Identity environments before Managed Identity credential construction while preserving hosting endpoint priority and explicit identity selection.
 
 ## [1.3.7] - 2026-11-30
 
