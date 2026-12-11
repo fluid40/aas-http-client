@@ -12,8 +12,8 @@ This guide explains how to configure and create an AAS (Asset Administration She
   - [Authentication Methods](#authentication-methods)
     - [Basic Authentication](#basic-authentication)
     - [Bearer Token Authentication](#bearer-token-authentication)
-    - [OAuth2 Client Credentials](#oauth2-client-credentials)
-    - [OAuth2 Password Grant](#oauth2-password-grant)
+    - [OAuth2 Authentication](#oauth2-authentication)
+    - [Native Entra Authentication](#native-entra-authentication)
   - [Best Practices](#best-practices)
     - [Security](#security)
     - [Configuration Management](#configuration-management)
@@ -129,7 +129,7 @@ client = aas_client.create_client_by_url(
 )
 ```
 
-### OAuth2 Client Credentials
+### OAuth2 Authentication
 
 Use OAuth2 client credentials flow:
 
@@ -142,8 +142,6 @@ client = aas_client.create_client_by_url(
 )
 ```
 
-### OAuth2 Password Grant
-
 Use OAuth2 password grant flow:
 
 ```python
@@ -154,6 +152,28 @@ client = aas_client.create_client_by_url(
     o_auth_token_url="http://auth-server/oauth/token"
 )
 ```
+
+### Native Entra Authentication
+
+Use AuthenticationSettings. Entra with CredentialType, Scope and mode-specific
+identity fields. The Entra section is explicit selection; it must not be combined
+with other active methods. The separate entra_client_secret keyword is never
+serialized. Null/absent Entra retains legacy behavior. See the
+[native Entra guide](native_entra_authentication.md) for all creation paths, 
+optional installation, preflight errors and SDK-owned credential
+lifetime. No new fields are required by existing applications.
+
+`AASAuthenticationError(RuntimeError)` is exported at package root. Native Entra
+raises it for token acquisition failures and HTTP 401/403; `status_code` is
+401/403 or None for a provider failure. Its message excludes sensitive details.
+404 and legacy authentication error handling retain their existing behavior.
+
+Client/wrapper `close()` releases the session and SDK-created Entra credential
+once and clears API references. Failed construction cleans up while preserving
+the original error. Invalid authentication configuration during reinitialization
+leaves the old session intact; valid reinitialization replaces its resources.
+Explicit close failures propagate. Do not use a closed client or reinitialize
+during active requests. No session thread-safety guarantee is added.
 
 ## Best Practices
 
@@ -217,27 +237,3 @@ client = aas_client.create_client_by_url(
 * Default timeouts are intentionally high for development; adjust for production usage.
 * The client and wrappers support both **parameter-based** and **configuration file-based** setup.
 * For detailed configuration options, authentication methods, and examples, see the [Configuration Guide](configuration.md).
-
-
-## Native Entra configuration
-
-Use AuthenticationSettings.Entra with CredentialType, Scope and mode-specific
-identity fields. The Entra section is explicit selection; it must not be combined
-with other active methods. The separate entra_client_secret keyword is never
-serialized. Null/absent Entra retains legacy behavior. See the
-[native Entra guide](native_entra_authentication.md) for all creation paths,
-optional installation, preflight errors and SDK-owned credential
-lifetime. No new fields are required by existing applications.
-
-
-`AASAuthenticationError(RuntimeError)` is exported at package root. Native Entra
-raises it for token acquisition failures and HTTP 401/403; `status_code` is
-401/403 or None for a provider failure. Its message excludes sensitive details.
-404 and legacy authentication error handling retain their existing behavior.
-
-Client/wrapper `close()` releases the session and SDK-created Entra credential
-once and clears API references. Failed construction cleans up while preserving
-the original error. Invalid authentication configuration during reinitialization
-leaves the old session intact; valid reinitialization replaces its resources.
-Explicit close failures propagate. Do not use a closed client or reinitialize
-during active requests. No session thread-safety guarantee is added.

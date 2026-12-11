@@ -10,7 +10,7 @@ import puremagic
 from basyx.aas import model
 
 from aas_http_client.classes.client.aas_client import AasHttpClient, _create_client
-from aas_http_client.classes.Configuration.config_classes import EntraConfig
+from aas_http_client.classes.Configuration.config_classes import EntraAuth
 from aas_http_client.classes.wrapper.attachment import Attachment
 from aas_http_client.classes.wrapper.pagination import (
     ReferencePaginatedData,
@@ -957,7 +957,7 @@ def create_by_url(
     encoded_ids: bool = True,  # noqa: FBT001, FBT002
     *,
     entra_client_secret: str = "",
-    entra_config: EntraConfig | None = None,
+    entra_auth: EntraAuth | None = None,
 ) -> SdkWrapper | None:
     """Create a wrapper for a AAS server connection from the given parameters.
 
@@ -998,10 +998,10 @@ def create_by_url(
         },
     }
 
-    if entra_config is not None:
-        if not isinstance(entra_config, EntraConfig):
-            raise TypeError("entra_config must be EntraConfig or None")
-        config_dict["AuthenticationSettings"]["Entra"] = entra_config.model_dump(by_alias=True)
+    if entra_auth is not None:
+        if not isinstance(entra_auth, EntraAuth):
+            raise TypeError("entra_auth must be EntraAuth or None")
+        config_dict["AuthenticationSettings"]["Entra"] = entra_auth.model_dump(by_alias=True)
 
     return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, entra_client_secret=entra_client_secret)
 

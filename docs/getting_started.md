@@ -13,6 +13,7 @@ This guide will walk you through installing and using `aas-http-client` .
     - [/submodel-descriptors/ Endpoints](#submodel-descriptors-endpoints)
     - [Experimental Endpoint Implementations](#experimental-endpoint-implementations)
     - [Generic Endpoint Implementations](#generic-endpoint-implementations)
+  - [Configure native Entra authentication](#configure-native-entra-authentication)
 
 ---
 
@@ -546,12 +547,11 @@ For the full list of available methods and signatures, see:
 
 * [Client API Reference](https://fluid40.github.io/aas-http-client/)
 
-
 ## Configure native Entra authentication
 
-See the [native Entra guide](native_entra_authentication.md) for installation,
-configuration and complete examples. Pass an Entra section to create_by_dict,
-create_by_config or SdkWrapper, or EntraConfig via entra_config to create_by_url.
+See the [native Entra guide](native_entra_authentication.md) for installation, 
+configuration and complete examples. Pass an Entra section to create_by_dict, 
+create_by_config or SdkWrapper, or EntraAuth via entra_config to create_by_url.
 Supply Client Secret separately using entra_client_secret. Install the optional
 [entra] extra for this mode. Existing no-auth/basic/OAuth/bearer calls need no changes.
 

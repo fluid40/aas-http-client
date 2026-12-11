@@ -1,7 +1,7 @@
 # Native Entra authentication (1.4.0, unpublished checkout)
 
 Entra is selectable through the existing factory/configuration flow:
-`create_by_* -> _create_client -> initialize -> _handle_auth_method`.
+`create_by_* -> _create_client -> initialize -> _handle_auth_method` .
 The SDK constructs, renews through Azure Identity, and closes its own credential.
 Applications no longer need to construct AuthBase for this native mode.
 
@@ -12,7 +12,7 @@ python -m pip install "aas-http-client[entra]"
 ```
 
 This describes the new checkout/candidate, not a claim that 1.4.0 is published.
-For this source tree, use `python -m pip install -e ".[entra]"`. The extra selects
+For this source tree, use `python -m pip install -e ".[entra]"` . The extra selects
 Azure Identity 1.27.0, whose actual identity selection is tested. Installing the
 base client does not install/import Azure Identity. Choosing native Entra without
 the extra raises an explicit ImportError before replacing a live client session.
@@ -51,7 +51,7 @@ finally:
 ```
 
 `create_by_dict()` accepts the same configuration dictionary and separate
-`entra_client_secret` keyword. The secret is held as a private model attribute,
+`entra_client_secret` keyword. The secret is held as a private model attribute, 
 excluded from repr/JSON. A ClientSecret property in the Entra JSON is rejected.
 No Key Vault, file loading or default credential discovery is performed by the SDK.
 
@@ -59,9 +59,9 @@ No Key Vault, file loading or default credential discovery is performed by the S
 
 ```python
 import os
-from aas_http_client import EntraConfig, sdk_wrapper
+from aas_http_client import EntraAuth, sdk_wrapper
 
-settings = EntraConfig(
+settings = EntraAuth(
     credential_type="client_secret",
     tenant_id="your-tenant-id",
     client_id="your-application-id",
@@ -78,10 +78,10 @@ finally:
     wrapper.close()
 ```
 
-Both URL factories accept EntraConfig via keyword-only `entra_config` and a
-separate keyword-only `entra_client_secret`. Existing positional arguments remain
+Both URL factories accept EntraAuth via keyword-only `entra_config` and a
+separate keyword-only `entra_client_secret` . Existing positional arguments remain
 valid. Dictionary/file factories and SdkWrapper(...) read Entra from their
-configuration and accept the same separate secret. EntraConfig is exported from
+configuration and accept the same separate secret. EntraAuth is exported from
 the package root. `get_auth_method()` returns AuthMethod.entra (6); all older values are unchanged; value 5 is reserved.
 
 ## Managed Identity
@@ -95,7 +95,7 @@ For system-assigned identity:
 }
 ```
 
-For user-assigned identity, add `ManagedIdentityClientId`. Do not supply TenantId,
+For user-assigned identity, add `ManagedIdentityClientId` . Do not supply TenantId, 
 ClientId or a client secret for this mode. Omitted ManagedIdentityClientId means
 system-assigned; a blank explicit value is rejected rather than silently choosing
 another identity. An Entra section explicitly selects this mode; an incomplete
@@ -113,23 +113,23 @@ environment variables are not modified. No DefaultAzureCredential or login UI.
 ## Validation, transport and ownership
 
 Native Entra is mutually exclusive with active Basic/OAuth/Bearer.
-Inactive legacy defaults are allowed. Conflicts, missing secrets,
+Inactive legacy defaults are allowed. Conflicts, missing secrets, 
 invalid HTTPS targets, disabled TLS verification and contradictory MI environment
-are rejected before session creation/replacement. EntraConfig validates required
+are rejected before session creation/replacement. EntraAuth validates required
 mode-specific fields; factories report invalid configuration as sanitized ValueError.
 This also corrects the former invalid Pydantic ValidationError-construction path.
 
-Direct clients can set `client.auth_settings.entra = settings`, supply a secret
-through `settings.set_client_secret(...)`, and call initialize(). Direct
+Direct clients can set `client.auth_settings.entra = settings` , supply a secret
+through `settings.set_client_secret(...)` , and call initialize(). Direct
 initialization creates no request; factories authenticate their first probe.
 Credentials are created only after validation, inside _handle_auth_method.
 
 The shared Entra AuthBase policy constrains HTTPS origin, port and decoded base
-path and rejects redirects before following. Azure Identity owns token caching;
+path and rejects redirects before following. Azure Identity owns token caching; 
 there is no second SDK cache. Provider/constructor failures are AASAuthenticationError
 with suppressed causes; final HTTP 401/403 carries status_code, while 404 keeps
 existing method results. No additional SDK write retry is added. Native set_token()
-is inert. Both the API session and credential transport retain proxy/TrustEnv,
+is inert. Both the API session and credential transport retain proxy/TrustEnv, 
 timeout and TLS settings; the credential uses the configured TimeOut for connect
 and read. TLS verification stays enabled. For private roots use the existing
 REQUESTS_CA_BUNDLE mechanism with TrustEnv enabled.

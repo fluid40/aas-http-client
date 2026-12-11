@@ -11,7 +11,7 @@ from unittest.mock import Mock
 import pytest
 from pydantic import ValidationError
 
-from aas_http_client import AASAuthenticationError, AasHttpClient, AuthMethod, EntraConfig, SdkWrapper, aas_client, sdk_wrapper
+from aas_http_client import AASAuthenticationError, AasHttpClient, AuthMethod, EntraAuth, SdkWrapper, aas_client, sdk_wrapper
 
 FACTORIES = ["client-url", "client-dict", "client-config", "wrapper-url", "wrapper-dict", "wrapper-config", "wrapper-constructor", "initialize"]
 SCOPE = "api://synthetic/.default"
@@ -64,7 +64,7 @@ def construct(request, http_server, monkeypatch, tmp_path):
 @pytest.mark.parametrize("mode", ["client_secret", "managed_identity"])
 def test_native_entra_works_at_all_entry_points(identity, construct, http_server, mode):
     module, credential = identity
-    settings = EntraConfig(
+    settings = EntraAuth(
         credential_type=mode,
         scope=SCOPE,
         **(
@@ -102,13 +102,13 @@ def test_native_entra_works_at_all_entry_points(identity, construct, http_server
 
 
 def test_configuration_has_no_secret_field():
-    settings = EntraConfig(CredentialType="client_secret", TenantId="tenant", ClientId="client", Scope=SCOPE)
+    settings = EntraAuth(CredentialType="client_secret", TenantId="tenant", ClientId="client", Scope=SCOPE)
     settings.set_client_secret(SECRET)
     assert SECRET not in settings.model_dump_json()
     assert SECRET not in repr(settings)
     assert AuthMethod.entra.value == 6
     with pytest.raises(ValidationError):
-        EntraConfig(CredentialType="client_secret", TenantId="tenant", ClientId="client", Scope=SCOPE, ClientSecret=SECRET)
+        EntraAuth(CredentialType="client_secret", TenantId="tenant", ClientId="client", Scope=SCOPE, ClientSecret=SECRET)
 
 
 @pytest.mark.parametrize(
@@ -123,14 +123,14 @@ def test_configuration_has_no_secret_field():
 )
 def test_invalid_models_never_become_no_auth(fields):
     with pytest.raises(ValidationError):
-        EntraConfig(**fields)
+        EntraAuth(**fields)
 
 
 @pytest.mark.parametrize("failure", ["missing-secret", "unexpected-secret", "basic", "oauth", "bearer", "http", "tls-off", "workload"])
 def test_invalid_selection_precedes_session_allocation(identity, monkeypatch, failure):
     module, credential = identity
     mode = "client_secret" if failure == "missing-secret" else "managed_identity"
-    settings = EntraConfig(credential_type=mode, scope=SCOPE, **({"tenant_id": "tenant", "client_id": "client"} if mode == "client_secret" else {}))
+    settings = EntraAuth(credential_type=mode, scope=SCOPE, **({"tenant_id": "tenant", "client_id": "client"} if mode == "client_secret" else {}))
     client = AasHttpClient(BaseUrl="http://aas.invalid" if failure == "http" else "https://aas.invalid", SslVerify=failure != "tls-off")
     client.auth_settings.entra = settings
     if failure == "unexpected-secret":
@@ -175,7 +175,7 @@ def test_missing_extra_is_clear_and_preserves_old_session(monkeypatch):
     session = client.get_session()
     close = Mock(wraps=session.close)
     session.close = close
-    client.auth_settings.entra = EntraConfig(credential_type="managed_identity", scope=SCOPE)
+    client.auth_settings.entra = EntraAuth(credential_type="managed_identity", scope=SCOPE)
     monkeypatch.setattr(impl, "import_module", Mock(side_effect=ImportError("synthetic-missing-extra")))
     try:
         with pytest.raises(ImportError, match="aas-http-client") as error:
@@ -193,7 +193,7 @@ def test_missing_extra_is_clear_and_preserves_old_session(monkeypatch):
 def test_native_failure_closes_owned_resources(identity, http_server, monkeypatch, failure, close_fails):
     module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    settings = EntraConfig(credential_type="managed_identity", scope=SCOPE)
+    settings = EntraAuth(credential_type="managed_identity", scope=SCOPE)
     if close_fails:
         credential.close.side_effect = RuntimeError("synthetic-cleanup")
     if failure in {"401", "403"}:
@@ -206,7 +206,7 @@ def test_native_failure_closes_owned_resources(identity, http_server, monkeypatc
         monkeypatch.setattr(aas_client, "ExperimentalImplementation", Mock(side_effect=LookupError("synthetic-build")))
     error_type = LookupError if failure == "api-build" else AASAuthenticationError
     with pytest.raises(error_type) as caught:
-        aas_client.create_by_url(http_server.base_url, entra_config=settings)
+        aas_client.create_by_url(http_server.base_url, entra_auth=settings)
     assert SECRET not in str(caught.value)
     assert credential.close.call_count == (0 if failure == "constructor" else 1)
 
@@ -216,7 +216,7 @@ def test_native_credential_transport_options_are_forwarded(identity):
     client = AasHttpClient(
         BaseUrl="https://aas.invalid", TrustEnv=False, TimeOut=17, HttpProxy="http://proxy.invalid", HttpsProxy="http://secure-proxy.invalid"
     )
-    client.auth_settings.entra = EntraConfig(credential_type="managed_identity", scope=SCOPE)
+    client.auth_settings.entra = EntraAuth(credential_type="managed_identity", scope=SCOPE)
     try:
         client.initialize()
         options = module.ManagedIdentityCredential.call_args.kwargs
@@ -233,7 +233,7 @@ def test_native_credential_transport_options_are_forwarded(identity):
 def test_native_reinitialization_creates_fresh_owned_credential(identity, http_server, monkeypatch):
     module, first = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     second = Mock(get_token=Mock(return_value=SimpleNamespace(token="synthetic-second", expires_on=time.time() + 3600)))  # noqa: S106
     module.ManagedIdentityCredential.return_value = second
     try:
@@ -252,7 +252,7 @@ def test_native_reinitialization_creates_fresh_owned_credential(identity, http_s
 def test_both_close_failures_preserve_first_and_attempt_credential(identity, http_server, monkeypatch):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     session = client.get_session()
     real_close = session.close
     first_error = RuntimeError("synthetic-session-close")
@@ -275,7 +275,7 @@ def test_both_close_failures_preserve_first_and_attempt_credential(identity, htt
 def test_native_redirects_are_refused(identity, http_server, monkeypatch, status):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     try:
         http_server.responses["GET", "/redirect"] = (status, {}, {"Location": "https://foreign.invalid/stolen"})
         http_server.requests.clear()
@@ -291,7 +291,7 @@ def test_native_redirects_are_refused(identity, http_server, monkeypatch, status
 def test_native_foreign_target_is_rejected_before_token(identity, http_server, monkeypatch):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     try:
         credential.get_token.reset_mock()
         with pytest.raises(AASAuthenticationError):
@@ -307,7 +307,7 @@ def test_invalid_target_does_not_log_embedded_credentials(identity, caplog):
     caplog.set_level("DEBUG")
     with pytest.raises(ValueError, match="HTTPS API base URL"):
         aas_client.create_by_url(
-            "https://user:" + SECRET + "@aas.invalid/api", entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE)
+            "https://user:" + SECRET + "@aas.invalid/api", entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE)
         )
     assert SECRET not in caplog.text
 
@@ -316,7 +316,7 @@ def test_invalid_target_does_not_log_embedded_credentials(identity, caplog):
 def test_native_to_basic_closes_owned_identity_and_removes_policy(identity, http_server, monkeypatch):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     try:
         client.auth_settings.entra = None
         client.auth_settings.basic_auth.username = "synthetic-user"
@@ -336,8 +336,8 @@ def test_native_to_basic_closes_owned_identity_and_removes_policy(identity, http
 def test_bad_native_reinitialization_keeps_live_owned_credential(identity, http_server, monkeypatch):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    settings = EntraConfig(credential_type="client_secret", scope=SCOPE, tenant_id="tenant", client_id="client")
-    client = aas_client.create_by_url(http_server.base_url, entra_config=settings, entra_client_secret=SECRET)
+    settings = EntraAuth(credential_type="client_secret", scope=SCOPE, tenant_id="tenant", client_id="client")
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=settings, entra_client_secret=SECRET)
     session = client.get_session()
     try:
         client.auth_settings.entra.set_client_secret("")
@@ -355,7 +355,7 @@ def test_bad_native_reinitialization_keeps_live_owned_credential(identity, http_
 def test_explicit_credential_close_failure_is_not_repeated(identity, http_server, monkeypatch):
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     credential.close.side_effect = LookupError("synthetic-credential-close")
     with pytest.raises(LookupError, match="synthetic-credential-close"):
         client.close()

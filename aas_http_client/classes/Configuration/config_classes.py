@@ -107,10 +107,11 @@ class OAuth(BaseModel):
         return self._client_secret
 
 
-class EntraConfig(BaseModel):
+class EntraAuth(BaseModel):
     """Explicit native Entra selection; client secrets are never configuration data."""
 
     model_config = ConfigDict(populate_by_name=True, extra="forbid", hide_input_in_errors=True, validate_assignment=True)
+
     credential_type: Literal["client_secret", "managed_identity"] = Field(alias="CredentialType")
     scope: str = Field(alias="Scope", min_length=1)
     tenant_id: str = Field(default="", alias="TenantId")
@@ -160,7 +161,7 @@ class AuthenticationConfig(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True, arbitrary_types_allowed=True)
 
-    entra: EntraConfig | None = Field(default=None, alias="Entra", description="Explicit native Entra authentication.")
+    entra: EntraAuth | None = Field(default=None, alias="Entra", description="Explicit native Entra authentication.")
     basic_auth: BasicAuth = Field(default_factory=BasicAuth, alias="BasicAuth", description="Basic authentication configuration.")
     o_auth: OAuth = Field(
         default_factory=OAuth,

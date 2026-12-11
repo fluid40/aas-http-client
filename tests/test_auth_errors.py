@@ -4,7 +4,7 @@
 import pytest
 import requests
 
-from aas_http_client import AASAuthenticationError, AasHttpClient, EntraConfig, aas_client
+from aas_http_client import AASAuthenticationError, AasHttpClient, EntraAuth, aas_client
 from tests.test_native_entra import identity as identity  # noqa: PLC0414 -- share fake Azure fixture
 
 MARKER = "synthetic-sensitive-marker"
@@ -40,7 +40,7 @@ OPERATIONS = [
 def native_client(identity, http_server, monkeypatch):
     _module, _credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope="scope"))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope="scope"))
     try:
         yield client
     finally:

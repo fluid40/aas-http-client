@@ -18,7 +18,7 @@ import requests
 from azure.core.credentials import AccessToken
 from azure.identity import AzureCliCredential, ClientSecretCredential, DefaultAzureCredential, ManagedIdentityCredential, WorkloadIdentityCredential
 
-from aas_http_client import AASAuthenticationError, EntraConfig, aas_client
+from aas_http_client import AASAuthenticationError, EntraAuth, aas_client
 
 SELECTORS = (
     "AZURE_AUTHORITY_HOST",
@@ -94,8 +94,8 @@ def isolated_identity(monkeypatch):
 
 
 def probe_managed_identity(explicit_id=None):
-    settings = EntraConfig(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
-    client = aas_client.create_by_url("https://aas.synthetic/api", entra_config=settings)
+    settings = EntraAuth(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
+    client = aas_client.create_by_url("https://aas.synthetic/api", entra_auth=settings)
     try:
         client.get_root()
     finally:
