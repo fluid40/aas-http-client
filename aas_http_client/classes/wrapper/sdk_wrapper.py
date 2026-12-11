@@ -8,9 +8,9 @@ from typing import Any
 
 import puremagic
 from basyx.aas import model
-from requests.auth import AuthBase
 
 from aas_http_client.classes.client.aas_client import AasHttpClient, _create_client
+from aas_http_client.classes.Configuration.config_classes import EntraAuth
 from aas_http_client.classes.wrapper.attachment import Attachment
 from aas_http_client.classes.wrapper.pagination import (
     ReferencePaginatedData,
@@ -116,17 +116,23 @@ class SdkWrapper:
         o_auth_client_secret: str = "",
         bearer_auth_token: str = "",
         *,
-        request_auth: AuthBase | None = None,
+        entra_client_secret: str = "",
     ):
         """Initializes the wrapper with the given configuration.
 
         :param configuration: Dictionary containing the BaSyx server connection settings.
         :param basic_auth_password: Password for the BaSyx server interface client, defaults to "".
         :param o_auth_client_secret: Client secret for OAuth authentication, defaults to "".
-        :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+        :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
         :param bearer_auth_token: Bearer token for authentication, defaults to "".
         """
-        client = _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+        client = _create_client(
+            configuration,
+            basic_auth_password,
+            o_auth_client_secret,
+            bearer_auth_token,
+            entra_client_secret=entra_client_secret,
+        )
 
         if not client:
             raise ValueError("Failed to create AAS HTTP client with the provided configuration.")
@@ -135,7 +141,7 @@ class SdkWrapper:
         self.base_url = client.base_url
 
     def close(self) -> None:
-        """Release the client's session; caller Auth and credentials remain open."""
+        """Release the client's session and SDK-created Entra credentials."""
         self._client.close()
 
     def set_log_intensity(self, intensity: LogIntensity):
@@ -950,7 +956,8 @@ def create_by_url(
     trust_env: bool = True,  # noqa: FBT001, FBT002
     encoded_ids: bool = True,  # noqa: FBT001, FBT002
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
+    entra_auth: EntraAuth | None = None,
 ) -> SdkWrapper | None:
     """Create a wrapper for a AAS server connection from the given parameters.
 
@@ -960,7 +967,8 @@ def create_by_url(
     :param o_auth_client_id: Client ID for OAuth authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
     :param o_auth_token_url: Token URL for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_auth: Optional native Entra configuration, excluding secrets.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :param http_proxy: HTTP proxy URL, defaults to ""
     :param https_proxy: HTTPS proxy URL, defaults to ""
@@ -990,7 +998,12 @@ def create_by_url(
         },
     }
 
-    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    if entra_auth is not None:
+        if not isinstance(entra_auth, EntraAuth):
+            raise TypeError("entra_auth must be EntraAuth or None")
+        config_dict["AuthenticationSettings"]["Entra"] = entra_auth.model_dump(by_alias=True)
+
+    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, entra_client_secret=entra_client_secret)
 
 
 def create_by_dict(
@@ -999,19 +1012,25 @@ def create_by_dict(
     o_auth_client_secret: str = "",
     bearer_auth_token: str = "",
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
 ) -> SdkWrapper | None:
     """Create a wrapper for a AAS server connection from the given configuration.
 
     :param configuration: Dictionary containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of SdkWrapper initialized with the provided parameters or None if initialization fails
     """
     _logger.debug("Create AAS server wrapper from dictionary.")
-    return SdkWrapper(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    return SdkWrapper(
+        configuration,
+        basic_auth_password,
+        o_auth_client_secret,
+        bearer_auth_token,
+        entra_client_secret=entra_client_secret,
+    )
 
 
 def create_by_config(
@@ -1020,14 +1039,14 @@ def create_by_config(
     o_auth_client_secret: str = "",
     bearer_auth_token: str = "",
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
 ) -> SdkWrapper | None:
     """Create a wrapper for a AAS server connection from a given configuration file.
 
     :param config_file: Path to the configuration file containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of SdkWrapper initialized with the provided parameters or None if initialization fails
     """
@@ -1043,7 +1062,13 @@ def create_by_config(
             _logger.error(f"Configuration file '{config_file}' is not a valid JSON file: {e}")
             return None
         _logger.debug(f"Configuration file '{config_file}' found.")
-    return SdkWrapper(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    return SdkWrapper(
+        configuration,
+        basic_auth_password,
+        o_auth_client_secret,
+        bearer_auth_token,
+        entra_client_secret=entra_client_secret,
+    )
 
 
 # endregion

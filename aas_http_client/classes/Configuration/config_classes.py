@@ -1,6 +1,8 @@
 """Basic Authentication Configuration."""
 
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, model_validator
 
 
 class BearerAuth(BaseModel):
@@ -105,6 +107,52 @@ class OAuth(BaseModel):
         return self._client_secret
 
 
+class EntraAuth(BaseModel):
+    """Explicit native Entra selection; client secrets are never configuration data."""
+
+    model_config = ConfigDict(populate_by_name=True, extra="forbid", hide_input_in_errors=True, validate_assignment=True)
+
+    credential_type: Literal["client_secret", "managed_identity"] = Field(alias="CredentialType")
+    scope: str = Field(alias="Scope", min_length=1)
+    tenant_id: str = Field(default="", alias="TenantId")
+    client_id: str = Field(default="", alias="ClientId")
+    managed_identity_client_id: str | None = Field(default=None, alias="ManagedIdentityClientId")
+    _client_secret: str = PrivateAttr(default="")
+
+    @model_validator(mode="after")
+    def validate_identity(self):
+        """Require mode-specific identity inputs instead of silently choosing another mode."""
+        if not self.scope.strip():
+            raise ValueError("An Entra target API scope is required")
+        if self.credential_type == "client_secret":
+            if not self.tenant_id.strip() or not self.client_id.strip():
+                raise ValueError("Entra Client Secret requires TenantId and ClientId")
+            if self.managed_identity_client_id is not None:
+                raise ValueError("ManagedIdentityClientId is only valid for Managed Identity")
+        elif self.tenant_id or self.client_id:
+            raise ValueError("Use ManagedIdentityClientId for Managed Identity, without TenantId or ClientId")
+        if self.managed_identity_client_id is not None and not self.managed_identity_client_id.strip():
+            raise ValueError("ManagedIdentityClientId must not be blank")
+        return self
+
+    def set_client_secret(self, secret: str) -> None:
+        """Set a separately supplied secret without serializing it or exposing its value."""
+        if not isinstance(secret, str):
+            raise TypeError("Entra client secret must be a string")
+        self._client_secret = secret
+
+    def get_client_secret(self) -> str:
+        """Return the secret for credential construction only."""
+        return self._client_secret
+
+    def validate_credentials(self) -> None:
+        """An explicitly selected but incomplete identity must never become No Auth."""
+        if self.credential_type == "client_secret" and not self._client_secret.strip():
+            raise ValueError("Entra Client Secret requires a separately supplied client secret")
+        if self.credential_type == "managed_identity" and self._client_secret:
+            raise ValueError("Client secrets are not valid for Managed Identity")
+
+
 class AuthenticationConfig(BaseModel):
     """Authentication Configuration.
 
@@ -113,6 +161,7 @@ class AuthenticationConfig(BaseModel):
 
     model_config = ConfigDict(populate_by_name=True, arbitrary_types_allowed=True)
 
+    entra: EntraAuth | None = Field(default=None, alias="Entra", description="Explicit native Entra authentication.")
     basic_auth: BasicAuth = Field(default_factory=BasicAuth, alias="BasicAuth", description="Basic authentication configuration.")
     o_auth: OAuth = Field(
         default_factory=OAuth,

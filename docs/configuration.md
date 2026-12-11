@@ -12,8 +12,8 @@ This guide explains how to configure and create an AAS (Asset Administration She
   - [Authentication Methods](#authentication-methods)
     - [Basic Authentication](#basic-authentication)
     - [Bearer Token Authentication](#bearer-token-authentication)
-    - [OAuth2 Client Credentials](#oauth2-client-credentials)
-    - [OAuth2 Password Grant](#oauth2-password-grant)
+    - [OAuth2 Authentication](#oauth2-authentication)
+    - [Native Entra Authentication](#native-entra-authentication)
   - [Best Practices](#best-practices)
     - [Security](#security)
     - [Configuration Management](#configuration-management)
@@ -27,11 +27,12 @@ There are three ways to create a client:
 * by providing a configuration dictionary ( `create_client_by_dict` )
 * by loading a JSON configuration file ( `create_client_by_config` )
 
-Three authentication methods are supported:
+Native authentication supports the following methods:
 
 * Basic Auth (username + password)
 * Bearer Token
 * OAuth2 ( `client_credentials` or `password` grant)
+* Entra (`client_secret` or `managed_identity`), through optional [native Entra configuration](native_entra_authentication.md)
 
 Sensitive values like passwords, client secrets, and bearer tokens are always passed as function parameters — never stored in configuration files.
 
@@ -128,7 +129,7 @@ client = aas_client.create_client_by_url(
 )
 ```
 
-### OAuth2 Client Credentials
+### OAuth2 Authentication
 
 Use OAuth2 client credentials flow:
 
@@ -141,8 +142,6 @@ client = aas_client.create_client_by_url(
 )
 ```
 
-### OAuth2 Password Grant
-
 Use OAuth2 password grant flow:
 
 ```python
@@ -153,6 +152,28 @@ client = aas_client.create_client_by_url(
     o_auth_token_url="http://auth-server/oauth/token"
 )
 ```
+
+### Native Entra Authentication
+
+Use AuthenticationSettings. Entra with CredentialType, Scope and mode-specific
+identity fields. The Entra section is explicit selection; it must not be combined
+with other active methods. The separate entra_client_secret keyword is never
+serialized. Null/absent Entra retains legacy behavior. See the
+[native Entra guide](native_entra_authentication.md) for all creation paths, 
+optional installation, preflight errors and SDK-owned credential
+lifetime. No new fields are required by existing applications.
+
+`AASAuthenticationError(RuntimeError)` is exported at package root. Native Entra
+raises it for token acquisition failures and HTTP 401/403; `status_code` is
+401/403 or None for a provider failure. Its message excludes sensitive details.
+404 and legacy authentication error handling retain their existing behavior.
+
+Client/wrapper `close()` releases the session and SDK-created Entra credential
+once and clears API references. Failed construction cleans up while preserving
+the original error. Invalid authentication configuration during reinitialization
+leaves the old session intact; valid reinitialization replaces its resources.
+Explicit close failures propagate. Do not use a closed client or reinitialize
+during active requests. No session thread-safety guarantee is added.
 
 ## Best Practices
 
@@ -216,54 +237,3 @@ client = aas_client.create_client_by_url(
 * Default timeouts are intentionally high for development; adjust for production usage.
 * The client and wrappers support both **parameter-based** and **configuration file-based** setup.
 * For detailed configuration options, authentication methods, and examples, see the [Configuration Guide](configuration.md).
-
-
-## Custom authentication (unreleased)
-
-`request_auth: requests.auth.AuthBase | None = None` is a Python-only,
-keyword-only option on `aas_client` and `sdk_wrapper`'s `create_by_url`,
-`create_by_dict`, `create_by_config`, on `SdkWrapper(...)`, and on
-`AasHttpClient.initialize()`. It is not a JSON configuration field. No additional
-configuration or Azure installation is required for existing applications.
-
-| Input | Behavior |
-| --- | --- |
-| Missing or None | Existing native behavior and priority: OAuth, Basic, Bearer, No Auth. |
-| AuthBase with a stable true Bool value | Original object installed as session.auth before the first request; AuthMethod.custom = 5. |
-| Other type | TypeError before allocating a session or making a request. |
-| False or raising Bool evaluation, including __len__ | Sanitized ValueError before session replacement or network activity. |
-| Custom plus active Basic/OAuth/Bearer | ValueError, no fallback or silent precedence. |
-| Empty/inactive native configuration sections | Allowed; activity is checked after separate secret arguments are applied. |
-
-Auth objects must keep their Bool value true throughout use. Existing native
-Enum values and positional arguments are retained. The SDK does not acquire or
-cache custom tokens and `set_token()` is inert in custom mode. The same session
-serves repositories, registries, generic endpoint URLs and uploads. TLS, proxies,
-TrustEnv, timeout and encoded-ID settings continue to apply.
-
-`AASAuthenticationError(RuntimeError)` is exported at package root. In custom
-mode it distinguishes final server 401/403 from normal missing-data results. Its
-message is constant; `status_code` is 401/403 or None for a provider failure.
-Provider code should translate failures using `raise AASAuthenticationError from
-None` to avoid exposing sensitive causes. Do not log raw tokens, responses or
-credential exceptions. Other statuses, notably 404, keep their existing contracts.
-Native methods retain their prior error handling without custom Auth.
-
-Caller response hooks run in Requests order before the SDK examines the remaining
-response, allowing caller challenge handling. Caller exceptions propagate; a
-foreign `requests.RequestException` may still be caught by legacy SDK handlers
-and become None/False. The SDK does not retry writes after an auth error. Any
-Auth object's own challenge/retry behavior remains the caller's responsibility.
-
-`close()` on client/wrapper frees the SDK session once, clears API references and
-never closes Auth or credentials. Failed construction cleans its session while
-preserving the original error. Invalid reinitialization leaves the old session
-untouched; valid reinitialization closes it and rebuilds all API references.
-Explicit close failures propagate; do not keep using the detached client.
-
-The caller must constrain sensitive credentials to the intended API and control
-redirects: Requests can follow redirects without invoking Auth again. Generic
-endpoint methods still accept arbitrary URLs; no global SDK host/redirect policy
-is imposed. See the [Entra example](entra_authentication.md) for a constrained
-HTTPS composition. Native OAuth's existing missing-scope and failed-renewal
-limitations remain documented in the [baseline](authentication_contract.md).

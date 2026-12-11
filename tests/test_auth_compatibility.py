@@ -1,4 +1,4 @@
-"""Legacy behavior without request_auth; known limitations are not safety promises."""
+"""Legacy authentication behavior; known limitations are not safety promises."""
 
 # Test assertions intentionally use Python's assert statement.
 # ruff: noqa: S101
@@ -342,3 +342,23 @@ def test_local_fixture_records_uploads_and_redirects(legacy_client, http_server)
     assert b"synthetic-image" in upload["body"]
     assert legacy_client.get_endpoint(f"{http_server.base_url}/redirect") == {"result": []}
     assert [event["path"] for event in http_server.requests[1:]] == ["/redirect", "/destination"]
+
+
+@pytest.mark.parametrize(
+    "entry",
+    [
+        aas_client.create_by_url,
+        aas_client.create_by_dict,
+        aas_client.create_by_config,
+        sdk_wrapper.create_by_url,
+        sdk_wrapper.create_by_dict,
+        sdk_wrapper.create_by_config,
+        SdkWrapper,
+        AasHttpClient.initialize,
+    ],
+)
+def test_only_configured_authentication_is_public(entry):
+    import inspect  # noqa: PLC0415 -- signature regression check
+
+    assert "request_auth" not in inspect.signature(entry).parameters
+    assert set(AuthMethod.__members__) == {"No", "basic_auth", "o_auth", "bearer", "entra"}

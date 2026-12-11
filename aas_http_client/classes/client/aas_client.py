@@ -10,7 +10,7 @@ from typing import Any
 import requests
 from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
 from requests import Session
-from requests.auth import AuthBase, HTTPBasicAuth
+from requests.auth import HTTPBasicAuth
 
 from aas_http_client.classes.client.implementations import (
     AuthMethod,
@@ -22,7 +22,7 @@ from aas_http_client.classes.client.implementations import (
     TokenData,
     get_token,
 )
-from aas_http_client.classes.Configuration.config_classes import AuthenticationConfig
+from aas_http_client.classes.Configuration.config_classes import AuthenticationConfig, EntraAuth
 from aas_http_client.utilities.constants import LogIntensity
 from aas_http_client.utilities.http_helper import (
     STATUS_CODE_200,
@@ -35,7 +35,7 @@ _logger = logging.getLogger(__name__)
 
 
 class AASAuthenticationError(RuntimeError):
-    """Custom authentication failed without exposing credentials or response data."""
+    """Authentication failed without exposing credentials or response data."""
 
     def __init__(self, status_code: int | None = None):
         """Record an optional HTTP denial status; provider failures have no status."""
@@ -44,7 +44,7 @@ class AASAuthenticationError(RuntimeError):
 
 
 def _check_auth_response(response: requests.Response, **_kwargs) -> requests.Response:
-    """Check the result after caller Auth hooks have handled any challenge."""
+    """Reject native Entra authentication and permission denials."""
     if response.status_code in (401, 403):
         # Cleanup must not replace the authentication error or leak its cause.
         with suppress(Exception):
@@ -96,26 +96,15 @@ class AasHttpClient(BaseModel):
     experimental: ExperimentalImplementation | None = Field(default=None)
     submodel_registry: SubmodelRegistryImplementation | None = Field(default=None)
     _cached_token: TokenData | None = PrivateAttr(default=None)
+    _entra_credential: Any = PrivateAttr(default=None)
     _log_intensity: LogIntensity = PrivateAttr(default=LogIntensity.HIGH)
 
-    def initialize(self, *, request_auth: AuthBase | None = None):
-        """Initialize the shared transport and choose native or caller-supplied Auth.
+    def initialize(self):
+        """Initialize the shared transport and choose the configured authentication method.
 
-        :param request_auth: AuthBase with a stable true Bool value, excluding active native auth.
-        :raises TypeError: If request_auth is neither None nor AuthBase.
-        :raises ValueError: If its Bool value is invalid or native auth is active.
+        :raises ValueError: If explicit authentication settings are invalid or conflicting.
         """
-        if request_auth is not None:
-            if not isinstance(request_auth, AuthBase):
-                raise TypeError("request_auth must be a requests.auth.AuthBase instance")
-            try:
-                valid_auth = bool(request_auth)
-            except Exception:
-                raise ValueError("request_auth must have a stable true Bool value") from None
-            if not valid_auth:
-                raise ValueError("request_auth must have a stable true Bool value")
-            if any((self.auth_settings.basic_auth.is_active(), self.auth_settings.o_auth.is_active(), self.auth_settings.bearer_auth.is_active())):
-                raise ValueError("request_auth and active native authentication are mutually exclusive")
+        self._validate_auth_configuration()
 
         self.close()
         try:
@@ -123,12 +112,7 @@ class AasHttpClient(BaseModel):
 
             self._session = requests.Session()
 
-            if request_auth is not None:
-                self._auth_method = AuthMethod.custom
-                self._session.auth = request_auth
-                self._session.hooks["response"].append(_check_auth_response)
-            else:
-                self._handle_auth_method()
+            self._handle_auth_method()
 
             self._session.verify = self.ssl_verify
             self._session.trust_env = self.trust_env
@@ -157,22 +141,42 @@ class AasHttpClient(BaseModel):
                 self.close()
             raise
 
+    def _validate_auth_configuration(self) -> None:
+        """Validate explicit selections before releasing any existing session."""
+        if self.auth_settings.entra is not None:
+            from aas_http_client.classes.client.implementations.entra_auth import validate_entra_configuration  # noqa: PLC0415 -- avoid public error import cycle
+
+            # Reject conflicting credentials before replacing the session instead of silently choosing one method.
+            if any((self.auth_settings.basic_auth.is_active(), self.auth_settings.o_auth.is_active(), self.auth_settings.bearer_auth.is_active())):
+                raise ValueError("Entra and active Basic/OAuth/Bearer authentication are mutually exclusive")
+            validate_entra_configuration(self.auth_settings.entra, self.base_url, ssl_verify=self.ssl_verify)
+
     def close(self) -> None:
-        """Release the owned session once, without closing caller Auth or credentials.
+        """Release the session and SDK-created Entra credentials once.
 
         Closed clients must not be used for further requests. Explicit close errors
         propagate; cleanup during a failed construction preserves the original error.
         """
         session = self._session
+        credential = self._entra_credential
         self._session = None
+        self._entra_credential = None
         self.shells = None
         self.submodels = None
         self.shell_registry = None
         self.submodel_registry = None
         self.experimental = None
         self._cached_token = None
-        if session is not None:
-            session.close()
+        try:
+            if session is not None:
+                session.close()
+        except BaseException:
+            with suppress(BaseException):
+                if credential is not None:
+                    credential.close()
+            raise
+        if credential is not None:
+            credential.close()
 
     def set_log_intensity(self, intensity: LogIntensity):
         """Set the log intensity level for the client.
@@ -204,7 +208,17 @@ class AasHttpClient(BaseModel):
 
     def _handle_auth_method(self):
         """Handles the authentication method based on the provided settings."""
-        if self.auth_settings.o_auth.is_active():
+        if self.auth_settings.entra is not None:
+            from aas_http_client.classes.client.implementations.entra_auth import EntraAuth, create_credential  # noqa: PLC0415 -- avoid public error import cycle
+
+            settings = self.auth_settings.entra
+            proxies = {scheme: url for scheme, url in (("http", self.http_proxy), ("https", self.https_proxy)) if url}
+            self._entra_credential = create_credential(settings, trust_env=self.trust_env, time_out=self.time_out, proxies=proxies)
+            self._session.auth = EntraAuth(self._entra_credential, settings.scope, self.base_url)
+            self._session.hooks["response"].append(_check_auth_response)
+            self._auth_method = AuthMethod.entra
+
+        elif self.auth_settings.o_auth.is_active():
             self._auth_method = AuthMethod.o_auth
             _logger.debug(
                 f"Authentication method: OAuth | '{self.auth_settings.o_auth.client_id}' | '{self.auth_settings.o_auth.token_url}' | '{self.auth_settings.o_auth.grant_type}'"
@@ -429,7 +443,8 @@ def create_by_url(  # noqa: PLR0913
     trust_env: bool = True,  # noqa: FBT001, FBT002
     encoded_ids: bool = True,  # noqa: FBT001, FBT002
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
+    entra_auth: EntraAuth | None = None,
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from the given parameters.
 
@@ -439,7 +454,8 @@ def create_by_url(  # noqa: PLR0913
     :param o_auth_client_id: Client ID for OAuth authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
     :param o_auth_token_url: Token URL for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_auth: Optional native Entra configuration, excluding secrets.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :param http_proxy: HTTP proxy URL, defaults to ""
     :param https_proxy: HTTPS proxy URL, defaults to ""
@@ -450,7 +466,8 @@ def create_by_url(  # noqa: PLR0913
     :param encoded_ids: If enabled, all IDs used in API requests have to be base64-encoded
     :return: An instance of AasHttpClient initialized with the provided parameters or None if connection fails
     """
-    _logger.info(f"Create AAS server http client from URL '{base_url}'.")
+    # The unvalidated URL may contain credentials; log the target only after successful initialization.
+    _logger.info("Create AAS server http client from URL.")
     config_dict: dict[str, Any] = {}
     config_dict["BaseUrl"] = base_url
     config_dict["HttpProxy"] = http_proxy
@@ -469,7 +486,12 @@ def create_by_url(  # noqa: PLR0913
         },
     }
 
-    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    if entra_auth is not None:
+        if not isinstance(entra_auth, EntraAuth):
+            raise TypeError("entra_auth must be EntraAuth or None")
+        config_dict["AuthenticationSettings"]["Entra"] = entra_auth.model_dump(by_alias=True)
+
+    return create_by_dict(config_dict, basic_auth_password, o_auth_client_secret, bearer_auth_token, entra_client_secret=entra_client_secret)
 
 
 def create_by_dict(
@@ -478,20 +500,26 @@ def create_by_dict(
     o_auth_client_secret: str = "",
     bearer_auth_token: str = "",
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from the given configuration.
 
     :param configuration: Dictionary containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of AasHttpClient initialized with the provided parameters or None if validation fails
     """
     _logger.info("Create AAS server http client from dictionary.")
 
-    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    return _create_client(
+        configuration,
+        basic_auth_password,
+        o_auth_client_secret,
+        bearer_auth_token,
+        entra_client_secret=entra_client_secret,
+    )
 
 
 def create_by_config(
@@ -500,14 +528,14 @@ def create_by_config(
     o_auth_client_secret: str = "",
     bearer_auth_token: str = "",
     *,
-    request_auth: AuthBase | None = None,
+    entra_client_secret: str = "",
 ) -> AasHttpClient | None:
     """Create a HTTP client for a AAS server connection from a given configuration file.
 
     :param config_file: Path to the configuration file containing the AAS server connection settings
     :param basic_auth_password: Password for the AAS server basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An instance of AasHttpClient initialized with the provided parameters or None if validation fails
     """
@@ -525,11 +553,22 @@ def create_by_config(
             return None
         _logger.debug(f"Configuration  file '{config_file}' found.")
 
-    return _create_client(configuration, basic_auth_password, o_auth_client_secret, bearer_auth_token, request_auth=request_auth)
+    return _create_client(
+        configuration,
+        basic_auth_password,
+        o_auth_client_secret,
+        bearer_auth_token,
+        entra_client_secret=entra_client_secret,
+    )
 
 
 def _create_client(
-    config_dict: dict, basic_auth_password: str, o_auth_client_secret: str, bearer_auth_token: str, *, request_auth: AuthBase | None = None
+    config_dict: dict,
+    basic_auth_password: str,
+    o_auth_client_secret: str,
+    bearer_auth_token: str,
+    *,
+    entra_client_secret: str = "",
 ) -> AasHttpClient | None:
     """Create and initialize an AAS HTTP client from configuration dictionary.
 
@@ -539,23 +578,27 @@ def _create_client(
     :param config_dict: Dictionary containing AAS server settings
     :param basic_auth_password: Password for basic authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
-    :param request_auth: Optional Requests AuthBase with a stable true Bool value; excludes active native auth.
+    :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :return: An initialized and connected AasHttpClient instance or None if connection fails
-    :raises ValidationError: If the configuration dictionary is invalid
+    :raises ValueError: If the configuration dictionary is invalid
     :raises TimeoutError: If connection to the server times out
     """
     try:
         client = AasHttpClient.model_validate(config_dict)
-    except ValidationError as ve:
-        raise ValidationError(f"Invalid BaSyx server configuration file: {ve}") from ve
+    except ValidationError:
+        # Pydantic errors can include secret input values; suppress both their text and the chained traceback.
+        raise ValueError("Invalid AAS server configuration") from None
 
     client.auth_settings.basic_auth.set_password(basic_auth_password)
     client.auth_settings.o_auth.set_client_secret(o_auth_client_secret)
     client.auth_settings.bearer_auth.set_token(bearer_auth_token)
+    if client.auth_settings.entra is not None:
+        client.auth_settings.entra.set_client_secret(entra_client_secret)
+    elif entra_client_secret:
+        raise ValueError("entra_client_secret requires Entra configuration")
 
     _logger.debug("Using server configuration:")
-    _logger.debug(f"BaseUrl: '{client.base_url}'")
     _logger.debug(f"TimeOut: '{client.time_out}'")
     _logger.debug(f"HttpsProxy: '{client.https_proxy}'")
     _logger.debug(f"HttpProxy: '{client.http_proxy}'")
@@ -565,7 +608,8 @@ def _create_client(
     _logger.debug(f"EncodedIds: '{client.encoded_ids}'.")
 
     try:
-        client.initialize(request_auth=request_auth)
+        client.initialize()
+        _logger.debug(f"BaseUrl: '{client.base_url}'")
         connected = __connect_to_api(client)
     except BaseException:
         # Cleanup must not hide an Auth/hook/transport failure, including cancellation.

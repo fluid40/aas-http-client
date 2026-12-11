@@ -5,25 +5,8 @@ from unittest.mock import Mock
 
 import pytest
 import requests
-from requests.auth import AuthBase
 
-from aas_http_client import AASAuthenticationError, AASConnectionError, AasHttpClient, AuthMethod, aas_client, sdk_wrapper
-
-
-class OwnedAuth(AuthBase):
-    def __init__(self):
-        self.close = Mock()
-        self.credential = Mock()
-        self.failure = None
-        self.hook = None
-
-    def __call__(self, request):
-        if self.failure is not None:
-            raise self.failure
-        request.headers["Authorization"] = "Synthetic lifecycle"
-        if self.hook is not None:
-            request.register_hook("response", self.hook)
-        return request
+from aas_http_client import AasHttpClient, aas_client
 
 
 def _fail_session_close(session):
@@ -53,24 +36,6 @@ def sessions(monkeypatch):
         original.close(session)
 
 
-@pytest.mark.parametrize("module", [aas_client, sdk_wrapper], ids=["client", "wrapper"])
-def test_close_is_idempotent_and_does_not_close_auth(http_server, sessions, module):
-    auth = OwnedAuth()
-    result = module.create_by_url(http_server.base_url, trust_env=False, request_auth=auth)
-    client = result.get_client() if module is sdk_wrapper else result
-    result.close()
-    result.close()
-    sessions[0].close.assert_called_once_with()
-    auth.close.assert_not_called()
-    auth.credential.close.assert_not_called()
-    assert client.get_session() is None
-    assert client.shells is None
-    assert client.submodels is None
-    assert client.shell_registry is None
-    assert client.submodel_registry is None
-    assert client.experimental is None
-
-
 def test_close_before_initialization_is_harmless(http_server, sessions):
     client = AasHttpClient(BaseUrl=http_server.base_url)
     client.close()
@@ -93,53 +58,6 @@ def test_native_sessions_are_also_owned(http_server, sessions, mode):
     client.close()
     client.close()
     sessions[0].close.assert_called_once_with()
-
-
-@pytest.mark.parametrize("module", [aas_client, sdk_wrapper], ids=["client", "wrapper"])
-@pytest.mark.parametrize("close_fails", [False, True])
-@pytest.mark.parametrize("failure", ["401", "403", "404", "provider", "hook", "json", "empty"])
-def test_factory_failures_close_sessions_and_preserve_errors(http_server, sessions, monkeypatch, module, close_fails, failure):
-    auth = OwnedAuth()
-    error = LookupError("synthetic-original-error")
-    if failure in {"401", "403", "404"}:
-        for path in ("/shells", "/submodels", "/shell-descriptors", "/submodel-descriptors"):
-            http_server.responses["GET", path] = (int(failure), {}, {})
-        expected = AASConnectionError if failure == "404" else AASAuthenticationError
-    elif failure == "provider":
-        auth.failure = error
-        expected = LookupError
-    elif failure == "hook":
-
-        def fail(response, **_kwargs):
-            response.close()
-            raise error
-
-        auth.hook = fail
-        expected = LookupError
-    elif failure == "json":
-        http_server.responses["GET", "/shells"] = (200, b"{", {})
-        expected = ValueError
-    else:
-        http_server.responses["GET", "/shells"] = (200, {}, {})
-        expected = TimeoutError
-    if close_fails:
-        create = aas_client.requests.Session
-
-        def create_with_failed_close():
-            session = create()
-            _fail_session_close(session)
-            return session
-
-        monkeypatch.setattr(aas_client.requests, "Session", create_with_failed_close)
-    with pytest.raises(expected) as caught:
-        module.create_by_url(http_server.base_url, connection_time_out=0, trust_env=False, request_auth=auth)
-    if failure in {"provider", "hook"}:
-        assert caught.value is error
-    assert len(sessions) == 1
-    sessions[0].close.assert_called_once_with()
-    auth.close.assert_not_called()
-    auth.credential.close.assert_not_called()
-    assert len(http_server.requests) == {"provider": 0, "hook": 1, "json": 1, "401": 1, "403": 1, "404": 4, "empty": 1}[failure]
 
 
 @pytest.mark.parametrize(
@@ -176,49 +94,6 @@ def test_initialization_failure_cleans_partially_built_client(http_server, sessi
     assert http_server.requests == []
 
 
-def test_reinitialization_rebuilds_every_api_and_removes_custom_hooks(http_server, sessions):
-    auth = OwnedAuth()
-    client = AasHttpClient(BaseUrl=http_server.base_url, TrustEnv=False)
-    client.initialize(request_auth=auth)
-    old_apis = (client.shells, client.submodels, client.shell_registry, client.submodel_registry, client.experimental)
-    try:
-        assert client.get_root() == {"result": []}
-        client.auth_settings.basic_auth.username = "synthetic-user"
-        client.auth_settings.basic_auth.set_password("synthetic-password")
-        client.initialize()
-        sessions[0].close.assert_called_once_with()
-        assert client.get_session() is sessions[1]
-        assert client.get_auth_method() == AuthMethod.basic_auth
-        assert sessions[1].hooks["response"] == []
-        new_apis = (client.shells, client.submodels, client.shell_registry, client.submodel_registry, client.experimental)
-        for old, new in zip(old_apis, new_apis, strict=True):
-            assert new is not old
-            assert new._session is sessions[1]  # noqa: SLF001 -- verify rebuilt transport references
-        http_server.responses["GET", "/shells/id"] = (401, {}, {})
-        assert client.shells.get_asset_administration_shell_by_id("id") is None
-        assert http_server.requests[-1]["authorization"].startswith("Basic ")
-        auth.close.assert_not_called()
-        auth.credential.close.assert_not_called()
-    finally:
-        client.close()
-
-
-def test_custom_to_custom_uses_new_object_and_one_hook(http_server, sessions):
-    first, second = OwnedAuth(), OwnedAuth()
-    client = AasHttpClient(BaseUrl=http_server.base_url, TrustEnv=False)
-    client.initialize(request_auth=first)
-    client.initialize(request_auth=second)
-    try:
-        sessions[0].close.assert_called_once_with()
-        assert client.get_session().auth is second
-        assert len(client.get_session().hooks["response"]) == 1
-        assert client.get_root() == {"result": []}
-        first.close.assert_not_called()
-        second.close.assert_not_called()
-    finally:
-        client.close()
-
-
 def test_oauth_reinitialization_does_not_reuse_previous_session_token(http_server, sessions):
     client = aas_client.create_by_url(
         http_server.base_url,
@@ -234,38 +109,6 @@ def test_oauth_reinitialization_does_not_reuse_previous_session_token(http_serve
         assert http_server.requests[-1]["authorization"] == "Bearer synthetic-token-2"
         sessions[0].close.assert_called_once_with()
         assert len([r for r in http_server.requests if r["path"] == "/token"]) == 2
-    finally:
-        client.close()
-
-
-def test_shared_auth_survives_one_client_closing(http_server, sessions):
-    auth = OwnedAuth()
-    first = aas_client.create_by_url(http_server.base_url, trust_env=False, request_auth=auth)
-    second = sdk_wrapper.create_by_url(http_server.base_url, trust_env=False, request_auth=auth)
-    try:
-        first.close()
-        assert second.get_client().get_session().auth is auth
-        assert second.get_client().get_root() == {"result": []}
-        auth.close.assert_not_called()
-        auth.credential.close.assert_not_called()
-    finally:
-        first.close()
-        second.close()
-    for session in sessions:
-        session.close.assert_called_once_with()
-
-
-def test_rejected_new_auth_does_not_close_existing_session(http_server, sessions):
-    client = AasHttpClient(BaseUrl=http_server.base_url, TrustEnv=False)
-    client.initialize(request_auth=OwnedAuth())
-    api = client.shells
-    try:
-        with pytest.raises(TypeError):
-            client.initialize(request_auth=object())
-        assert len(sessions) == 1
-        sessions[0].close.assert_not_called()
-        assert client.shells is api
-        assert client.get_root() == {"result": []}
     finally:
         client.close()
 

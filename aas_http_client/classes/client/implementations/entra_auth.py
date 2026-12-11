@@ -1,12 +1,14 @@
-"""Standalone application example; azure-identity is optional and imported by main."""
+"""Concrete Entra policy and lazy credential construction; no token cache in the SDK."""
 
 import os
 import time
+from importlib import import_module
 from urllib.parse import unquote, urlsplit
 
 from requests.auth import AuthBase
 
-from aas_http_client import AASAuthenticationError, aas_client
+from aas_http_client.classes.client.aas_client import AASAuthenticationError
+from aas_http_client.classes.Configuration.config_classes import EntraAuth as EntraSettings
 
 
 def _https_target(url):
@@ -30,14 +32,13 @@ def _https_target(url):
 
 
 class EntraAuth(AuthBase):
-    """Application composition example: Azure Identity owns token caching/renewal.
+    """Entra request policy: Azure Identity owns token caching/renewal.
 
-    This class borrows its credential. The application closes the SDK client and
-    credential separately after requests finish. It makes no concurrency promise.
+    The client owns the credential and its lifecycle. No concurrency promise is made.
     """
 
     def __init__(self, credential, scope: str, base_url: str):
-        """Borrow the credential and bind this example to an explicit HTTPS API."""
+        """Bind the credential to an explicit HTTPS API."""
         if not isinstance(scope, str) or not scope.strip():
             raise ValueError("The target API scope is required")
         try:
@@ -84,38 +85,52 @@ class EntraAuth(AuthBase):
         return response
 
 
-def main():
-    """Choose one explicit noninteractive credential from application environment."""
-    from azure.identity import ClientSecretCredential, ManagedIdentityCredential  # noqa: PLC0415 -- optional example dependency
+def validate_managed_identity_environment() -> None:
+    """Preserve Azure 1.27 hosting priority while refusing implicit Workload Identity."""
+    workload = all(os.environ.get(name) for name in ("AZURE_AUTHORITY_HOST", "AZURE_TENANT_ID", "AZURE_FEDERATED_TOKEN_FILE"))
+    if workload and not os.environ.get("IDENTITY_ENDPOINT") and not os.environ.get("MSI_ENDPOINT"):
+        raise ValueError("Managed Identity was selected but the environment selects Workload Identity")
 
-    base_url = os.environ["AAS_BASE_URL"]
-    scope = os.environ["AAS_SCOPE"]
-    kind = os.environ["AAS_CREDENTIAL_TYPE"]
-    if kind == "client_secret":
-        credential = ClientSecretCredential(
-            tenant_id=os.environ["AZURE_TENANT_ID"],
-            client_id=os.environ["AZURE_CLIENT_ID"],
-            client_secret=os.environ["AZURE_CLIENT_SECRET"],
-        )
-    elif kind == "managed_identity":
-        # Azure Identity 1.27.0 selects Workload Identity from these variables,
-        # independently of AZURE_CLIENT_ID, unless a hosting endpoint takes priority.
-        workload_environment = all(os.environ.get(name) for name in ("AZURE_AUTHORITY_HOST", "AZURE_TENANT_ID", "AZURE_FEDERATED_TOKEN_FILE"))
-        if workload_environment and not os.environ.get("IDENTITY_ENDPOINT") and not os.environ.get("MSI_ENDPOINT"):
-            raise ValueError("Managed Identity was selected but the environment selects Workload Identity")
-        credential = ManagedIdentityCredential(client_id=os.environ.get("AAS_MANAGED_IDENTITY_CLIENT_ID") or None)
-    else:
-        raise ValueError("Choose client_secret or managed_identity")
+
+def _azure_identity():
+    """Import the optional dependency only for explicitly selected native Entra."""
     try:
-        auth = EntraAuth(credential, scope, base_url)
-        client = aas_client.create_by_url(base_url, request_auth=auth)
-        try:
-            client.get_root()
-        finally:
-            client.close()
-    finally:
-        credential.close()
+        return import_module("azure.identity")
+    except ImportError:
+        raise ImportError("Entra authentication requires: pip install aas-http-client[entra]") from None
 
 
-if __name__ == "__main__":
-    main()
+def validate_entra_configuration(settings: EntraSettings, base_url: str, *, ssl_verify: bool) -> None:
+    """Reject invalid native settings before changing or allocating client resources."""
+    settings.validate_identity()
+    settings.validate_credentials()
+    try:
+        _https_target(base_url)
+    except (ValueError, AttributeError, UnicodeError):
+        raise ValueError("Entra authentication requires an unambiguous HTTPS API base URL") from None
+    if not ssl_verify:
+        raise ValueError("Entra authentication requires TLS certificate verification")
+    if settings.credential_type == "managed_identity":
+        validate_managed_identity_environment()
+    _azure_identity()
+
+
+def create_credential(settings: EntraSettings, *, trust_env: bool, time_out: int, proxies: dict):
+    """Construct exactly the chosen credential; its transport is owned by Azure Identity."""
+    identity = _azure_identity()
+    options = {
+        "use_env_settings": trust_env,
+        "connection_verify": True,
+        "connection_timeout": time_out,
+        "read_timeout": time_out,
+        "proxies": proxies,
+        "logging_enable": False,
+    }
+    try:
+        if settings.credential_type == "client_secret":
+            return identity.ClientSecretCredential(
+                tenant_id=settings.tenant_id, client_id=settings.client_id, client_secret=settings.get_client_secret(), **options
+            )
+        return identity.ManagedIdentityCredential(client_id=settings.managed_identity_client_id, **options)
+    except Exception:
+        raise AASAuthenticationError from None

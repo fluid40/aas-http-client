@@ -4,9 +4,7 @@ pydantic>=2.14.3
 requests>=2.34.2
 basyx-python-sdk==2.2.0
 puremagic==2.2.0
-
-# Development and tooling
-# Ephemeral test CA/certificates only; not a runtime library dependency.
+azure-identity==1.27.0
 cryptography>=46.0.0
 pytest>=9.2.0
 pytest-cov>=7.1.0

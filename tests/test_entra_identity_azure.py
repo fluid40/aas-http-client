@@ -18,15 +18,13 @@ import requests
 from azure.core.credentials import AccessToken
 from azure.identity import AzureCliCredential, ClientSecretCredential, DefaultAzureCredential, ManagedIdentityCredential, WorkloadIdentityCredential
 
-from aas_http_client import AASAuthenticationError
-from tests.test_entra_example import example as example  # noqa: PLC0414 -- share the pytest fixture
+from aas_http_client import AASAuthenticationError, EntraAuth, aas_client
 
 SELECTORS = (
     "AZURE_AUTHORITY_HOST",
     "AZURE_TENANT_ID",
     "AZURE_FEDERATED_TOKEN_FILE",
     "AZURE_CLIENT_ID",
-    "AAS_MANAGED_IDENTITY_CLIENT_ID",
     "IDENTITY_ENDPOINT",
     "IDENTITY_HEADER",
     "IDENTITY_SERVER_THUMBPRINT",
@@ -48,8 +46,6 @@ def isolated_identity(monkeypatch):
     assert importlib.metadata.version("azure-identity") == "1.27.0"
     for key in SELECTORS:
         monkeypatch.delenv(key, raising=False)
-    for key, value in {"AAS_CREDENTIAL_TYPE": "managed_identity", "AAS_BASE_URL": "https://aas.synthetic/api", "AAS_SCOPE": SCOPE}.items():
-        monkeypatch.setenv(key, value)
     workload = Mock(return_value=AccessToken("synthetic-workload", int(time.time()) + 3600))
     monkeypatch.setattr(WorkloadIdentityCredential, "get_token", workload)
     forbidden = Mock(side_effect=AssertionError("Unexpected credential fallback"))
@@ -97,6 +93,15 @@ def isolated_identity(monkeypatch):
     assert unexpected == []
 
 
+def probe_managed_identity(explicit_id=None):
+    settings = EntraAuth(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
+    client = aas_client.create_by_url("https://aas.synthetic/api", entra_auth=settings)
+    try:
+        client.get_root()
+    finally:
+        client.close()
+
+
 def set_workload(monkeypatch):
     for key, value in WORKLOAD.items():
         monkeypatch.setenv(key, value)
@@ -115,31 +120,27 @@ def test_raw_sdk_reproduces_workload_selection(isolated_identity, monkeypatch, e
 
 
 @pytest.mark.parametrize(("environment_id", "explicit_id"), [("synthetic-environment-id", None), (None, "synthetic-explicit"), (None, None)])
-def test_example_blocks_real_sdk_workload_selection(example, isolated_identity, monkeypatch, environment_id, explicit_id):
+def test_native_factory_blocks_real_sdk_workload_selection(isolated_identity, monkeypatch, environment_id, explicit_id):
     workload, traffic = isolated_identity
     set_workload(monkeypatch)
     if environment_id:
         monkeypatch.setenv("AZURE_CLIENT_ID", environment_id)
-    if explicit_id:
-        monkeypatch.setenv("AAS_MANAGED_IDENTITY_CLIENT_ID", explicit_id)
     with pytest.raises(ValueError, match="Managed Identity"):
-        example.main()
+        probe_managed_identity(explicit_id)
     workload.assert_not_called()
     assert traffic == []
 
 
 @pytest.mark.parametrize("explicit_id", [None, "synthetic-explicit"])
 @pytest.mark.parametrize("old_pattern", [False, True])
-def test_real_imds_selection_is_simulated(example, isolated_identity, monkeypatch, explicit_id, old_pattern):
+def test_real_imds_selection_is_simulated(isolated_identity, monkeypatch, explicit_id, old_pattern):
     workload, traffic = isolated_identity
     # An environment Client ID alone must not replace the explicit application choice.
     monkeypatch.setenv("AZURE_CLIENT_ID", "synthetic-unselected")
     if old_pattern:
         monkeypatch.setenv("AZURE_TENANT_ID", WORKLOAD["AZURE_TENANT_ID"])
         monkeypatch.setenv("AZURE_FEDERATED_TOKEN_FILE", WORKLOAD["AZURE_FEDERATED_TOKEN_FILE"])
-    if explicit_id:
-        monkeypatch.setenv("AAS_MANAGED_IDENTITY_CLIENT_ID", explicit_id)
-    example.main()
+    probe_managed_identity(explicit_id)
     workload.assert_not_called()
     tokens = [r for r in traffic if urlsplit(r.url).hostname == "169.254.169.254"]
     assert tokens
@@ -153,7 +154,7 @@ def test_real_imds_selection_is_simulated(example, isolated_identity, monkeypatc
     ("endpoint", "explicit_id"),
     [("IDENTITY_ENDPOINT", None), ("IDENTITY_ENDPOINT", "synthetic-explicit"), ("MSI_ENDPOINT", None), ("MSI_ENDPOINT", "synthetic-explicit")],
 )
-def test_real_hosting_selection_precedes_workload(example, isolated_identity, monkeypatch, endpoint, explicit_id):
+def test_real_hosting_selection_precedes_workload(isolated_identity, monkeypatch, endpoint, explicit_id):
     workload, traffic = isolated_identity
     set_workload(monkeypatch)
     host = "identity.synthetic" if endpoint == "IDENTITY_ENDPOINT" else "msi.synthetic"
@@ -162,9 +163,7 @@ def test_real_hosting_selection_precedes_workload(example, isolated_identity, mo
         monkeypatch.setenv("IDENTITY_HEADER", "synthetic-hosting-header")
     if endpoint == "MSI_ENDPOINT" and explicit_id:
         monkeypatch.setenv("MSI_SECRET", "synthetic-ml-header")
-    if explicit_id:
-        monkeypatch.setenv("AAS_MANAGED_IDENTITY_CLIENT_ID", explicit_id)
-    example.main()
+    probe_managed_identity(explicit_id)
     workload.assert_not_called()
     token_requests = [r for r in traffic if urlsplit(r.url).hostname == host]
     assert token_requests
@@ -175,18 +174,18 @@ def test_real_hosting_selection_precedes_workload(example, isolated_identity, mo
     assert all(r.headers["Authorization"] == "Bearer synthetic-managed" for r in traffic if urlsplit(r.url).hostname == "aas.synthetic")
 
 
-def test_incomplete_hosting_does_not_fall_back(example, isolated_identity, monkeypatch):
+def test_incomplete_hosting_does_not_fall_back(isolated_identity, monkeypatch):
     workload, traffic = isolated_identity
     set_workload(monkeypatch)
     monkeypatch.setenv("IDENTITY_ENDPOINT", "http://identity.synthetic/token")
     with pytest.raises(AASAuthenticationError):
-        example.main()
+        probe_managed_identity()
     workload.assert_not_called()
     assert traffic == []
 
 
 @pytest.mark.parametrize("endpoint", ["IDENTITY_ENDPOINT", "MSI_ENDPOINT"])
-def test_hosting_token_failure_never_changes_identity(example, isolated_identity, monkeypatch, endpoint):
+def test_hosting_token_failure_never_changes_identity(isolated_identity, monkeypatch, endpoint):
     workload, traffic = isolated_identity
     set_workload(monkeypatch)
     host = "identity.synthetic" if endpoint == "IDENTITY_ENDPOINT" else "msi.synthetic"
@@ -202,7 +201,7 @@ def test_hosting_token_failure_never_changes_identity(example, isolated_identity
 
     monkeypatch.setattr(requests.Session, "send", reject)
     with pytest.raises(AASAuthenticationError):
-        example.main()
+        probe_managed_identity()
     workload.assert_not_called()
     assert traffic
     assert all(urlsplit(request.url).hostname == host for request in traffic)
