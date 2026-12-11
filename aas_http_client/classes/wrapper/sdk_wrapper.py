@@ -967,7 +967,7 @@ def create_by_url(
     :param o_auth_client_id: Client ID for OAuth authentication, defaults to ""
     :param o_auth_client_secret: Client secret for OAuth authentication, defaults to ""
     :param o_auth_token_url: Token URL for OAuth authentication, defaults to ""
-    :param entra_config: Optional native Entra configuration, excluding secrets.
+    :param entra_auth: Optional native Entra configuration, excluding secrets.
     :param entra_client_secret: Separately supplied native Entra client secret; never serialized.
     :param bearer_auth_token: Bearer token for authentication, defaults to ""
     :param http_proxy: HTTP proxy URL, defaults to ""

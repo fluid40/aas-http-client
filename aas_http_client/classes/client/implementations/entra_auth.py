@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 from requests.auth import AuthBase
 
 from aas_http_client.classes.client.aas_client import AASAuthenticationError
-from aas_http_client.classes.Configuration.config_classes import EntraAuth
+from aas_http_client.classes.Configuration.config_classes import EntraAuth as EntraSettings
 
 
 def _https_target(url):
@@ -100,7 +100,7 @@ def _azure_identity():
         raise ImportError("Entra authentication requires: pip install aas-http-client[entra]") from None
 
 
-def validate_entra_configuration(settings: EntraAuth, base_url: str, *, ssl_verify: bool) -> None:
+def validate_entra_configuration(settings: EntraSettings, base_url: str, *, ssl_verify: bool) -> None:
     """Reject invalid native settings before changing or allocating client resources."""
     settings.validate_identity()
     settings.validate_credentials()
@@ -115,7 +115,7 @@ def validate_entra_configuration(settings: EntraAuth, base_url: str, *, ssl_veri
     _azure_identity()
 
 
-def create_credential(settings: EntraAuth, *, trust_env: bool, time_out: int, proxies: dict):
+def create_credential(settings: EntraSettings, *, trust_env: bool, time_out: int, proxies: dict):
     """Construct exactly the chosen credential; its transport is owned by Azure Identity."""
     identity = _azure_identity()
     options = {
