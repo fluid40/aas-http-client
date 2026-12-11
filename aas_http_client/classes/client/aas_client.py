@@ -308,7 +308,7 @@ class AasHttpClient(BaseModel):
 
         return None
 
-    def get_endpoint(self, end_point_url: str) -> None | dict:
+    def get_endpoint(self, end_point_url: str) -> dict | None:
         """Generic GET request for endpoint.
 
         :param end_point_url: The endpoint URL to send the GET request to.
@@ -331,7 +331,7 @@ class AasHttpClient(BaseModel):
 
         return None
 
-    def put_endpoint(self, end_point_url: str, request_body: dict) -> None | dict:
+    def put_endpoint(self, end_point_url: str, request_body: dict) -> dict | None:
         """Generic PUT request for endpoint.
 
         :param end_point_url: The endpoint URL to send the PUT request to.
@@ -355,7 +355,7 @@ class AasHttpClient(BaseModel):
 
         return None
 
-    def post_endpoint(self, end_point_url: str, request_body: dict) -> None | dict:
+    def post_endpoint(self, end_point_url: str, request_body: dict) -> dict | None:
         """Generic POST request for endpoint.
 
         :param end_point_url: The endpoint URL to send the POST request to.
@@ -379,7 +379,7 @@ class AasHttpClient(BaseModel):
 
         return None
 
-    def patch_endpoint(self, end_point_url: str, request_body: dict) -> None | dict:
+    def patch_endpoint(self, end_point_url: str, request_body: dict) -> dict | None:
         """Generic PATCH request for endpoint.
 
         :param end_point_url: The endpoint URL to send the PATCH request to.
@@ -403,7 +403,7 @@ class AasHttpClient(BaseModel):
 
         return None
 
-    def delete_endpoint(self, end_point_url: str) -> None | dict:
+    def delete_endpoint(self, end_point_url: str) -> dict | None:
         """Generic DELETE request for endpoint.
 
         :param end_point_url: The endpoint URL to send the DELETE request to.
