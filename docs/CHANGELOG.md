@@ -1,11 +1,9 @@
 # 📝 Changelog
 
-## [1.4.1] - 2026-12-10
+## [1.4.2] - 2026-12-11
 
-* Add native `AuthenticationSettings.Entra` / `EntraAuth` through existing client/wrapper factories for Client Secret and Managed Identity, with separately supplied client secrets.
-* Add the optional `[entra]` extra; native credentials are created and closed by the SDK.
-* Remove `request_auth` and `AuthMethod.custom`; authentication is selected exclusively through `_handle_auth_method()` from configured built-in methods.
-* Update authentication documentation, regression tests and CI for native Entra support.
+* ✨Feat: Add Entra authentication method.
+* 🧹Chore: Publish inline type information with the PEP 561 `py.typed` marker.
 
 ## [1.4.0] - 2026-12-10
 
