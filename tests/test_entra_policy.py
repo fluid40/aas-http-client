@@ -9,7 +9,7 @@ import pytest
 from requests import Request
 
 from aas_http_client import AASAuthenticationError, AasHttpClient, EntraAuth, aas_client
-from aas_http_client.classes.client.implementations.entra_auth import EntraAuth
+from aas_http_client.classes.client.implementations.entra_auth import EntraAuth as EntraRequestAuth
 from tests.test_native_entra import identity as identity  # noqa: PLC0414 -- share fake Azure fixture
 
 
@@ -53,7 +53,7 @@ def test_policy_uses_real_https_and_current_credential_token(identity, http_serv
 )
 def test_policy_rejects_bad_base_targets(credential, url):
     with pytest.raises(ValueError, match="HTTPS API target"):
-        EntraAuth(credential, "api://synthetic/.default", url)
+        EntraRequestAuth(credential, "api://synthetic/.default", url)
     credential.get_token.assert_not_called()
 
 
@@ -70,7 +70,7 @@ def test_policy_rejects_bad_base_targets(credential, url):
     ],
 )
 def test_policy_refuses_foreign_target_before_token_and_header(credential, url):
-    auth = EntraAuth(credential, "api://synthetic/.default", "https://example.invalid/api")
+    auth = EntraRequestAuth(credential, "api://synthetic/.default", "https://example.invalid/api")
     request = Request("GET", url, headers={"Authorization": "synthetic-stale"}).prepare()
     with pytest.raises(AASAuthenticationError):
         auth(request)
@@ -81,14 +81,14 @@ def test_policy_refuses_foreign_target_before_token_and_header(credential, url):
 @pytest.mark.parametrize("token", ["", "contains space", "line\nbreak", "nonascii-\u00e4", None])
 def test_policy_rejects_unusable_tokens(credential, token):
     credential.get_token.return_value.token = token
-    auth = EntraAuth(credential, "scope", "https://example.invalid/api")
+    auth = EntraRequestAuth(credential, "scope", "https://example.invalid/api")
     with pytest.raises(AASAuthenticationError):
         auth(Request("GET", "https://example.invalid/api/x").prepare())
 
 
 def test_policy_rejects_expiring_token(credential):
     credential.get_token.return_value.expires_on = time.time() + 5
-    auth = EntraAuth(credential, "scope", "https://example.invalid/api")
+    auth = EntraRequestAuth(credential, "scope", "https://example.invalid/api")
     with pytest.raises(AASAuthenticationError):
         auth(Request("GET", "https://example.invalid/api/x").prepare())
 

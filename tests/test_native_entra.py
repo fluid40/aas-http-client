@@ -43,7 +43,7 @@ def construct(request, http_server, monkeypatch, tmp_path):
         module = sdk_wrapper if request.param.startswith("wrapper") else aas_client
         kind = request.param.split("-")[-1]
         if kind == "url":
-            return module.create_by_url(http_server.base_url, entra_config=settings, entra_client_secret=secret)
+            return module.create_by_url(http_server.base_url, entra_auth=settings, entra_client_secret=secret)
         if kind == "dict":
             return module.create_by_dict(config, entra_client_secret=secret)
         if kind == "config":
@@ -306,9 +306,7 @@ def test_invalid_target_does_not_log_embedded_credentials(identity, caplog):
     module.ManagedIdentityCredential.assert_not_called()
     caplog.set_level("DEBUG")
     with pytest.raises(ValueError, match="HTTPS API base URL"):
-        aas_client.create_by_url(
-            "https://user:" + SECRET + "@aas.invalid/api", entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE)
-        )
+        aas_client.create_by_url("https://user:" + SECRET + "@aas.invalid/api", entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE))
     assert SECRET not in caplog.text
 
 
