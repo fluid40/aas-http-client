@@ -43,7 +43,7 @@ var NAVTREE =
       [ "Progress and next dependency", "md_docs_2authentication__contract.html#autotoc_md11", null ]
     ] ],
     [ "📝 Changelog", "md_docs_2CHANGELOG.html", [
-      [ "[1.4.2] - 2026-12-11", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
+      [ "[1.4.3] - 2026-12-11", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
       [ "[1.4.0] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md14", null ],
       [ "[1.3.7] - 2026-11-30", "md_docs_2CHANGELOG.html#autotoc_md15", null ],
       [ "[1.3.6] - 2026-11-12", "md_docs_2CHANGELOG.html#autotoc_md16", null ],
