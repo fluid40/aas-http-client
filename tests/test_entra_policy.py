@@ -8,7 +8,7 @@ from unittest.mock import Mock
 import pytest
 from requests import Request
 
-from aas_http_client import AASAuthenticationError, AasHttpClient, EntraConfig, aas_client
+from aas_http_client import AASAuthenticationError, AasHttpClient, EntraAuth, aas_client
 from aas_http_client.classes.client.implementations.entra_auth import EntraAuth
 from tests.test_native_entra import identity as identity  # noqa: PLC0414 -- share fake Azure fixture
 
@@ -23,7 +23,7 @@ def test_policy_uses_real_https_and_current_credential_token(identity, http_serv
     _module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
     base = http_server.base_url + "/api"
-    client = aas_client.create_by_url(base, entra_config=EntraConfig(credential_type="managed_identity", scope="api://synthetic/.default"))
+    client = aas_client.create_by_url(base, entra_auth=EntraAuth(credential_type="managed_identity", scope="api://synthetic/.default"))
     try:
         credential.get_token.return_value.token = "synthetic-next"  # noqa: S105 -- synthetic token
         assert client.get_endpoint(base + "/submodels?limit=1") == {"result": []}
@@ -99,7 +99,7 @@ def test_policy_refuses_real_https_redirects(identity, http_server, monkeypatch,
     _module, _credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
     http_server.responses["GET", "/redirect"] = (status, {}, {"Location": "https://other.invalid/stolen"})
-    client = aas_client.create_by_url(http_server.base_url, entra_config=EntraConfig(credential_type="managed_identity", scope="scope"))
+    client = aas_client.create_by_url(http_server.base_url, entra_auth=EntraAuth(credential_type="managed_identity", scope="scope"))
     try:
         http_server.requests.clear()
         with pytest.raises(AASAuthenticationError):
@@ -115,7 +115,7 @@ def test_policy_refuses_real_https_redirects(identity, http_server, monkeypatch,
 def test_native_factory_selects_one_credential_and_closes_after_client(identity, http_server, monkeypatch, kind, denied):
     module, credential = identity
     monkeypatch.setenv("REQUESTS_CA_BUNDLE", http_server.ca_file)
-    settings = EntraConfig(
+    settings = EntraAuth(
         credential_type=kind,
         scope="api://synthetic/.default",
         **(
@@ -138,7 +138,7 @@ def test_native_factory_selects_one_credential_and_closes_after_client(identity,
     def connect():
         client = aas_client.create_by_url(
             http_server.base_url,
-            entra_config=settings,
+            entra_auth=settings,
             entra_client_secret="synthetic-secret" if kind == "client_secret" else "",
         )
         try:

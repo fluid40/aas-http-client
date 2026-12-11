@@ -6,7 +6,7 @@ from itertools import product
 
 import pytest
 
-from aas_http_client import AasHttpClient, EntraConfig
+from aas_http_client import AasHttpClient, EntraAuth
 from tests.test_native_entra import identity as identity  # noqa: PLC0414 -- share fake Azure fixture
 
 WORKLOAD_KEYS = ("AZURE_AUTHORITY_HOST", "AZURE_TENANT_ID", "AZURE_FEDERATED_TOKEN_FILE")
@@ -15,7 +15,7 @@ MARKER = "synthetic-sensitive-value"
 
 def initialize_native():
     client = AasHttpClient(BaseUrl="https://aas.invalid")
-    client.auth_settings.entra = EntraConfig(
+    client.auth_settings.entra = EntraAuth(
         credential_type="managed_identity", scope="scope", managed_identity_client_id=os.environ.get("AAS_MANAGED_IDENTITY_CLIENT_ID") or None
     )
     try:
@@ -94,7 +94,7 @@ def test_client_secret_is_unchanged_in_workload_environment(identity, monkeypatc
     for key in WORKLOAD_KEYS:
         monkeypatch.setenv(key, MARKER)
     client = AasHttpClient(BaseUrl="https://aas.invalid")
-    client.auth_settings.entra = EntraConfig(credential_type="client_secret", tenant_id="tenant", client_id="client", scope="scope")
+    client.auth_settings.entra = EntraAuth(credential_type="client_secret", tenant_id="tenant", client_id="client", scope="scope")
     client.auth_settings.entra.set_client_secret(MARKER)
     try:
         client.initialize()

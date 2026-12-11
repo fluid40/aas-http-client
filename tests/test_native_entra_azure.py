@@ -10,7 +10,7 @@ import requests
 from azure.core.credentials import AccessToken
 from azure.identity import ClientSecretCredential, ManagedIdentityCredential
 
-from aas_http_client import AuthMethod, EntraConfig, aas_client
+from aas_http_client import AuthMethod, EntraAuth, aas_client
 from tests.test_entra_identity_azure import isolated_identity as isolated_identity  # noqa: PLC0414 -- reuse the network-isolated SDK fixture
 
 SCOPE = "api://synthetic/.default"
@@ -33,8 +33,8 @@ def test_native_real_managed_identity(isolated_identity, monkeypatch, hosting, e
         host = "identity.synthetic" if hosting == "app-service" else "msi.synthetic"
         monkeypatch.setenv(key, "http://" + host + "/token")
         monkeypatch.setenv("IDENTITY_HEADER", "synthetic-header")
-    settings = EntraConfig(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
-    client = aas_client.create_by_url("https://aas.synthetic/api", entra_config=settings, trust_env=False)
+    settings = EntraAuth(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
+    client = aas_client.create_by_url("https://aas.synthetic/api", entra_auth=settings, trust_env=False)
     credential = client.get_session().auth.credential
     close = Mock(wraps=credential.close)
     monkeypatch.setattr(credential, "close", close)
@@ -55,13 +55,13 @@ def test_native_actual_client_secret_class_and_cleanup(isolated_identity, monkey
     token = AccessToken("synthetic-secret-token", int(time.time()) + 3600)
     get_token = Mock(return_value=token)
     monkeypatch.setattr(ClientSecretCredential, "get_token", get_token)
-    settings = EntraConfig(
+    settings = EntraAuth(
         credential_type="client_secret",
         scope=SCOPE,
         tenant_id="00000000-0000-0000-0000-000000000001",
         client_id="00000000-0000-0000-0000-000000000002",
     )
-    client = aas_client.create_by_url("https://aas.synthetic/api", entra_config=settings, entra_client_secret="synthetic-secret")  # noqa: S106
+    client = aas_client.create_by_url("https://aas.synthetic/api", entra_auth=settings, entra_client_secret="synthetic-secret")  # noqa: S106
     credential = client.get_session().auth.credential
     close = Mock(wraps=credential.close)
     monkeypatch.setattr(credential, "close", close)
@@ -81,9 +81,9 @@ def test_native_workload_guard_precedes_real_constructor(isolated_identity, monk
     workload, traffic = isolated_identity
     for key in ("AZURE_AUTHORITY_HOST", "AZURE_TENANT_ID", "AZURE_FEDERATED_TOKEN_FILE"):
         monkeypatch.setenv(key, "synthetic-value")
-    settings = EntraConfig(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
+    settings = EntraAuth(credential_type="managed_identity", scope=SCOPE, managed_identity_client_id=explicit_id)
     with pytest.raises(ValueError, match="Workload Identity"):
-        aas_client.create_by_url("https://aas.synthetic/api", entra_config=settings)
+        aas_client.create_by_url("https://aas.synthetic/api", entra_auth=settings)
     workload.assert_not_called()
     assert traffic == []
 
@@ -101,7 +101,7 @@ def test_native_real_token_transport_settings(isolated_identity, monkeypatch):
     monkeypatch.setattr(requests.Session, "send", observe)
     client = aas_client.create_by_url(
         "https://aas.synthetic/api",
-        entra_config=EntraConfig(credential_type="managed_identity", scope=SCOPE),
+        entra_auth=EntraAuth(credential_type="managed_identity", scope=SCOPE),
         trust_env=False,
         time_out=17,
         http_proxy="http://proxy.synthetic",
