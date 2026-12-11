@@ -146,6 +146,9 @@ class AasHttpClient(BaseModel):
         if self.auth_settings.entra is not None:
             from aas_http_client.classes.client.implementations.entra_auth import validate_entra_configuration  # noqa: PLC0415 -- avoid public error import cycle
 
+            # Reject conflicting credentials before replacing the session instead of silently choosing one method.
+            if any((self.auth_settings.basic_auth.is_active(), self.auth_settings.o_auth.is_active(), self.auth_settings.bearer_auth.is_active())):
+                raise ValueError("Entra and active Basic/OAuth/Bearer authentication are mutually exclusive")
             validate_entra_configuration(self.auth_settings.entra, self.base_url, ssl_verify=self.ssl_verify)
 
     def close(self) -> None:
@@ -463,7 +466,8 @@ def create_by_url(  # noqa: PLR0913
     :param encoded_ids: If enabled, all IDs used in API requests have to be base64-encoded
     :return: An instance of AasHttpClient initialized with the provided parameters or None if connection fails
     """
-    _logger.info(f"Create AAS server http client from URL '{base_url}'.")
+    # The unvalidated URL may contain credentials; log the target only after successful initialization.
+    _logger.info("Create AAS server http client from URL.")
     config_dict: dict[str, Any] = {}
     config_dict["BaseUrl"] = base_url
     config_dict["HttpProxy"] = http_proxy
@@ -582,8 +586,9 @@ def _create_client(
     """
     try:
         client = AasHttpClient.model_validate(config_dict)
-    except ValidationError as ve:
-        raise ValueError(f"Invalid BaSyx server configuration file: {ve}") from ve
+    except ValidationError:
+        # Pydantic errors can include secret input values; suppress both their text and the chained traceback.
+        raise ValueError("Invalid AAS server configuration") from None
 
     client.auth_settings.basic_auth.set_password(basic_auth_password)
     client.auth_settings.o_auth.set_client_secret(o_auth_client_secret)
