@@ -91,7 +91,7 @@ $(function(){initNavTree('md_docs_2troubleshooting.html','',''); });
   <div class="headertitle"><div class="title">👨‍⚕️ Troubleshooting </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md112"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md113"></a></p>
 <p>This chapter helps you quickly diagnose and resolve the most common issues when working with the AAS HTTP Client. Start with the scenario that matches your problem, verify the listed checks step by step, and then retry your request. Most problems are caused by configuration, connectivity, authentication, or endpoint mismatches.</p>
 <ul>
 <li>👨‍⚕️ Troubleshooting<ul>
@@ -110,7 +110,7 @@ $(function(){initNavTree('md_docs_2troubleshooting.html','',''); });
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
 Quick checklist</h1>
 <p>Before deep debugging, verify these basics:</p>
 <ul>
@@ -128,7 +128,7 @@ Quick checklist</h1>
 <li>Timeouts are high enough for your server/network.</li>
 <li>SSL/proxy settings match your environment.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md114"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
 Client creation</h1>
 <p>The client creation methods return <span class="tt">None</span> if the configuration is invalid or the connection fails:</p>
 <div class="fragment"><div class="line"><span class="keyword">from</span> aas_http_client.classes.client <span class="keyword">import</span> aas_client</div>
@@ -157,7 +157,7 @@ Client creation</h1>
 </div><!-- fragment --><ul>
 <li>If this fails, verify network reachability and URL correctness first.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md115"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
 HTTP 401 or 403 (authentication or authorization)</h1>
 <p>Symptoms:</p>
 <ul>
@@ -187,7 +187,7 @@ HTTP 401 or 403 (authentication or authorization)</h1>
 </li>
 <li>Endpoint access policy on the server side.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md116"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
 HTTP 404 (resource not found)</h1>
 <p>Symptoms:</p>
 <ul>
@@ -210,7 +210,7 @@ HTTP 404 (resource not found)</h1>
 </li>
 <li>Re-check ID encoding mode and input value format.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md117"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
 Empty list responses</h1>
 <p>Symptoms:</p>
 <ul>
@@ -231,7 +231,7 @@ Empty list responses</h1>
 </div><!-- fragment --><ul>
 <li>Retry without filters and without a cursor.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md118"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
 Timeouts or connection errors</h1>
 <p>Symptoms:</p>
 <ul>
@@ -250,7 +250,7 @@ Timeouts or connection errors</h1>
 <li>Verify host/port reachability from the runtime environment.</li>
 <li>Retry with reduced load and check server resource usage.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md119"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
 SSL and proxy issues</h1>
 <p>Symptoms:</p>
 <ul>
@@ -270,7 +270,7 @@ SSL and proxy issues</h1>
 </ul>
 </li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md120"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
 Pagination issues</h1>
 <p>Symptoms:</p>
 <ul>
@@ -298,7 +298,7 @@ Pagination issues</h1>
 <div class="line">    cursor = paging.get(<span class="stringliteral">&quot;cursor&quot;</span>, <span class="stringliteral">&quot;&quot;</span>)</div>
 <div class="line">    <span class="keywordflow">if</span> <span class="keywordflow">not</span> cursor:</div>
 <div class="line">        <span class="keywordflow">break</span></div>
-</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md121"></a>
+</div><!-- fragment --><h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
 Wrapper vs client endpoint availability</h1>
 <p>Symptoms:</p>
 <ul>
@@ -309,7 +309,7 @@ Wrapper vs client endpoint availability</h1>
 <li>Registry endpoints are currently not exposed on <span class="tt">wrapper</span>.</li>
 <li>Use <span class="tt">client.shell_registry</span> and <span class="tt">client.submodel_registry</span> for descriptor APIs.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md122"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
 Experimental endpoint issues</h1>
 <p>Symptoms:</p>
 <ul>
@@ -327,7 +327,7 @@ Experimental endpoint issues</h1>
 <li>Validate <span class="tt">id_short_path</span> points to an existing <span class="tt">File</span> element.</li>
 <li>Ensure local file exists before upload calls.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md123"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
 Generic endpoint helper issues</h1>
 <p>Symptoms:</p>
 <ul>
@@ -344,7 +344,7 @@ Generic endpoint helper issues</h1>
 <li>Ensure URL points to the expected endpoint.</li>
 <li>Confirm server returns JSON response for the call path.</li>
 </ul>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md124"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md125"></a>
 Debug logging</h1>
 <p>If an issue is unclear, enable debug logs and inspect request URLs and status handling:</p>
 <div class="fragment"><div class="line"><span class="keyword">import</span> logging</div>

@@ -91,7 +91,7 @@ $(function(){initNavTree('test__auth__compatibility_8py_source.html','',''); });
   <div class="headertitle"><div class="title">test_auth_compatibility.py</div></div>
 </div><!--header-->
 <div class="contents">
-<a href="test__auth__compatibility_8py.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetests_1_1test__auth__compatibility.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Legacy behavior without request_auth; known limitations are not safety promises.&quot;&quot;&quot;</span></div>
+<a href="test__auth__compatibility_8py.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno"><a class="line" href="namespacetests_1_1test__auth__compatibility.html">    1</a></span><span class="stringliteral">&quot;&quot;&quot;Legacy authentication behavior; known limitations are not safety promises.&quot;&quot;&quot;</span></div>
 <div class="line"><a id="l00002" name="l00002"></a><span class="lineno">    2</span> </div>
 <div class="line"><a id="l00003" name="l00003"></a><span class="lineno">    3</span><span class="comment"># Test assertions intentionally use Python&#39;s assert statement.</span></div>
 <div class="line"><a id="l00004" name="l00004"></a><span class="lineno">    4</span><span class="comment"># ruff: noqa: S101</span></div>
@@ -435,6 +435,26 @@ $(function(){initNavTree('test__auth__compatibility_8py_source.html','',''); });
 <div class="line"><a id="l00342" name="l00342"></a><span class="lineno">  342</span>    <span class="keyword">assert</span> b<span class="stringliteral">&quot;synthetic-image&quot;</span> <span class="keywordflow">in</span> upload[<span class="stringliteral">&quot;body&quot;</span>]</div>
 <div class="line"><a id="l00343" name="l00343"></a><span class="lineno">  343</span>    <span class="keyword">assert</span> legacy_client.get_endpoint(f<span class="stringliteral">&quot;{http_server.base_url}/redirect&quot;</span>) == {<span class="stringliteral">&quot;result&quot;</span>: []}</div>
 <div class="line"><a id="l00344" name="l00344"></a><span class="lineno">  344</span>    <span class="keyword">assert</span> [event[<span class="stringliteral">&quot;path&quot;</span>] <span class="keywordflow">for</span> event <span class="keywordflow">in</span> http_server.requests[1:]] == [<span class="stringliteral">&quot;/redirect&quot;</span>, <span class="stringliteral">&quot;/destination&quot;</span>]</div>
+<div class="line"><a id="l00345" name="l00345"></a><span class="lineno">  345</span> </div>
+<div class="line"><a id="l00346" name="l00346"></a><span class="lineno">  346</span> </div>
+<div class="line"><a id="l00347" name="l00347"></a><span class="lineno">  347</span><span class="preprocessor">@pytest.mark.parametrize</span>(</div>
+<div class="line"><a id="l00348" name="l00348"></a><span class="lineno">  348</span>    <span class="stringliteral">&quot;entry&quot;</span>,</div>
+<div class="line"><a id="l00349" name="l00349"></a><span class="lineno">  349</span>    [</div>
+<div class="line"><a id="l00350" name="l00350"></a><span class="lineno">  350</span>        aas_client.create_by_url,</div>
+<div class="line"><a id="l00351" name="l00351"></a><span class="lineno">  351</span>        aas_client.create_by_dict,</div>
+<div class="line"><a id="l00352" name="l00352"></a><span class="lineno">  352</span>        aas_client.create_by_config,</div>
+<div class="line"><a id="l00353" name="l00353"></a><span class="lineno">  353</span>        sdk_wrapper.create_by_url,</div>
+<div class="line"><a id="l00354" name="l00354"></a><span class="lineno">  354</span>        sdk_wrapper.create_by_dict,</div>
+<div class="line"><a id="l00355" name="l00355"></a><span class="lineno">  355</span>        sdk_wrapper.create_by_config,</div>
+<div class="line"><a id="l00356" name="l00356"></a><span class="lineno">  356</span>        SdkWrapper,</div>
+<div class="line"><a id="l00357" name="l00357"></a><span class="lineno">  357</span>        AasHttpClient.initialize,</div>
+<div class="line"><a id="l00358" name="l00358"></a><span class="lineno">  358</span>    ],</div>
+<div class="line"><a id="l00359" name="l00359"></a><span class="lineno">  359</span>)</div>
+<div class="line"><a id="l00360" name="l00360"></a><span class="lineno">  360</span><span class="keyword">def </span>test_only_configured_authentication_is_public(entry):</div>
+<div class="line"><a id="l00361" name="l00361"></a><span class="lineno">  361</span>    <span class="keyword">import</span> inspect  <span class="comment"># noqa: PLC0415 -- signature regression check</span></div>
+<div class="line"><a id="l00362" name="l00362"></a><span class="lineno">  362</span> </div>
+<div class="line"><a id="l00363" name="l00363"></a><span class="lineno">  363</span>    <span class="keyword">assert</span> <span class="stringliteral">&quot;request_auth&quot;</span> <span class="keywordflow">not</span> <span class="keywordflow">in</span> inspect.signature(entry).parameters</div>
+<div class="line"><a id="l00364" name="l00364"></a><span class="lineno">  364</span>    <span class="keyword">assert</span> set(AuthMethod.__members__) == {<span class="stringliteral">&quot;No&quot;</span>, <span class="stringliteral">&quot;basic_auth&quot;</span>, <span class="stringliteral">&quot;o_auth&quot;</span>, <span class="stringliteral">&quot;bearer&quot;</span>, <span class="stringliteral">&quot;entra&quot;</span>}</div>
 </div><!-- fragment --></div><!-- contents -->
 </div><!-- doc-content -->
 </div><!-- container -->

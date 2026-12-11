@@ -1,26 +1,10 @@
 var searchData=
 [
-  ['security_0',['Security',['../md_docs_2configuration.html#autotoc_md71',1,'']]],
-  ['selection_1',['Installation and explicit identity selection',['../md_docs_2entra__authentication.html#autotoc_md77',1,'']]],
-  ['selection_20and_20ownership_2',['API, selection and ownership',['../md_docs_2authentication__contract.html#autotoc_md6',1,'']]],
-  ['selection_20ap8_3',['Strict Managed Identity selection (AP8)',['../md_docs_2entra__authentication.html#autotoc_md80',1,'']]],
-  ['servers_4',['🏗️ Supported Servers',['../index.html#autotoc_md129',1,'']]],
-  ['shell_20by_20id_20wrapper_5',['Example: Fetch one shell by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md93',1,'']]],
-  ['shell_20descriptor_6',['Example: Register a shell descriptor',['../md_docs_2getting__started.html#autotoc_md100',1,'']]],
-  ['shell_20descriptor_20by_20id_7',['Example: Fetch one shell descriptor by ID',['../md_docs_2getting__started.html#autotoc_md99',1,'']]],
-  ['shell_20descriptors_8',['Example: List shell descriptors',['../md_docs_2getting__started.html#autotoc_md98',1,'']]],
-  ['shell_20descriptors_20endpoints_9',['/shell-descriptors/ Endpoints',['../md_docs_2getting__started.html#autotoc_md97',1,'']]],
-  ['shell_20endpoints_10',['/Shell/ Endpoints',['../md_docs_2getting__started.html#autotoc_md91',1,'']]],
-  ['shells_20client_11',['Example: List Asset Administration Shells (client)',['../md_docs_2getting__started.html#autotoc_md92',1,'']]],
-  ['ssl_20and_20proxy_20issues_12',['SSL and proxy issues',['../md_docs_2troubleshooting.html#autotoc_md119',1,'']]],
-  ['started_13',['🚀 Getting Started',['../md_docs_2getting__started.html',1,'']]],
-  ['strict_20managed_20identity_20selection_20ap8_14',['Strict Managed Identity selection (AP8)',['../md_docs_2entra__authentication.html#autotoc_md80',1,'']]],
-  ['submodel_20by_20id_20wrapper_15',['Example: Fetch one submodel by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md96',1,'']]],
-  ['submodel_20descriptor_16',['Example: Register a submodel descriptor',['../md_docs_2getting__started.html#autotoc_md104',1,'']]],
-  ['submodel_20descriptor_20by_20id_17',['Example: Fetch one submodel descriptor by ID',['../md_docs_2getting__started.html#autotoc_md103',1,'']]],
-  ['submodel_20descriptors_18',['Example: List submodel descriptors',['../md_docs_2getting__started.html#autotoc_md102',1,'']]],
-  ['submodel_20descriptors_20endpoints_19',['/submodel-descriptors/ Endpoints',['../md_docs_2getting__started.html#autotoc_md101',1,'']]],
-  ['submodel_20endpoints_20',['/Submodel/ Endpoints',['../md_docs_2getting__started.html#autotoc_md94',1,'']]],
-  ['submodels_20client_21',['Example: List Submodels (client)',['../md_docs_2getting__started.html#autotoc_md95',1,'']]],
-  ['supported_20servers_22',['🏗️ Supported Servers',['../index.html#autotoc_md129',1,'']]]
+  ['register_20a_20shell_20descriptor_0',['Example: Register a shell descriptor',['../md_docs_2getting__started.html#autotoc_md95',1,'']]],
+  ['register_20a_20submodel_20descriptor_1',['Example: Register a submodel descriptor',['../md_docs_2getting__started.html#autotoc_md99',1,'']]],
+  ['replace_20file_20content_20client_2',['Example: Upload or replace file content (client)',['../md_docs_2getting__started.html#autotoc_md102',1,'']]],
+  ['resource_20not_20found_3',['HTTP 404 (resource not found)',['../md_docs_2troubleshooting.html#autotoc_md117',1,'']]],
+  ['resources_4',['📚 Resources',['../index.html#autotoc_md134',1,'']]],
+  ['responses_5',['Empty list responses',['../md_docs_2troubleshooting.html#autotoc_md118',1,'']]],
+  ['run_6',['Environment and commands actually run',['../md_docs_2authentication__contract.html#autotoc_md9',1,'']]]
 ];

@@ -43,131 +43,132 @@ var NAVTREE =
       [ "Progress and next dependency", "md_docs_2authentication__contract.html#autotoc_md11", null ]
     ] ],
     [ "📝 Changelog", "md_docs_2CHANGELOG.html", [
-      [ "[1.4.0] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
-      [ "[1.3.7] - 2026-11-30", "md_docs_2CHANGELOG.html#autotoc_md14", null ],
-      [ "[1.3.6] - 2026-11-12", "md_docs_2CHANGELOG.html#autotoc_md15", null ],
-      [ "[1.3.3] - 2026-11-06", "md_docs_2CHANGELOG.html#autotoc_md16", null ],
-      [ "[1.3.2] - 2026-11-04", "md_docs_2CHANGELOG.html#autotoc_md17", null ],
-      [ "[1.3.0] - 2026-09-08", "md_docs_2CHANGELOG.html#autotoc_md18", null ],
-      [ "[1.2.20] - 2026-09-03", "md_docs_2CHANGELOG.html#autotoc_md19", null ],
-      [ "[1.2.8] - 2026-08-26", "md_docs_2CHANGELOG.html#autotoc_md20", null ],
-      [ "[1.2.4] - 2026-08-25", "md_docs_2CHANGELOG.html#autotoc_md21", null ],
-      [ "[1.2.3] - 2026-08-14", "md_docs_2CHANGELOG.html#autotoc_md22", null ],
-      [ "[1.2.1] - 2026-08-13", "md_docs_2CHANGELOG.html#autotoc_md23", null ],
-      [ "[1.2.0] - 2026-07-08", "md_docs_2CHANGELOG.html#autotoc_md24", null ],
-      [ "[1.1.10] - 2026-06-26", "md_docs_2CHANGELOG.html#autotoc_md25", null ],
-      [ "[1.1.8] - 2026-06-25", "md_docs_2CHANGELOG.html#autotoc_md26", null ],
-      [ "[1.1.6] - 2026-06-25", "md_docs_2CHANGELOG.html#autotoc_md27", null ],
-      [ "[1.1.3] - 2026-06-11", "md_docs_2CHANGELOG.html#autotoc_md28", null ],
-      [ "[1.1.1] - 2026-06-09", "md_docs_2CHANGELOG.html#autotoc_md29", null ],
-      [ "[1.1.0] - 2026-05-28", "md_docs_2CHANGELOG.html#autotoc_md30", null ],
-      [ "[1.0.14] - 2026-05-20", "md_docs_2CHANGELOG.html#autotoc_md31", null ],
-      [ "[1.0.12] - 2026-05-15", "md_docs_2CHANGELOG.html#autotoc_md32", null ],
-      [ "[1.0.11] - 2026-05-08", "md_docs_2CHANGELOG.html#autotoc_md33", null ],
-      [ "[1.0.9] - 2026-04-25", "md_docs_2CHANGELOG.html#autotoc_md34", null ],
-      [ "[1.0.8] - 2026-04-24", "md_docs_2CHANGELOG.html#autotoc_md35", null ],
-      [ "[1.0.4] - 2026-03-26", "md_docs_2CHANGELOG.html#autotoc_md36", null ],
-      [ "[1.0.0] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md37", null ],
-      [ "[0.9.7] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md38", null ],
-      [ "[0.9.6] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md39", null ],
-      [ "[0.9.5] - 2026-02-03", "md_docs_2CHANGELOG.html#autotoc_md40", null ],
-      [ "[0.9.4] - 2026-01-20", "md_docs_2CHANGELOG.html#autotoc_md41", null ],
-      [ "[0.9.2] - 2026-01-16", "md_docs_2CHANGELOG.html#autotoc_md42", null ],
-      [ "[0.9.1] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md43", null ],
-      [ "[0.9.0] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md44", null ],
-      [ "[0.8.5] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md45", null ],
-      [ "[0.8.2] - 2026-01-07", "md_docs_2CHANGELOG.html#autotoc_md46", null ],
-      [ "[0.8.0] - 2026-01-06", "md_docs_2CHANGELOG.html#autotoc_md47", null ],
-      [ "[0.7.5] - 2026-01-06", "md_docs_2CHANGELOG.html#autotoc_md48", null ],
-      [ "[0.7.2] - 2026-01-05", "md_docs_2CHANGELOG.html#autotoc_md49", null ],
-      [ "[0.7.1] - 2025-12-18", "md_docs_2CHANGELOG.html#autotoc_md50", null ],
-      [ "[0.7.0] - 2025-12-18", "md_docs_2CHANGELOG.html#autotoc_md51", null ],
-      [ "[0.6.2] - 2025-12-17", "md_docs_2CHANGELOG.html#autotoc_md52", null ],
-      [ "[0.6.1] - 2025-12-10", "md_docs_2CHANGELOG.html#autotoc_md53", null ],
-      [ "[0.6.0] - 2025-12-09", "md_docs_2CHANGELOG.html#autotoc_md54", null ],
-      [ "[0.5.6] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md55", null ],
-      [ "[0.5.5] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md56", null ],
-      [ "[0.5.4] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md57", null ],
-      [ "[0.2.6] - 2025-08-18", "md_docs_2CHANGELOG.html#autotoc_md58", null ],
-      [ "[0.2.5] - 2025-08-18", "md_docs_2CHANGELOG.html#autotoc_md59", null ]
+      [ "[1.4.1] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
+      [ "[1.4.0] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md14", null ],
+      [ "[1.3.7] - 2026-11-30", "md_docs_2CHANGELOG.html#autotoc_md15", null ],
+      [ "[1.3.6] - 2026-11-12", "md_docs_2CHANGELOG.html#autotoc_md16", null ],
+      [ "[1.3.3] - 2026-11-06", "md_docs_2CHANGELOG.html#autotoc_md17", null ],
+      [ "[1.3.2] - 2026-11-04", "md_docs_2CHANGELOG.html#autotoc_md18", null ],
+      [ "[1.3.0] - 2026-09-08", "md_docs_2CHANGELOG.html#autotoc_md19", null ],
+      [ "[1.2.20] - 2026-09-03", "md_docs_2CHANGELOG.html#autotoc_md20", null ],
+      [ "[1.2.8] - 2026-08-26", "md_docs_2CHANGELOG.html#autotoc_md21", null ],
+      [ "[1.2.4] - 2026-08-25", "md_docs_2CHANGELOG.html#autotoc_md22", null ],
+      [ "[1.2.3] - 2026-08-14", "md_docs_2CHANGELOG.html#autotoc_md23", null ],
+      [ "[1.2.1] - 2026-08-13", "md_docs_2CHANGELOG.html#autotoc_md24", null ],
+      [ "[1.2.0] - 2026-07-08", "md_docs_2CHANGELOG.html#autotoc_md25", null ],
+      [ "[1.1.10] - 2026-06-26", "md_docs_2CHANGELOG.html#autotoc_md26", null ],
+      [ "[1.1.8] - 2026-06-25", "md_docs_2CHANGELOG.html#autotoc_md27", null ],
+      [ "[1.1.6] - 2026-06-25", "md_docs_2CHANGELOG.html#autotoc_md28", null ],
+      [ "[1.1.3] - 2026-06-11", "md_docs_2CHANGELOG.html#autotoc_md29", null ],
+      [ "[1.1.1] - 2026-06-09", "md_docs_2CHANGELOG.html#autotoc_md30", null ],
+      [ "[1.1.0] - 2026-05-28", "md_docs_2CHANGELOG.html#autotoc_md31", null ],
+      [ "[1.0.14] - 2026-05-20", "md_docs_2CHANGELOG.html#autotoc_md32", null ],
+      [ "[1.0.12] - 2026-05-15", "md_docs_2CHANGELOG.html#autotoc_md33", null ],
+      [ "[1.0.11] - 2026-05-08", "md_docs_2CHANGELOG.html#autotoc_md34", null ],
+      [ "[1.0.9] - 2026-04-25", "md_docs_2CHANGELOG.html#autotoc_md35", null ],
+      [ "[1.0.8] - 2026-04-24", "md_docs_2CHANGELOG.html#autotoc_md36", null ],
+      [ "[1.0.4] - 2026-03-26", "md_docs_2CHANGELOG.html#autotoc_md37", null ],
+      [ "[1.0.0] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md38", null ],
+      [ "[0.9.7] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md39", null ],
+      [ "[0.9.6] - 2026-02-17", "md_docs_2CHANGELOG.html#autotoc_md40", null ],
+      [ "[0.9.5] - 2026-02-03", "md_docs_2CHANGELOG.html#autotoc_md41", null ],
+      [ "[0.9.4] - 2026-01-20", "md_docs_2CHANGELOG.html#autotoc_md42", null ],
+      [ "[0.9.2] - 2026-01-16", "md_docs_2CHANGELOG.html#autotoc_md43", null ],
+      [ "[0.9.1] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md44", null ],
+      [ "[0.9.0] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md45", null ],
+      [ "[0.8.5] - 2026-01-08", "md_docs_2CHANGELOG.html#autotoc_md46", null ],
+      [ "[0.8.2] - 2026-01-07", "md_docs_2CHANGELOG.html#autotoc_md47", null ],
+      [ "[0.8.0] - 2026-01-06", "md_docs_2CHANGELOG.html#autotoc_md48", null ],
+      [ "[0.7.5] - 2026-01-06", "md_docs_2CHANGELOG.html#autotoc_md49", null ],
+      [ "[0.7.2] - 2026-01-05", "md_docs_2CHANGELOG.html#autotoc_md50", null ],
+      [ "[0.7.1] - 2025-12-18", "md_docs_2CHANGELOG.html#autotoc_md51", null ],
+      [ "[0.7.0] - 2025-12-18", "md_docs_2CHANGELOG.html#autotoc_md52", null ],
+      [ "[0.6.2] - 2025-12-17", "md_docs_2CHANGELOG.html#autotoc_md53", null ],
+      [ "[0.6.1] - 2025-12-10", "md_docs_2CHANGELOG.html#autotoc_md54", null ],
+      [ "[0.6.0] - 2025-12-09", "md_docs_2CHANGELOG.html#autotoc_md55", null ],
+      [ "[0.5.6] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md56", null ],
+      [ "[0.5.5] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md57", null ],
+      [ "[0.5.4] - 2025-12-01", "md_docs_2CHANGELOG.html#autotoc_md58", null ],
+      [ "[0.2.6] - 2025-08-18", "md_docs_2CHANGELOG.html#autotoc_md59", null ],
+      [ "[0.2.5] - 2025-08-18", "md_docs_2CHANGELOG.html#autotoc_md60", null ]
     ] ],
     [ "🛠️ Configuration Guide", "md_docs_2configuration.html", [
-      [ "Configuration Parameters", "md_docs_2configuration.html#autotoc_md61", [
-        [ "Parameters Overview", "md_docs_2configuration.html#autotoc_md62", null ],
-        [ "Key Points", "md_docs_2configuration.html#autotoc_md63", null ],
-        [ "Example Configuration File", "md_docs_2configuration.html#autotoc_md64", null ]
+      [ "Configuration Parameters", "md_docs_2configuration.html#autotoc_md62", [
+        [ "Parameters Overview", "md_docs_2configuration.html#autotoc_md63", null ],
+        [ "Key Points", "md_docs_2configuration.html#autotoc_md64", null ],
+        [ "Example Configuration File", "md_docs_2configuration.html#autotoc_md65", null ]
       ] ],
-      [ "Authentication Methods", "md_docs_2configuration.html#autotoc_md65", [
-        [ "Basic Authentication", "md_docs_2configuration.html#autotoc_md66", null ],
-        [ "Bearer Token Authentication", "md_docs_2configuration.html#autotoc_md67", null ],
-        [ "OAuth2 Client Credentials", "md_docs_2configuration.html#autotoc_md68", null ],
-        [ "OAuth2 Password Grant", "md_docs_2configuration.html#autotoc_md69", null ]
+      [ "Authentication Methods", "md_docs_2configuration.html#autotoc_md66", [
+        [ "Basic Authentication", "md_docs_2configuration.html#autotoc_md67", null ],
+        [ "Bearer Token Authentication", "md_docs_2configuration.html#autotoc_md68", null ],
+        [ "OAuth2 Authentication", "md_docs_2configuration.html#autotoc_md69", null ],
+        [ "Native Entra Authentication", "md_docs_2configuration.html#autotoc_md70", null ]
       ] ],
-      [ "Best Practices", "md_docs_2configuration.html#autotoc_md70", [
-        [ "Security", "md_docs_2configuration.html#autotoc_md71", null ],
-        [ "Configuration Management", "md_docs_2configuration.html#autotoc_md72", null ],
-        [ "Performance", "md_docs_2configuration.html#autotoc_md73", null ],
-        [ "Notes", "md_docs_2configuration.html#autotoc_md74", null ]
-      ] ],
-      [ "Custom authentication (unreleased)", "md_docs_2configuration.html#autotoc_md75", null ]
-    ] ],
-    [ "Entra authentication example (unreleased)", "md_docs_2entra__authentication.html", [
-      [ "Installation and explicit identity selection", "md_docs_2entra__authentication.html#autotoc_md77", null ],
-      [ "Behavior and ownership", "md_docs_2entra__authentication.html#autotoc_md78", null ],
-      [ "Local verification and limitations", "md_docs_2entra__authentication.html#autotoc_md79", null ],
-      [ "Strict Managed Identity selection (AP8)", "md_docs_2entra__authentication.html#autotoc_md80", null ]
+      [ "Best Practices", "md_docs_2configuration.html#autotoc_md71", [
+        [ "Security", "md_docs_2configuration.html#autotoc_md72", null ],
+        [ "Configuration Management", "md_docs_2configuration.html#autotoc_md73", null ],
+        [ "Performance", "md_docs_2configuration.html#autotoc_md74", null ],
+        [ "Notes", "md_docs_2configuration.html#autotoc_md75", null ]
+      ] ]
     ] ],
     [ "🚀 Getting Started", "md_docs_2getting__started.html", [
-      [ "Installation", "md_docs_2getting__started.html#autotoc_md83", null ],
-      [ "Usage", "md_docs_2getting__started.html#autotoc_md85", [
-        [ "Notes", "md_docs_2getting__started.html#autotoc_md86", null ],
-        [ "Creation Methods", "md_docs_2getting__started.html#autotoc_md87", [
-          [ "Create by URL", "md_docs_2getting__started.html#autotoc_md88", null ],
-          [ "Create by Dictionary", "md_docs_2getting__started.html#autotoc_md89", null ],
-          [ "Create by Configuration File", "md_docs_2getting__started.html#autotoc_md90", null ]
+      [ "Installation", "md_docs_2getting__started.html#autotoc_md78", null ],
+      [ "Usage", "md_docs_2getting__started.html#autotoc_md80", [
+        [ "Notes", "md_docs_2getting__started.html#autotoc_md81", null ],
+        [ "Creation Methods", "md_docs_2getting__started.html#autotoc_md82", [
+          [ "Create by URL", "md_docs_2getting__started.html#autotoc_md83", null ],
+          [ "Create by Dictionary", "md_docs_2getting__started.html#autotoc_md84", null ],
+          [ "Create by Configuration File", "md_docs_2getting__started.html#autotoc_md85", null ]
         ] ],
-        [ "/Shell/ Endpoints", "md_docs_2getting__started.html#autotoc_md91", [
-          [ "Example: List Asset Administration Shells (client)", "md_docs_2getting__started.html#autotoc_md92", null ],
-          [ "Example: Fetch one shell by ID (wrapper)", "md_docs_2getting__started.html#autotoc_md93", null ]
+        [ "/Shell/ Endpoints", "md_docs_2getting__started.html#autotoc_md86", [
+          [ "Example: List Asset Administration Shells (client)", "md_docs_2getting__started.html#autotoc_md87", null ],
+          [ "Example: Fetch one shell by ID (wrapper)", "md_docs_2getting__started.html#autotoc_md88", null ]
         ] ],
-        [ "/Submodel/ Endpoints", "md_docs_2getting__started.html#autotoc_md94", [
-          [ "Example: List Submodels (client)", "md_docs_2getting__started.html#autotoc_md95", null ],
-          [ "Example: Fetch one submodel by ID (wrapper)", "md_docs_2getting__started.html#autotoc_md96", null ]
+        [ "/Submodel/ Endpoints", "md_docs_2getting__started.html#autotoc_md89", [
+          [ "Example: List Submodels (client)", "md_docs_2getting__started.html#autotoc_md90", null ],
+          [ "Example: Fetch one submodel by ID (wrapper)", "md_docs_2getting__started.html#autotoc_md91", null ]
         ] ],
-        [ "/shell-descriptors/ Endpoints", "md_docs_2getting__started.html#autotoc_md97", [
-          [ "Example: List shell descriptors", "md_docs_2getting__started.html#autotoc_md98", null ],
-          [ "Example: Fetch one shell descriptor by ID", "md_docs_2getting__started.html#autotoc_md99", null ],
-          [ "Example: Register a shell descriptor", "md_docs_2getting__started.html#autotoc_md100", null ]
+        [ "/shell-descriptors/ Endpoints", "md_docs_2getting__started.html#autotoc_md92", [
+          [ "Example: List shell descriptors", "md_docs_2getting__started.html#autotoc_md93", null ],
+          [ "Example: Fetch one shell descriptor by ID", "md_docs_2getting__started.html#autotoc_md94", null ],
+          [ "Example: Register a shell descriptor", "md_docs_2getting__started.html#autotoc_md95", null ]
         ] ],
-        [ "/submodel-descriptors/ Endpoints", "md_docs_2getting__started.html#autotoc_md101", [
-          [ "Example: List submodel descriptors", "md_docs_2getting__started.html#autotoc_md102", null ],
-          [ "Example: Fetch one submodel descriptor by ID", "md_docs_2getting__started.html#autotoc_md103", null ],
-          [ "Example: Register a submodel descriptor", "md_docs_2getting__started.html#autotoc_md104", null ]
+        [ "/submodel-descriptors/ Endpoints", "md_docs_2getting__started.html#autotoc_md96", [
+          [ "Example: List submodel descriptors", "md_docs_2getting__started.html#autotoc_md97", null ],
+          [ "Example: Fetch one submodel descriptor by ID", "md_docs_2getting__started.html#autotoc_md98", null ],
+          [ "Example: Register a submodel descriptor", "md_docs_2getting__started.html#autotoc_md99", null ]
         ] ],
-        [ "Experimental Endpoint Implementations", "md_docs_2getting__started.html#autotoc_md105", [
-          [ "Example: Download file content (wrapper)", "md_docs_2getting__started.html#autotoc_md106", null ],
-          [ "Example: Upload or replace file content (client)", "md_docs_2getting__started.html#autotoc_md107", null ]
+        [ "Experimental Endpoint Implementations", "md_docs_2getting__started.html#autotoc_md100", [
+          [ "Example: Download file content (wrapper)", "md_docs_2getting__started.html#autotoc_md101", null ],
+          [ "Example: Upload or replace file content (client)", "md_docs_2getting__started.html#autotoc_md102", null ]
         ] ],
-        [ "Generic Endpoint Implementations", "md_docs_2getting__started.html#autotoc_md108", [
-          [ "Example: Generic GET call", "md_docs_2getting__started.html#autotoc_md109", null ],
-          [ "Example: Generic POST/PUT/PATCH/DELETE calls", "md_docs_2getting__started.html#autotoc_md110", null ]
+        [ "Generic Endpoint Implementations", "md_docs_2getting__started.html#autotoc_md103", [
+          [ "Example: Generic GET call", "md_docs_2getting__started.html#autotoc_md104", null ],
+          [ "Example: Generic POST/PUT/PATCH/DELETE calls", "md_docs_2getting__started.html#autotoc_md105", null ]
         ] ]
       ] ],
-      [ "Custom Auth and connection lifetime (unreleased)", "md_docs_2getting__started.html#autotoc_md111", null ]
+      [ "Configure native Entra authentication", "md_docs_2getting__started.html#autotoc_md106", null ]
+    ] ],
+    [ "Native Entra authentication (1.4.0, unpublished checkout)", "md_docs_2native__entra__authentication.html", [
+      [ "Install the optional dependency", "md_docs_2native__entra__authentication.html#autotoc_md108", null ],
+      [ "Client Secret from JSON configuration", "md_docs_2native__entra__authentication.html#autotoc_md109", null ],
+      [ "URL factory and wrapper", "md_docs_2native__entra__authentication.html#autotoc_md110", null ],
+      [ "Managed Identity", "md_docs_2native__entra__authentication.html#autotoc_md111", null ],
+      [ "Validation, transport and ownership", "md_docs_2native__entra__authentication.html#autotoc_md112", null ]
     ] ],
     [ "👨‍⚕️ Troubleshooting", "md_docs_2troubleshooting.html", [
-      [ "Quick checklist", "md_docs_2troubleshooting.html#autotoc_md113", null ],
-      [ "Client creation", "md_docs_2troubleshooting.html#autotoc_md114", null ],
-      [ "HTTP 401 or 403 (authentication or authorization)", "md_docs_2troubleshooting.html#autotoc_md115", null ],
-      [ "HTTP 404 (resource not found)", "md_docs_2troubleshooting.html#autotoc_md116", null ],
-      [ "Empty list responses", "md_docs_2troubleshooting.html#autotoc_md117", null ],
-      [ "Timeouts or connection errors", "md_docs_2troubleshooting.html#autotoc_md118", null ],
-      [ "SSL and proxy issues", "md_docs_2troubleshooting.html#autotoc_md119", null ],
-      [ "Pagination issues", "md_docs_2troubleshooting.html#autotoc_md120", null ],
-      [ "Wrapper vs client endpoint availability", "md_docs_2troubleshooting.html#autotoc_md121", null ],
-      [ "Experimental endpoint issues", "md_docs_2troubleshooting.html#autotoc_md122", null ],
-      [ "Generic endpoint helper issues", "md_docs_2troubleshooting.html#autotoc_md123", null ],
-      [ "Debug logging", "md_docs_2troubleshooting.html#autotoc_md124", null ]
+      [ "Quick checklist", "md_docs_2troubleshooting.html#autotoc_md114", null ],
+      [ "Client creation", "md_docs_2troubleshooting.html#autotoc_md115", null ],
+      [ "HTTP 401 or 403 (authentication or authorization)", "md_docs_2troubleshooting.html#autotoc_md116", null ],
+      [ "HTTP 404 (resource not found)", "md_docs_2troubleshooting.html#autotoc_md117", null ],
+      [ "Empty list responses", "md_docs_2troubleshooting.html#autotoc_md118", null ],
+      [ "Timeouts or connection errors", "md_docs_2troubleshooting.html#autotoc_md119", null ],
+      [ "SSL and proxy issues", "md_docs_2troubleshooting.html#autotoc_md120", null ],
+      [ "Pagination issues", "md_docs_2troubleshooting.html#autotoc_md121", null ],
+      [ "Wrapper vs client endpoint availability", "md_docs_2troubleshooting.html#autotoc_md122", null ],
+      [ "Experimental endpoint issues", "md_docs_2troubleshooting.html#autotoc_md123", null ],
+      [ "Generic endpoint helper issues", "md_docs_2troubleshooting.html#autotoc_md124", null ],
+      [ "Debug logging", "md_docs_2troubleshooting.html#autotoc_md125", null ]
     ] ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ]
@@ -181,7 +182,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "aas__client_8py.html",
-"version__check_8py_source.html"
+"test__wrapper_8py_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronization';

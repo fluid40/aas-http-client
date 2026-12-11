@@ -1,8 +1,24 @@
 var searchData=
 [
-  ['tests_20and_20local_20verification_0',['Tests and local verification',['../md_docs_2authentication__contract.html#autotoc_md8',1,'']]],
-  ['timeouts_20or_20connection_20errors_1',['Timeouts or connection errors',['../md_docs_2troubleshooting.html#autotoc_md118',1,'']]],
-  ['token_20authentication_2',['Bearer Token Authentication',['../md_docs_2configuration.html#autotoc_md67',1,'']]],
-  ['transport_20and_20error_20behavior_3',['Existing transport and error behavior',['../md_docs_2authentication__contract.html#autotoc_md3',1,'']]],
-  ['troubleshooting_4',['👨‍⚕️ Troubleshooting',['../md_docs_2troubleshooting.html',1,'']]]
+  ['secret_20from_20json_20configuration_0',['Client Secret from JSON configuration',['../md_docs_2native__entra__authentication.html#autotoc_md109',1,'']]],
+  ['security_1',['Security',['../md_docs_2configuration.html#autotoc_md72',1,'']]],
+  ['selection_20and_20ownership_2',['API, selection and ownership',['../md_docs_2authentication__contract.html#autotoc_md6',1,'']]],
+  ['servers_3',['🏗️ Supported Servers',['../index.html#autotoc_md130',1,'']]],
+  ['shell_20by_20id_20wrapper_4',['Example: Fetch one shell by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md88',1,'']]],
+  ['shell_20descriptor_5',['Example: Register a shell descriptor',['../md_docs_2getting__started.html#autotoc_md95',1,'']]],
+  ['shell_20descriptor_20by_20id_6',['Example: Fetch one shell descriptor by ID',['../md_docs_2getting__started.html#autotoc_md94',1,'']]],
+  ['shell_20descriptors_7',['Example: List shell descriptors',['../md_docs_2getting__started.html#autotoc_md93',1,'']]],
+  ['shell_20descriptors_20endpoints_8',['/shell-descriptors/ Endpoints',['../md_docs_2getting__started.html#autotoc_md92',1,'']]],
+  ['shell_20endpoints_9',['/Shell/ Endpoints',['../md_docs_2getting__started.html#autotoc_md86',1,'']]],
+  ['shells_20client_10',['Example: List Asset Administration Shells (client)',['../md_docs_2getting__started.html#autotoc_md87',1,'']]],
+  ['ssl_20and_20proxy_20issues_11',['SSL and proxy issues',['../md_docs_2troubleshooting.html#autotoc_md120',1,'']]],
+  ['started_12',['🚀 Getting Started',['../md_docs_2getting__started.html',1,'']]],
+  ['submodel_20by_20id_20wrapper_13',['Example: Fetch one submodel by ID (wrapper)',['../md_docs_2getting__started.html#autotoc_md91',1,'']]],
+  ['submodel_20descriptor_14',['Example: Register a submodel descriptor',['../md_docs_2getting__started.html#autotoc_md99',1,'']]],
+  ['submodel_20descriptor_20by_20id_15',['Example: Fetch one submodel descriptor by ID',['../md_docs_2getting__started.html#autotoc_md98',1,'']]],
+  ['submodel_20descriptors_16',['Example: List submodel descriptors',['../md_docs_2getting__started.html#autotoc_md97',1,'']]],
+  ['submodel_20descriptors_20endpoints_17',['/submodel-descriptors/ Endpoints',['../md_docs_2getting__started.html#autotoc_md96',1,'']]],
+  ['submodel_20endpoints_18',['/Submodel/ Endpoints',['../md_docs_2getting__started.html#autotoc_md89',1,'']]],
+  ['submodels_20client_19',['Example: List Submodels (client)',['../md_docs_2getting__started.html#autotoc_md90',1,'']]],
+  ['supported_20servers_20',['🏗️ Supported Servers',['../index.html#autotoc_md130',1,'']]]
 ];

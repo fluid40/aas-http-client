@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['pagination_2epy_0',['pagination.py',['../pagination_8py.html',1,'']]]
+  ['native_5fentra_5fauthentication_2emd_0',['native_entra_authentication.md',['../native__entra__authentication_8md.html',1,'']]]
 ];
