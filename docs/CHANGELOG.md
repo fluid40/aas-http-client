@@ -1,6 +1,6 @@
 # 📝 Changelog
 
-## [1.4.2] - 2026-12-11
+## [1.4.3] - 2026-12-11
 
 * ✨Feat: Add Entra authentication method.
 * 🧹Chore: Publish inline type information with the PEP 561 `py.typed` marker.
