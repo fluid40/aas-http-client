@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['🔧_20provided_20utilities_0',['🔧 Provided Utilities',['../index.html#autotoc_md132',1,'']]]
+  ['🔐_20native_20entra_20authentication_0',['🔐 Native Entra authentication',['../md_docs_2native__entra__authentication.html',1,'']]]
 ];

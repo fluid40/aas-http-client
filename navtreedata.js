@@ -43,7 +43,7 @@ var NAVTREE =
       [ "Progress and next dependency", "md_docs_2authentication__contract.html#autotoc_md11", null ]
     ] ],
     [ "📝 Changelog", "md_docs_2CHANGELOG.html", [
-      [ "[1.4.1] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
+      [ "[1.4.2] - 2026-12-11", "md_docs_2CHANGELOG.html#autotoc_md13", null ],
       [ "[1.4.0] - 2026-12-10", "md_docs_2CHANGELOG.html#autotoc_md14", null ],
       [ "[1.3.7] - 2026-11-30", "md_docs_2CHANGELOG.html#autotoc_md15", null ],
       [ "[1.3.6] - 2026-11-12", "md_docs_2CHANGELOG.html#autotoc_md16", null ],
@@ -149,7 +149,7 @@ var NAVTREE =
       ] ],
       [ "Configure native Entra authentication", "md_docs_2getting__started.html#autotoc_md106", null ]
     ] ],
-    [ "Native Entra authentication (1.4.0, unpublished checkout)", "md_docs_2native__entra__authentication.html", [
+    [ "🔐 Native Entra authentication", "md_docs_2native__entra__authentication.html", [
       [ "Install the optional dependency", "md_docs_2native__entra__authentication.html#autotoc_md108", null ],
       [ "Client Secret from JSON configuration", "md_docs_2native__entra__authentication.html#autotoc_md109", null ],
       [ "URL factory and wrapper", "md_docs_2native__entra__authentication.html#autotoc_md110", null ],

@@ -20,11 +20,10 @@ var searchData=
   ['api_20selection_20and_20ownership_17',['API, selection and ownership',['../md_docs_2authentication__contract.html#autotoc_md6',1,'']]],
   ['asset_20administration_20shells_20client_18',['Example: List Asset Administration Shells (client)',['../md_docs_2getting__started.html#autotoc_md87',1,'']]],
   ['authentication_19',['Authentication',['../md_docs_2configuration.html#autotoc_md67',1,'Basic Authentication'],['../md_docs_2configuration.html#autotoc_md68',1,'Bearer Token Authentication'],['../md_docs_2configuration.html#autotoc_md70',1,'Native Entra Authentication'],['../md_docs_2configuration.html#autotoc_md69',1,'OAuth2 Authentication']]],
-  ['authentication_20',['authentication',['../index.html#autotoc_md139',1,'Configurable Entra authentication'],['../md_docs_2getting__started.html#autotoc_md106',1,'Configure native Entra authentication']]],
-  ['authentication_201_204_200_20unpublished_20checkout_21',['Native Entra authentication (1.4.0, unpublished checkout)',['../md_docs_2native__entra__authentication.html',1,'']]],
-  ['authentication_20contract_20and_20implementation_20progress_22',['Authentication contract and implementation progress',['../md_docs_2authentication__contract.html',1,'']]],
-  ['authentication_20methods_23',['Authentication Methods',['../md_docs_2configuration.html#autotoc_md66',1,'']]],
-  ['authentication_20or_20authorization_24',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
-  ['authorization_25',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
-  ['availability_26',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md122',1,'']]]
+  ['authentication_20',['authentication',['../md_docs_2native__entra__authentication.html',1,'🔐 Native Entra authentication'],['../index.html#autotoc_md139',1,'Configurable Entra authentication'],['../md_docs_2getting__started.html#autotoc_md106',1,'Configure native Entra authentication']]],
+  ['authentication_20contract_20and_20implementation_20progress_21',['Authentication contract and implementation progress',['../md_docs_2authentication__contract.html',1,'']]],
+  ['authentication_20methods_22',['Authentication Methods',['../md_docs_2configuration.html#autotoc_md66',1,'']]],
+  ['authentication_20or_20authorization_23',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
+  ['authorization_24',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
+  ['availability_25',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md122',1,'']]]
 ];

@@ -32,13 +32,12 @@ var searchData=
   ['attachment_29',['attachment',['../namespaceattachment.html',1,'']]],
   ['attachment_2epy_30',['attachment.py',['../attachment_8py.html',1,'']]],
   ['authentication_31',['Authentication',['../md_docs_2configuration.html#autotoc_md67',1,'Basic Authentication'],['../md_docs_2configuration.html#autotoc_md68',1,'Bearer Token Authentication'],['../md_docs_2configuration.html#autotoc_md70',1,'Native Entra Authentication'],['../md_docs_2configuration.html#autotoc_md69',1,'OAuth2 Authentication']]],
-  ['authentication_32',['authentication',['../index.html#autotoc_md139',1,'Configurable Entra authentication'],['../md_docs_2getting__started.html#autotoc_md106',1,'Configure native Entra authentication']]],
-  ['authentication_201_204_200_20unpublished_20checkout_33',['Native Entra authentication (1.4.0, unpublished checkout)',['../md_docs_2native__entra__authentication.html',1,'']]],
-  ['authentication_20contract_20and_20implementation_20progress_34',['Authentication contract and implementation progress',['../md_docs_2authentication__contract.html',1,'']]],
-  ['authentication_20methods_35',['Authentication Methods',['../md_docs_2configuration.html#autotoc_md66',1,'']]],
-  ['authentication_20or_20authorization_36',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
-  ['authentication_2epy_37',['authentication.py',['../authentication_8py.html',1,'']]],
-  ['authentication_5fcontract_2emd_38',['authentication_contract.md',['../authentication__contract_8md.html',1,'']]],
-  ['authorization_39',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
-  ['availability_40',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md122',1,'']]]
+  ['authentication_32',['authentication',['../md_docs_2native__entra__authentication.html',1,'🔐 Native Entra authentication'],['../index.html#autotoc_md139',1,'Configurable Entra authentication'],['../md_docs_2getting__started.html#autotoc_md106',1,'Configure native Entra authentication']]],
+  ['authentication_20contract_20and_20implementation_20progress_33',['Authentication contract and implementation progress',['../md_docs_2authentication__contract.html',1,'']]],
+  ['authentication_20methods_34',['Authentication Methods',['../md_docs_2configuration.html#autotoc_md66',1,'']]],
+  ['authentication_20or_20authorization_35',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
+  ['authentication_2epy_36',['authentication.py',['../authentication_8py.html',1,'']]],
+  ['authentication_5fcontract_2emd_37',['authentication_contract.md',['../authentication__contract_8md.html',1,'']]],
+  ['authorization_38',['HTTP 401 or 403 (authentication or authorization)',['../md_docs_2troubleshooting.html#autotoc_md116',1,'']]],
+  ['availability_39',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md122',1,'']]]
 ];
