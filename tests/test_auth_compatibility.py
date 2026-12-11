@@ -12,6 +12,7 @@ from urllib.parse import parse_qs
 import pytest
 
 from aas_http_client import AASConnectionError, AasHttpClient, AuthMethod, SdkWrapper, aas_client, sdk_wrapper
+from aas_http_client.classes.Configuration.config_classes import ClientConfiguration
 
 FACTORIES = [
     pytest.param(aas_client, "url", id="client-url"),
@@ -153,7 +154,7 @@ def test_defaults_need_no_auth_configuration(module, factory, http_server, tmp_p
 
 
 def test_direct_initialization_keeps_one_shared_session(auth_case, http_server):
-    client = AasHttpClient.model_validate(auth_case["configuration"])
+    client = AasHttpClient(ClientConfiguration.model_validate(auth_case["configuration"]))
     assert client.get_session() is None
     client.auth_settings.basic_auth.set_password(auth_case["secrets"][0])
     client.auth_settings.o_auth.set_client_secret(auth_case["secrets"][1])

@@ -30,14 +30,7 @@ class SubmodelRegistryImplementation(BaseModel):
     def __init__(self, client: "AasHttpClient"):
         """Initializes the SubmodelRegistryImplementation with the given client."""
         self._client = client
-
-        session = client.get_session()
-        if session is None:
-            raise ValueError(
-                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating SubmodelRegistryImplementation instance."
-            )
-
-        self._session: requests.Session = session
+        self._session: requests.Session = client.get_session()
 
     # GET /submodel-descriptors/{submodelIdentifier}
     def get_submodel_descriptor_by_id(self, submodel_identifier: str) -> dict | None:

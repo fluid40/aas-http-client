@@ -7,6 +7,7 @@ import pytest
 import requests
 
 from aas_http_client import AasHttpClient, aas_client
+from aas_http_client.classes.Configuration.config_classes import ClientConfiguration
 
 
 def _fail_session_close(session):
@@ -37,7 +38,7 @@ def sessions(monkeypatch):
 
 
 def test_close_before_initialization_is_harmless(http_server, sessions):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     client.close()
     client.close()
     assert sessions == []
@@ -73,7 +74,7 @@ def test_native_sessions_are_also_owned(http_server, sessions, mode):
 )
 @pytest.mark.parametrize("close_fails", [False, True])
 def test_initialization_failure_cleans_partially_built_client(http_server, sessions, monkeypatch, component, close_fails):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     error = LookupError("synthetic-initialization-error")
 
     def fail(*_args, **_kwargs):
@@ -114,7 +115,7 @@ def test_oauth_reinitialization_does_not_reuse_previous_session_token(http_serve
 
 
 def test_explicit_close_failure_detaches_session_once(http_server, sessions):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     client.initialize()
     sessions[0].close.side_effect = RuntimeError("synthetic-close-error")
     with pytest.raises(RuntimeError, match="synthetic-close-error"):
@@ -131,7 +132,7 @@ def test_false_connection_result_also_closes_session(http_server, sessions, monk
 
 
 def test_session_allocation_failure_releases_old_session(http_server, sessions, monkeypatch):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     client.initialize()
     error = RuntimeError("synthetic-allocation-error")
     monkeypatch.setattr(aas_client.requests, "Session", Mock(side_effect=error))
@@ -143,7 +144,7 @@ def test_session_allocation_failure_releases_old_session(http_server, sessions, 
 
 
 def test_old_session_close_failure_prevents_new_allocation(http_server, sessions):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     client.initialize()
     sessions[0].close.side_effect = RuntimeError("synthetic-close-error")
     with pytest.raises(RuntimeError, match="synthetic-close-error"):
@@ -155,7 +156,7 @@ def test_old_session_close_failure_prevents_new_allocation(http_server, sessions
 
 
 def test_cancellation_keeps_original_error_despite_cleanup_failure(http_server, sessions, monkeypatch):
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     error = KeyboardInterrupt()
 
     def cancel(_client):

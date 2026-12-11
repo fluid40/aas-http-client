@@ -32,14 +32,7 @@ class ExperimentalImplementation(BaseModel):
     def __init__(self, client: "AasHttpClient"):
         """Initializes the ExperimentalImplementation with the given client."""
         self._client = client
-
-        session = client.get_session()
-        if session is None:
-            raise ValueError(
-                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating ExperimentalImplementation instance."
-            )
-
-        self._session: requests.Session = session
+        self._session: requests.Session = client.get_session()
 
     # GET /concept-descriptions
     def get_concept_descriptions(

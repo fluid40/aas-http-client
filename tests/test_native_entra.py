@@ -12,6 +12,7 @@ import pytest
 from pydantic import ValidationError
 
 from aas_http_client import AASAuthenticationError, AasHttpClient, AuthMethod, EntraAuth, SdkWrapper, aas_client, sdk_wrapper
+from aas_http_client.classes.Configuration.config_classes import ClientConfiguration
 
 FACTORIES = ["client-url", "client-dict", "client-config", "wrapper-url", "wrapper-dict", "wrapper-config", "wrapper-constructor", "initialize"]
 SCOPE = "api://synthetic/.default"
@@ -52,7 +53,7 @@ def construct(request, http_server, monkeypatch, tmp_path):
             return module.create_by_config(path, entra_client_secret=secret)
         if kind == "constructor":
             return SdkWrapper(config, entra_client_secret=secret)
-        client = AasHttpClient.model_validate(config)
+        client = AasHttpClient(ClientConfiguration.model_validate(config))
         client.auth_settings.entra.set_client_secret(secret)
         client.initialize()
         return client
@@ -131,7 +132,14 @@ def test_invalid_selection_precedes_session_allocation(identity, monkeypatch, fa
     module, credential = identity
     mode = "client_secret" if failure == "missing-secret" else "managed_identity"
     settings = EntraAuth(credential_type=mode, scope=SCOPE, **({"tenant_id": "tenant", "client_id": "client"} if mode == "client_secret" else {}))
-    client = AasHttpClient(BaseUrl="http://aas.invalid" if failure == "http" else "https://aas.invalid", SslVerify=failure != "tls-off")
+    client = AasHttpClient(
+        ClientConfiguration.model_validate(
+            {
+                "BaseUrl": "http://aas.invalid" if failure == "http" else "https://aas.invalid",
+                "SslVerify": failure != "tls-off",
+            }
+        )
+    )
     client.auth_settings.entra = settings
     if failure == "unexpected-secret":
         settings.set_client_secret(SECRET)
@@ -170,7 +178,7 @@ def test_factory_config_validation_is_sanitized(invalid):
 
 def test_missing_extra_is_clear_and_preserves_old_session(monkeypatch):
     impl = importlib.import_module("aas_http_client.classes.client.implementations.entra_auth")
-    client = AasHttpClient(BaseUrl="https://aas.invalid")
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": "https://aas.invalid"}))
     client.initialize()
     session = client.get_session()
     close = Mock(wraps=session.close)
@@ -214,7 +222,15 @@ def test_native_failure_closes_owned_resources(identity, http_server, monkeypatc
 def test_native_credential_transport_options_are_forwarded(identity):
     module, credential = identity
     client = AasHttpClient(
-        BaseUrl="https://aas.invalid", TrustEnv=False, TimeOut=17, HttpProxy="http://proxy.invalid", HttpsProxy="http://secure-proxy.invalid"
+        ClientConfiguration.model_validate(
+            {
+                "BaseUrl": "https://aas.invalid",
+                "TrustEnv": False,
+                "TimeOut": 17,
+                "HttpProxy": "http://proxy.invalid",
+                "HttpsProxy": "http://secure-proxy.invalid",
+            }
+        )
     )
     client.auth_settings.entra = EntraAuth(credential_type="managed_identity", scope=SCOPE)
     try:
