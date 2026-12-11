@@ -1,4 +1,4 @@
-# Native Entra authentication (1.4.0, unpublished checkout)
+# 🔐 Native Entra authentication
 
 Entra is selectable through the existing factory/configuration flow:
 `create_by_* -> _create_client -> initialize -> _handle_auth_method` .
