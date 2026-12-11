@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
-from pydantic import BaseModel, ConfigDict, Field, PrivateAttr, ValidationError
+from pydantic import ValidationError
 from requests import Session
 from requests.auth import HTTPBasicAuth
 
@@ -22,7 +22,7 @@ from aas_http_client.classes.client.implementations import (
     TokenData,
     get_token,
 )
-from aas_http_client.classes.Configuration.config_classes import AuthenticationConfig, EntraAuth
+from aas_http_client.classes.Configuration.config_classes import AuthenticationConfig, ClientConfiguration, EntraAuth
 from aas_http_client.utilities.constants import LogIntensity
 from aas_http_client.utilities.http_helper import (
     STATUS_CODE_200,
@@ -72,32 +72,46 @@ class AASConnectionError(ConnectionError):
         self.status_code = next(iter(errors), None)  # Get the first status code if available
 
 
-class AasHttpClient(BaseModel):
+class AasHttpClient:
     """Represents a AasHttpClient to communicate with a REST API."""
 
-    model_config = ConfigDict(populate_by_name=True, arbitrary_types_allowed=True)
+    base_url: str
+    auth_settings: AuthenticationConfig = AuthenticationConfig()
+    https_proxy: str | None = None
+    http_proxy: str | None = None
+    time_out: int = 200
+    connection_time_out: int = 100
+    ssl_verify: bool = True
+    trust_env: bool = True
+    encoded_ids: bool = True
 
-    base_url: str = Field(..., alias="BaseUrl", description="Base URL of the AAS server.")
-    auth_settings: AuthenticationConfig = Field(
-        default_factory=AuthenticationConfig, alias="AuthenticationSettings", description="Authentication settings for the AAS server."
-    )
-    https_proxy: str | None = Field(default=None, alias="HttpsProxy", description="HTTPS proxy URL.")
-    http_proxy: str | None = Field(default=None, alias="HttpProxy", description="HTTP proxy URL.")
-    time_out: int = Field(default=200, alias="TimeOut", description="Timeout for HTTP requests.")
-    connection_time_out: int = Field(default=100, alias="ConnectionTimeOut", description="Connection timeout for HTTP requests.")
-    ssl_verify: bool = Field(default=True, alias="SslVerify", description="Enable SSL verification.")
-    trust_env: bool = Field(default=True, alias="TrustEnv", description="Trust environment variables.")
-    _session: Session | None = PrivateAttr(default=None)
-    _auth_method: AuthMethod = PrivateAttr(default=AuthMethod.basic_auth)
-    encoded_ids: bool = Field(default=True, alias="EncodedIds", description="If enabled, all IDs used in API requests have to be base64-encoded.")
-    shells: ShellRepoImplementation | None = Field(default=None)
-    submodels: SubmodelRepoImplementation | None = Field(default=None)
-    shell_registry: ShellRegistryImplementation | None = Field(default=None)
-    experimental: ExperimentalImplementation | None = Field(default=None)
-    submodel_registry: SubmodelRegistryImplementation | None = Field(default=None)
-    _cached_token: TokenData | None = PrivateAttr(default=None)
-    _entra_credential: Any = PrivateAttr(default=None)
-    _log_intensity: LogIntensity = PrivateAttr(default=LogIntensity.HIGH)
+    shells: ShellRepoImplementation
+    submodels: SubmodelRepoImplementation
+    shell_registry: ShellRegistryImplementation
+    experimental: ExperimentalImplementation
+    submodel_registry: SubmodelRegistryImplementation
+
+    _session: Session | None = None
+    _auth_method: AuthMethod | None = None
+
+    _cached_token: TokenData | None = None
+    _entra_credential: Any | None = None
+    _log_intensity: LogIntensity = LogIntensity.HIGH
+
+    def __init__(self, config: ClientConfiguration):
+        """Initialize the AasHttpClient with the given configuration.
+
+        :param config: Client configuration object containing all necessary settings.
+        """
+        self.base_url = config.base_url
+        self.auth_settings = config.auth_settings
+        self.https_proxy = config.https_proxy
+        self.http_proxy = config.http_proxy
+        self.time_out = config.time_out
+        self.connection_time_out = config.connection_time_out
+        self.ssl_verify = config.ssl_verify
+        self.trust_env = config.trust_env
+        self.encoded_ids = config.encoded_ids
 
     def initialize(self):
         """Initialize the shared transport and choose the configured authentication method.
@@ -159,14 +173,10 @@ class AasHttpClient(BaseModel):
         """
         session = self._session
         credential = self._entra_credential
-        self._session = None
         self._entra_credential = None
-        self.shells = None
-        self.submodels = None
-        self.shell_registry = None
-        self.submodel_registry = None
-        self.experimental = None
+
         self._cached_token = None
+
         try:
             if session is not None:
                 session.close()
@@ -192,18 +202,23 @@ class AasHttpClient(BaseModel):
         """
         return self._log_intensity
 
-    def get_auth_method(self) -> AuthMethod:
+    def get_auth_method(self) -> AuthMethod | None:
         """Get the authentication method used by the client.
 
         :return: The authentication method used by the client
         """
         return self._auth_method
 
-    def get_session(self) -> Session | None:
+    def get_session(self) -> Session:
         """Get the HTTP session used by the client.
 
         :return: The requests.Session object used for HTTP communication
         """
+        if self._session is None:
+            raise ValueError(
+                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating ExperimentalImplementation instance."
+            )
+
         return self._session
 
     def _handle_auth_method(self):
@@ -585,7 +600,8 @@ def _create_client(
     :raises TimeoutError: If connection to the server times out
     """
     try:
-        client = AasHttpClient.model_validate(config_dict)
+        client_config = ClientConfiguration.model_validate(config_dict)
+        client = AasHttpClient(client_config)
     except ValidationError:
         # Pydantic errors can include secret input values; suppress both their text and the chained traceback.
         raise ValueError("Invalid AAS server configuration") from None

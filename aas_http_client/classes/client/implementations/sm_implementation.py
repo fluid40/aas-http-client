@@ -29,14 +29,7 @@ class SubmodelRepoImplementation(BaseModel):
     def __init__(self, client: "AasHttpClient"):
         """Initializes the SmImplementation with the given parameters."""
         self._client = client
-
-        session = client.get_session()
-        if session is None:
-            raise ValueError(
-                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating SubmodelRegistryImplementation instance."
-            )
-
-        self._session: requests.Session = session
+        self._session: requests.Session = client.get_session()
 
     # GET /submodels/{submodelIdentifier}
     def get_submodel_by_id(self, submodel_identifier: str, level: str = "", extent: str = "") -> dict | None:

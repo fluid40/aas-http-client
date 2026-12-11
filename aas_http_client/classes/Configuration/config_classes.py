@@ -169,3 +169,24 @@ class AuthenticationConfig(BaseModel):
         description="Service provider authentication configuration.",
     )
     bearer_auth: BearerAuth = Field(default_factory=BearerAuth, alias="BearerAuth", description="Bearer authentication configuration.")
+
+
+class ClientConfiguration(BaseModel):
+    """Client Configuration.
+
+    :param BaseModel: Pydantic BaseModel for data validation.
+    """
+
+    model_config = ConfigDict(populate_by_name=True, arbitrary_types_allowed=True)
+
+    base_url: str = Field(..., alias="BaseUrl", description="Base URL of the AAS server.")
+    auth_settings: AuthenticationConfig = Field(
+        default_factory=AuthenticationConfig, alias="AuthenticationSettings", description="Authentication settings for the AAS server."
+    )
+    https_proxy: str | None = Field(default=None, alias="HttpsProxy", description="HTTPS proxy URL.")
+    http_proxy: str | None = Field(default=None, alias="HttpProxy", description="HTTP proxy URL.")
+    time_out: int = Field(default=200, alias="TimeOut", description="Timeout for HTTP requests.")
+    connection_time_out: int = Field(default=100, alias="ConnectionTimeOut", description="Connection timeout for HTTP requests.")
+    ssl_verify: bool = Field(default=True, alias="SslVerify", description="Enable SSL verification.")
+    trust_env: bool = Field(default=True, alias="TrustEnv", description="Trust environment variables.")
+    encoded_ids: bool = Field(default=True, alias="EncodedIds", description="If enabled, all IDs used in API requests have to be base64-encoded.")

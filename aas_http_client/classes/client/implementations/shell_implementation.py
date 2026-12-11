@@ -31,14 +31,7 @@ class ShellRepoImplementation(BaseModel):
     def __init__(self, client: "AasHttpClient"):
         """Initializes the ShellImplementation with the given parameters."""
         self._client = client
-
-        session = client.get_session()
-        if session is None:
-            raise ValueError(
-                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating ShellRepoImplementation instance."
-            )
-
-        self._session: requests.Session = session
+        self._session: requests.Session = client.get_session()
 
     # GET /shells/{aasIdentifier}
     def get_asset_administration_shell_by_id(self, aas_identifier: str) -> dict | None:
