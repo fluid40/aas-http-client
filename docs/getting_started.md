@@ -551,7 +551,7 @@ For the full list of available methods and signatures, see:
 
 See the [native Entra guide](native_entra_authentication.md) for installation, 
 configuration and complete examples. Pass an Entra section to create_by_dict, 
-create_by_config or SdkWrapper, or EntraAuth via entra_config to create_by_url.
+create_by_config or SdkWrapper, or EntraAuth via entra_auth to create_by_url.
 Supply Client Secret separately using entra_client_secret. Install the optional
 [entra] extra for this mode. Existing no-auth/basic/OAuth/bearer calls need no changes.
 

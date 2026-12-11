@@ -69,7 +69,7 @@ settings = EntraAuth(
 )
 wrapper = sdk_wrapper.create_by_url(
     "https://aas.example.invalid/api",
-    entra_config=settings,
+    entra_auth=settings,
     entra_client_secret=os.environ["AZURE_CLIENT_SECRET"],
 )
 try:
@@ -78,7 +78,7 @@ finally:
     wrapper.close()
 ```
 
-Both URL factories accept EntraAuth via keyword-only `entra_config` and a
+Both URL factories accept EntraAuth via keyword-only `entra_auth` and a
 separate keyword-only `entra_client_secret` . Existing positional arguments remain
 valid. Dictionary/file factories and SdkWrapper(...) read Entra from their
 configuration and accept the same separate secret. EntraAuth is exported from
