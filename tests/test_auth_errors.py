@@ -5,6 +5,7 @@ import pytest
 import requests
 
 from aas_http_client import AASAuthenticationError, AasHttpClient, EntraAuth, aas_client
+from aas_http_client.classes.Configuration.config_classes import ClientConfiguration
 from tests.test_native_entra import identity as identity  # noqa: PLC0414 -- share fake Azure fixture
 
 MARKER = "synthetic-sensitive-marker"
@@ -87,7 +88,7 @@ def test_provider_error_prevents_send(native_client, identity, http_server, _met
 def test_public_error_contract_and_legacy_hook_absence(http_server):
     assert issubclass(AASAuthenticationError, RuntimeError)
     assert not issubclass(AASAuthenticationError, requests.RequestException)
-    client = AasHttpClient(BaseUrl=http_server.base_url)
+    client = AasHttpClient(ClientConfiguration.model_validate({"BaseUrl": http_server.base_url}))
     client.initialize()
     try:
         assert client.get_session().hooks["response"] == []

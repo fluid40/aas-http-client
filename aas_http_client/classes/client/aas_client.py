@@ -103,6 +103,15 @@ class AasHttpClient:
 
         :param config: Client configuration object containing all necessary settings.
         """
+        self._session = None
+        self._auth_method = None
+        self._cached_token = None
+        self._entra_credential = None
+        self.shells = None
+        self.submodels = None
+        self.shell_registry = None
+        self.submodel_registry = None
+        self.experimental = None
         self.base_url = config.base_url
         self.auth_settings = config.auth_settings
         self.https_proxy = config.https_proxy
@@ -173,20 +182,29 @@ class AasHttpClient:
         """
         session = self._session
         credential = self._entra_credential
+        self._session = None
         self._entra_credential = None
-
+        self.shells = None
+        self.submodels = None
+        self.shell_registry = None
+        self.submodel_registry = None
+        self.experimental = None
         self._cached_token = None
 
+        first_error = None
         try:
             if session is not None:
                 session.close()
-        except BaseException:
-            with suppress(BaseException):
-                if credential is not None:
-                    credential.close()
-            raise
+        except BaseException as error:
+            first_error = error
         if credential is not None:
-            credential.close()
+            try:
+                credential.close()
+            except BaseException:
+                if first_error is None:
+                    raise
+        if first_error is not None:
+            raise first_error
 
     def set_log_intensity(self, intensity: LogIntensity):
         """Set the log intensity level for the client.
@@ -209,16 +227,11 @@ class AasHttpClient:
         """
         return self._auth_method
 
-    def get_session(self) -> Session:
+    def get_session(self) -> Session | None:
         """Get the HTTP session used by the client.
 
-        :return: The requests.Session object used for HTTP communication
+        :return: The requests.Session object used for HTTP communication, or None when closed
         """
-        if self._session is None:
-            raise ValueError(
-                "HTTP session is not initialized in the client. Call 'initialize()' method of the client before creating ExperimentalImplementation instance."
-            )
-
         return self._session
 
     def _handle_auth_method(self):
