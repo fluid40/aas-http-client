@@ -91,13 +91,13 @@ $(function(){initNavTree('md_docs_2native__entra__authentication.html','',''); }
   <div class="headertitle"><div class="title">🔐 Native Entra authentication </div></div>
 </div><!--header-->
 <div class="contents">
-<div class="textblock"><p><a class="anchor" id="autotoc_md107"></a></p>
+<div class="textblock"><p><a class="anchor" id="autotoc_md108"></a></p>
 <p>Entra is selectable through the existing factory/configuration flow: <span class="tt">create_by_* -&gt; _create_client -&gt; initialize -&gt; _handle_auth_method</span> . The SDK constructs, renews through Azure Identity, and closes its own credential. Applications no longer need to construct AuthBase for this native mode.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md108"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
 Install the optional dependency</h1>
 <div class="fragment"><div class="line">python -m pip install &quot;aas-http-client[entra]&quot;</div>
 </div><!-- fragment --><p>This describes the new checkout/candidate, not a claim that 1.4.0 is published. For this source tree, use <span class="tt">python -m pip install -e ".[entra]"</span> . The extra selects Azure Identity 1.27.0, whose actual identity selection is tested. Installing the base client does not install/import Azure Identity. Choosing native Entra without the extra raises an explicit ImportError before replacing a live client session.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md109"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
 Client Secret from JSON configuration</h1>
 <p><span class="tt">aas.json</span> contains no secret:</p>
 <div class="fragment"><div class="line">{</div>
@@ -124,7 +124,7 @@ Client Secret from JSON configuration</h1>
 <div class="line"><span class="keywordflow">finally</span>:</div>
 <div class="line">    client.close()</div>
 </div><!-- fragment --><p><span class="tt">create_by_dict()</span> accepts the same configuration dictionary and separate <span class="tt">entra_client_secret</span> keyword. The secret is held as a private model attribute, excluded from repr/JSON. A ClientSecret property in the Entra JSON is rejected. No Key Vault, file loading or default credential discovery is performed by the SDK.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md110"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
 URL factory and wrapper</h1>
 <div class="fragment"><div class="line"><span class="keyword">import</span> os</div>
 <div class="line"><span class="keyword">from</span> aas_http_client <span class="keyword">import</span> EntraAuth, sdk_wrapper</div>
@@ -145,7 +145,7 @@ URL factory and wrapper</h1>
 <div class="line"><span class="keywordflow">finally</span>:</div>
 <div class="line">    wrapper.close()</div>
 </div><!-- fragment --><p>Both URL factories accept EntraAuth via keyword-only <span class="tt">entra_auth</span> and a separate keyword-only <span class="tt">entra_client_secret</span> . Existing positional arguments remain valid. Dictionary/file factories and SdkWrapper(...) read Entra from their configuration and accept the same separate secret. EntraAuth is exported from the package root. <span class="tt">get_auth_method()</span> returns AuthMethod.entra (6); all older values are unchanged; value 5 is reserved.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md111"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
 Managed Identity</h1>
 <p>For system-assigned identity:</p>
 <div class="fragment"><div class="line">{</div>
@@ -154,7 +154,7 @@ Managed Identity</h1>
 <div class="line">}</div>
 </div><!-- fragment --><p>For user-assigned identity, add <span class="tt">ManagedIdentityClientId</span> . Do not supply TenantId, ClientId or a client secret for this mode. Omitted ManagedIdentityClientId means system-assigned; a blank explicit value is rejected rather than silently choosing another identity. An Entra section explicitly selects this mode; an incomplete section is an error, never a fallback to No Auth. Disable native Entra by omitting the section or setting Entra to null, as in the configuration template.</p>
 <p>The AP8 guard checks the environment: full nonempty AZURE_AUTHORITY_HOST + AZURE_TENANT_ID + AZURE_FEDERATED_TOKEN_FILE without a nonempty IDENTITY_ENDPOINT or MSI_ENDPOINT raises a sanitized ValueError before credential creation. This does not depend on AZURE_CLIENT_ID or the explicit MI ID. Hosting endpoint priority stays with Azure Identity; failed/incomplete hosting never falls back to Workload, Client Secret or developer credentials. Global environment variables are not modified. No DefaultAzureCredential or login UI.</p>
-<h1 class="doxsection"><a class="anchor" id="autotoc_md112"></a>
+<h1 class="doxsection"><a class="anchor" id="autotoc_md113"></a>
 Validation, transport and ownership</h1>
 <p>Native Entra is mutually exclusive with active Basic/OAuth/Bearer. Inactive legacy defaults are allowed. Conflicts, missing secrets, invalid HTTPS targets, disabled TLS verification and contradictory MI environment are rejected before session creation/replacement. EntraAuth validates required mode-specific fields; factories report invalid configuration as sanitized ValueError. This also corrects the former invalid Pydantic ValidationError-construction path.</p>
 <p>Direct clients can set <span class="tt">client.auth_settings.entra = settings</span> , supply a secret through <span class="tt">settings.set_client_secret(...)</span> , and call initialize(). Direct initialization creates no request; factories authenticate their first probe. Credentials are created only after validation, inside _handle_auth_method.</p>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['validation_20transport_20and_20ownership_0',['Validation, transport and ownership',['../md_docs_2native__entra__authentication.html#autotoc_md112',1,'']]],
+  ['validation_20transport_20and_20ownership_0',['Validation, transport and ownership',['../md_docs_2native__entra__authentication.html#autotoc_md113',1,'']]],
   ['verification_1',['Tests and local verification',['../md_docs_2authentication__contract.html#autotoc_md8',1,'']]],
-  ['vs_20client_20endpoint_20availability_2',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md122',1,'']]]
+  ['vs_20client_20endpoint_20availability_2',['Wrapper vs client endpoint availability',['../md_docs_2troubleshooting.html#autotoc_md123',1,'']]]
 ];
