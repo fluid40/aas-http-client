@@ -92,7 +92,7 @@ class AasHttpClient:
     submodel_registry: SubmodelRegistryImplementation
 
     _session: Session | None = None
-    _auth_method: AuthMethod | None = None
+    _auth_method: AuthMethod = AuthMethod.No
 
     _cached_token: TokenData | None = None
     _entra_credential: Any | None = None
@@ -104,14 +104,9 @@ class AasHttpClient:
         :param config: Client configuration object containing all necessary settings.
         """
         self._session = None
-        self._auth_method = None
+        self._auth_method = AuthMethod.No
         self._cached_token = None
         self._entra_credential = None
-        self.shells = None
-        self.submodels = None
-        self.shell_registry = None
-        self.submodel_registry = None
-        self.experimental = None
         self.base_url = config.base_url
         self.auth_settings = config.auth_settings
         self.https_proxy = config.https_proxy
@@ -220,7 +215,7 @@ class AasHttpClient:
         """
         return self._log_intensity
 
-    def get_auth_method(self) -> AuthMethod | None:
+    def get_auth_method(self) -> AuthMethod:
         """Get the authentication method used by the client.
 
         :return: The authentication method used by the client

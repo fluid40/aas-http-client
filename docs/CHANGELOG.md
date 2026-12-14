@@ -1,5 +1,9 @@
 # 📝 Changelog
 
+## [1.4.4] - 2026-12-14
+
+* 🐛Fix: AasHttpClient authentication method initialization and return type
+
 ## [1.4.3] - 2026-12-11
 
 * ✨Feat: Add Entra authentication method.
