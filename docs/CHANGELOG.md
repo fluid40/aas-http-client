@@ -1,8 +1,12 @@
 # 📝 Changelog
 
+## [1.4.5] - 2026-12-21
+
+* 🚀Improvement: Add filename to post and put file to submodel element functions.
+
 ## [1.4.4] - 2026-12-14
 
-* 🐛Fix: AasHttpClient authentication method initialization and return type
+* 🐛Fix: AasHttpClient authentication method initialization and return type.
 
 ## [1.4.3] - 2026-12-11
 

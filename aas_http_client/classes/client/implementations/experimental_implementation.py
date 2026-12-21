@@ -270,14 +270,21 @@ class ExperimentalImplementation(BaseModel):
 
     # POST /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/attachment
     def post_file_by_path_submodel_repo_stream(
-        self, submodel_identifier: str, id_short_path: str, file_octet_stream: Any, mime_type: str = "application/octet-stream"
+        self,
+        submodel_identifier: str,
+        id_short_path: str,
+        file_octet_stream: Any,
+        mime_type: str = "application/octet-stream",
+        file_name: str = "attachment",
     ) -> bool:
         """Uploads file content to an existing submodel element at a specified path within submodel elements hierarchy. Experimental feature - may not be supported by all servers.
 
         :param submodel_identifier: The Submodels unique id
         :param id_short_path: IdShort path to the submodel element (dot-separated)
         :param file_octet_stream: File content as a byte stream
-        :return: Attachment data as bytes or None if an error occurred
+        :param mime_type: MIME type of the file
+        :param file_name: Name of the file
+        :return: True if the file was successfully uploaded, False otherwise
         """
         if file_octet_stream is None:
             _logger.error("Attachment file stream is None.")
@@ -291,7 +298,7 @@ class ExperimentalImplementation(BaseModel):
         self._client.set_token()
 
         try:
-            files = {"file": ("attachment", file_octet_stream, mime_type or "application/octet-stream")}
+            files = {"file": (file_name, file_octet_stream, mime_type or "application/octet-stream")}
             response = self._session.post(url, files=files, timeout=self._client.time_out)
 
             _logger.debug(f"Call REST API url '{response.url}'")
@@ -365,13 +372,20 @@ class ExperimentalImplementation(BaseModel):
 
     # PUT /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/attachment
     def put_file_by_path_submodel_repo_stream(
-        self, submodel_identifier: str, id_short_path: str, file_octet_stream: Any, mime_type: str = "application/octet-stream"
+        self,
+        submodel_identifier: str,
+        id_short_path: str,
+        file_octet_stream: Any,
+        mime_type: str = "application/octet-stream",
+        file_name: str = "attachment",
     ) -> bool:
         """Uploads file content to an existing submodel element at a specified path within submodel elements hierarchy. Experimental feature - may not be supported by all servers.
 
         :param submodel_identifier: The Submodels unique id
         :param id_short_path: IdShort path to the submodel element (dot-separated)
         :param file_octet_stream: File content as a byte stream
+        :param mime_type: MIME type of the file
+        :param file_name: Name of the file
         :return: Attachment data as bytes or None if an error occurred
         """
         if file_octet_stream is None:
@@ -386,7 +400,7 @@ class ExperimentalImplementation(BaseModel):
         self._client.set_token()
 
         try:
-            files = {"file": ("attachment", file_octet_stream, mime_type or "application/octet-stream")}
+            files = {"file": (file_name, file_octet_stream, mime_type or "application/octet-stream")}
             response = self._session.put(url, files=files, timeout=self._client.time_out)
 
             _logger.debug(f"Call REST API url '{response.url}'")
