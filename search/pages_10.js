@@ -1,10 +1,10 @@
 var searchData=
 [
-  ['generic_20endpoint_20helper_20issues_0',['Generic endpoint helper issues',['../md_docs_2troubleshooting.html#autotoc_md125',1,'']]],
-  ['generic_20endpoint_20implementations_1',['Generic Endpoint Implementations',['../md_docs_2getting__started.html#autotoc_md104',1,'']]],
-  ['generic_20get_20call_2',['Example: Generic GET call',['../md_docs_2getting__started.html#autotoc_md105',1,'']]],
-  ['generic_20post_20put_20patch_20delete_20calls_3',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md106',1,'']]],
-  ['get_20call_4',['Example: Generic GET call',['../md_docs_2getting__started.html#autotoc_md105',1,'']]],
+  ['generic_20endpoint_20helper_20issues_0',['Generic endpoint helper issues',['../md_docs_2troubleshooting.html#autotoc_md126',1,'']]],
+  ['generic_20endpoint_20implementations_1',['Generic Endpoint Implementations',['../md_docs_2getting__started.html#autotoc_md105',1,'']]],
+  ['generic_20get_20call_2',['Example: Generic GET call',['../md_docs_2getting__started.html#autotoc_md106',1,'']]],
+  ['generic_20post_20put_20patch_20delete_20calls_3',['Example: Generic POST/PUT/PATCH/DELETE calls',['../md_docs_2getting__started.html#autotoc_md107',1,'']]],
+  ['get_20call_4',['Example: Generic GET call',['../md_docs_2getting__started.html#autotoc_md106',1,'']]],
   ['getting_20started_5',['🚀 Getting Started',['../md_docs_2getting__started.html',1,'']]],
   ['guide_6',['🛠️ Configuration Guide',['../md_docs_2configuration.html',1,'']]]
 ];
